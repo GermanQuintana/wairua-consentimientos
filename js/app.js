@@ -89,7 +89,10 @@ function pintarProcedimientos() {
   const esp = $('[name=especie]:checked').value;
   const sel = $('#procId');
   const actual = sel.value;
-  sel.innerHTML = estado.PROCS.filter((p) => p.especies.includes(esp)).map((p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`).join('') + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;
+  const GRUPOS_EN = { 'Reproducción': 'Reproduction', 'Piel y oído': 'Skin and ear', 'Vías respiratorias': 'Airway', 'Traumatología y ortopedia': 'Orthopaedics', 'Abdomen': 'Abdomen', 'Boca': 'Mouth', 'Oncología y piel': 'Oncology and skin', 'Otros': 'Other' };
+  const grupos = {};
+  estado.PROCS.filter((p) => p.especies.includes(esp)).forEach((p) => (grupos[p.grupo || 'Otros'] ||= []).push(p));
+  sel.innerHTML = Object.entries(grupos).map(([g, ps]) => `<optgroup label="${esc(ui() === 'en' ? GRUPOS_EN[g] || g : g)}">${ps.map((p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`).join('')}</optgroup>`).join('') + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;
   if ([...sel.options].some((o) => o.value === actual)) sel.value = actual;
 }
 

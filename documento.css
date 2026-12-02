@@ -33,7 +33,12 @@
 .hueco.corto{min-width:160px}
 .lineas{display:grid;gap:14px;padding-top:8px}
 .lineas i{display:block;border-bottom:1px solid #c9cfd5;height:12px}
-.frec{color:#6d7883;font-size:11.5px}
+.frec{color:#6d7883;font-size:11px}
+.frec-n{font-weight:650;color:#0c1724;white-space:nowrap}
+.comp li{margin:4px 0}
+.checks.col{flex-direction:column;gap:6px}
+.checks.col .check{align-items:flex-start}
+.checks.col .check::before{margin-top:3px}
 .doc-nota{font-size:11.5px;color:#5a6672;font-style:italic}
 
 .doc-riesgo{--c:#2f8a5f;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 80%);border-left:3px solid var(--c);padding-left:14px!important;margin:8px 0}
@@ -71,6 +76,7 @@
 /* ---------- Impresión: solo las hojas ---------- */
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
+  :root{color-scheme:light!important}
   html,body{background:#fff!important}
   body>*:not(#imprimir){display:none!important}
   #imprimir{display:block!important}

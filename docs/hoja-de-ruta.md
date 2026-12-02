@@ -17,7 +17,8 @@
 0. **Revisión nativa de las traducciones** de `js/textos-documento.js` (sobre todo los textos legales: declaración, revocación, renuncia).
 
 1. **Probar formatos** con varios casos reales anonimizados y ajustar textos.
-2. **Revisión clínica** de `data/procedimientos.json` y ampliar la biblioteca (piómetra, cesárea, cistotomía, TPLO, luxación rotuliana, enucleación…), con cifras solo si hay fuente.
+2. **Revisión clínica** de `data/procedimientos.json` (22 fichas) y seguir ampliando (luxación de rótula, enucleación, hernia perineal, esplenectomía, CCWO, FHO…), con cifras solo si hay fuente.
+2b. **Editor de fichas propias** para que cada clínica añada o adapte procedimientos sin tocar el código.
 3. Detectar y avisar si el historial pegado contiene datos del propietario (DNI, teléfono) antes de enviarlo.
 4. **Subida de PDF** de analíticas: extraer texto en el navegador (pdf.js) antes de enviarlo.
 5. **Integración en la plataforma Wairua**: sesión, sincronizar `clinicas` (tabla ya creada) y logo en Storage.

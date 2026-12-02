@@ -129,9 +129,9 @@ export function montar({ d, riesgo, proc, clinica: c, ia, ref, lang = 'es' }) {
   const nombreProc = proc?.nombre || d.procNombreLibre || '';
   const lista = (arr) => (arr?.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div class="lineas"><i></i><i></i></div>');
   const comp = proc?.complicaciones?.length
-    ? `<ul>${proc.complicaciones.map((x) => `<li>${esc(x.texto)} <span class="frec">(${x.frecuencia_pct != null ? pct(x.frecuencia_pct, L) : t.sinDato})</span></li>`).join('')}</ul>`
+    ? `<ul class="comp">${proc.complicaciones.map((x) => `<li>${esc(x.texto)}${x.frecuencia_pct != null ? ` <b class="frec-n">${pct(x.frecuencia_pct, L)}</b>` : ''} <span class="frec">(${[x.frecuencia_pct == null && !x.ref ? t.sinDato : '', x.ref ? esc(x.ref) : '', x.contexto ? esc(x.contexto) : ''].filter(Boolean).join('; ')})</span></li>`).join('')}</ul>`
     : '<div class="lineas"><i></i><i></i><i></i></div>';
-  const fuentesProc = (proc?.complicaciones || []).map((x) => x.fuente).filter(Boolean);
+  const fuentesProc = [...new Set((proc?.complicaciones || []).map((x) => x.fuente).filter(Boolean))];
   const total = eur(d.importe, t);
   const techo = eur(d.techo, t);
   const procedimiento = `<article class="hoja">${cabecera(c, t.procedimiento, ref + '-P', extra('A'), t)}${ident}
@@ -146,6 +146,8 @@ export function montar({ d, riesgo, proc, clinica: c, ia, ref, lang = 'es' }) {
       ${proc?.recidiva ? `<p><b>${t.recidiva}:</b> ${esc(proc.recidiva)}</p>` : ''}
       ${proc?.nota_alcance ? `<p class="doc-nota">${esc(proc.nota_alcance)}</p>` : ''}</section>
     ${particulares.length ? `<section class="doc-sec"><h3>${t.particulares}</h3><ul>${particulares.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+    ${proc?.compromisos?.length ? `<section class="doc-sec doc-compromisos"><h3>${t.compromisos}</h3><p>${t.compromisosTxt}</p>
+      <ul class="checks col">${proc.compromisos.map((x) => `<li class="check">${esc(x)}</li>`).join('')}</ul><p class="doc-nota">${t.compromisosAviso}</p></section>` : ''}
     <section class="doc-sec"><h3>${t.alternativas}</h3>${lista(proc?.alternativas)}
       <p><b>${t.sinTratamiento}:</b> ${vacio(proc?.sin_tratamiento)}</p></section>
     <section class="doc-sec"><h3>${t.hallazgos}</h3><p>${t.hallazgosTxt}</p>

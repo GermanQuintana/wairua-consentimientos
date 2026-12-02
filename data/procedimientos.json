@@ -1,10 +1,12 @@
 {
-  "_descripcion": "Biblioteca de procedimientos. Las complicaciones están descritas sin porcentaje a propósito: solo se rellena «frecuencia_pct» cuando haya una fuente publicada revisada por el equipo, con su cita en «fuente». Si no hay dato, el documento dice «sin dato publicado verificado» en lugar de inventar una cifra.",
-  "_estado": "BORRADOR. Textos clínicos pendientes de revisión por el equipo veterinario antes de usarlos con clientes.",
+  "_descripcion": "Biblioteca de procedimientos. Cada porcentaje lleva su fuente (cita completa en «fuente», etiqueta corta en «ref») y, si hace falta, el contexto del estudio. Sin fuente revisada, «frecuencia_pct» es null y el documento dice «sin dato publicado verificado». «compromisos» es lo que el titular se compromete a hacer en casa.",
+  "_estado": "BORRADOR. Textos clínicos pendientes de revisión por el equipo veterinario. Cifras extraídas de los resúmenes en PubMed el 2026-12-02: comprobar con el texto completo antes de usarlas con clientes.",
   "procedimientos": [
     {
       "id": "ovh-perra",
+      "grupo": "Reproducción",
       "nombre": "Ovariohisterectomía / ovariectomía (perra)",
+      "nombre_en": "Spay (bitch)",
       "especies": [
         "perro"
       ],
@@ -18,34 +20,41 @@
       ],
       "complicaciones": [
         {
-          "texto": "Hemorragia durante o después de la cirugía",
-          "frecuencia_pct": null,
-          "fuente": null
+          "texto": "Cualquier complicación durante la cirugía o en las 4 semanas siguientes (hemorragia, problemas de cicatrización, incontinencia urinaria, restos ováricos)",
+          "frecuencia_pct": 7.5,
+          "fuente": "Muraro L, White RS. Complications of ovariohysterectomy procedures performed in 1880 dogs. Tierarztl Prax Ausg K Kleintiere Heimtiere. 2014;42(5):297-302. PMID 25323211.",
+          "ref": "Muraro y White, 2014",
+          "contexto": "1.880 perras de protectoras; más frecuente en perras grandes y en anestesias largas"
         },
         {
           "texto": "Inflamación, seroma o infección de la herida",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Dehiscencia de la sutura si se lame o hace ejercicio intenso",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Restos ováricos con aparición de signos de celo",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Incontinencia urinaria a medio o largo plazo",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Aumento de peso si no se ajusta la dieta",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
@@ -53,18 +62,29 @@
         "Paseos cortos con correa 10–14 días",
         "Revisión de la herida y retirada de puntos si procede"
       ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (10–14 días)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "No bañar al animal ni mojar la herida hasta que se indique",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Ajustar la ración de comida después de la esterilización",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "No esterilizar y controlar los celos",
         "Esterilización en otro momento del ciclo o de la edad",
         "Métodos farmacológicos temporales, si están indicados"
       ],
       "sin_tratamiento": "Persisten los celos y el riesgo de gestación, piómetra y tumores mamarios dependientes de hormonas.",
-      "recidiva": null,
-      "nombre_en": "Spay (bitch)"
+      "recidiva": null
     },
     {
       "id": "orquiectomia-perro",
+      "grupo": "Reproducción",
       "nombre": "Orquiectomía (castración del perro)",
+      "nombre_en": "Castration (dog)",
       "especies": [
         "perro"
       ],
@@ -77,41 +97,56 @@
       ],
       "complicaciones": [
         {
-          "texto": "Hematoma o inflamación escrotal",
-          "frecuencia_pct": null,
-          "fuente": null
+          "texto": "Complicaciones leves en los 10 primeros días, sobre todo inflamación, hematoma o dolor escrotal",
+          "frecuencia_pct": 46,
+          "fuente": "Hamilton KH, Henderson ER, Toscano M, Chanoit GP. Comparison of postoperative complications in healthy dogs undergoing open and closed orchidectomy. J Small Anim Pract. 2014;55(10):521-6. doi:10.1111/jsap.12266",
+          "ref": "Hamilton et al., 2014",
+          "contexto": "técnica cerrada; con técnica abierta, 70 %. Ensayo con 73 perros"
         },
         {
           "texto": "Infección o dehiscencia de la herida",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Hemorragia del cordón espermático",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Aumento de peso si no se ajusta la dieta",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
         "Collar isabelino hasta la revisión",
         "Reposo relativo 7–10 días"
       ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (7–10 días)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Ajustar la ración de comida después de la castración",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "No castrar",
         "Castración química temporal, si está indicada"
       ],
       "sin_tratamiento": "Se mantienen la conducta y los riesgos asociados a las hormonas sexuales.",
-      "recidiva": null,
-      "nombre_en": "Castration (dog)"
+      "recidiva": null
     },
     {
       "id": "ovh-gata",
+      "grupo": "Reproducción",
       "nombre": "Ovariohisterectomía / ovariectomía (gata)",
+      "nombre_en": "Spay (queen)",
       "especies": [
         "gato"
       ],
@@ -126,39 +161,53 @@
         {
           "texto": "Hemorragia",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Inflamación, seroma o infección de la herida",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Restos ováricos con aparición de celos",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Aumento de peso si no se ajusta la dieta",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
         "Collar o body hasta la revisión",
         "Mantener en interior y sin saltos los primeros días"
       ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Mantener a la gata en casa, sin salir al exterior, hasta el alta",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Ajustar la ración de comida después de la esterilización",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "No esterilizar",
         "Esterilización en otro momento"
       ],
       "sin_tratamiento": "Persisten celos, gestaciones y el riesgo de piómetra y tumores mamarios.",
-      "recidiva": null,
-      "nombre_en": "Spay (queen)"
+      "recidiva": null
     },
     {
       "id": "orquiectomia-gato",
+      "grupo": "Reproducción",
       "nombre": "Orquiectomía (castración del gato)",
+      "nombre_en": "Castration (tom)",
       "especies": [
         "gato"
       ],
@@ -173,33 +222,1064 @@
         {
           "texto": "Inflamación o hematoma escrotal",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Infección de la herida",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Aumento de peso si no se ajusta la dieta",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
         "Arena de papel unos días",
         "Vigilar la zona"
       ],
+      "compromisos": [
+        "Usar arena de papel o lecho limpio sin polvo durante los días indicados",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Mantener al gato en casa hasta el alta",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "No castrar"
       ],
       "sin_tratamiento": "Se mantienen marcaje, peleas y salidas asociadas a las hormonas.",
+      "recidiva": null
+    },
+    {
+      "id": "piometra",
+      "grupo": "Reproducción",
+      "nombre": "Piómetra: ovariohisterectomía de urgencia (perra)",
+      "nombre_en": "Pyometra: emergency spay (bitch)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "60–120 minutos",
+      "finalidad": "Extirpar el útero infectado y los ovarios. Es una enfermedad grave que puede provocar sepsis; la cirugía es el tratamiento de elección.",
+      "preparacion": [
+        "Estabilización previa con fluidos y antibióticos si el estado de la perra lo requiere",
+        "Analítica sanguínea y, según el caso, de orina"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento",
+          "frecuencia_pct": 4.5,
+          "fuente": "Jitpean S, Ambrosen A, Emanuelson U, Hagman R. Closed cervix is associated with more severe illness in dogs with pyometra. BMC Vet Res. 2017;13:11. doi:10.1186/s12917-016-0924-0",
+          "ref": "Jitpean et al., 2017",
+          "contexto": "111 perras en un hospital universitario"
+        },
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 14,
+          "fuente": "Jitpean S, Ambrosen A, Emanuelson U, Hagman R. Closed cervix is associated with more severe illness in dogs with pyometra. BMC Vet Res. 2017;13:11. doi:10.1186/s12917-016-0924-0",
+          "ref": "Jitpean et al., 2017"
+        },
+        {
+          "texto": "Peritonitis",
+          "frecuencia_pct": 12.7,
+          "fuente": "Jitpean S, Ström-Holst B, Emanuelson U, et al. Outcome of pyometra in female dogs and predictors of peritonitis and prolonged postoperative hospitalization in surgically treated cases. BMC Vet Res. 2014;10:6. doi:10.1186/1746-6148-10-6",
+          "ref": "Jitpean et al., 2014",
+          "contexto": "40 de 315 perras operadas"
+        },
+        {
+          "texto": "Infección urinaria",
+          "frecuencia_pct": 6.0,
+          "fuente": "Jitpean S, Ström-Holst B, Emanuelson U, et al. Outcome of pyometra in female dogs and predictors of peritonitis and prolonged postoperative hospitalization in surgically treated cases. BMC Vet Res. 2014;10:6. doi:10.1186/1746-6148-10-6",
+          "ref": "Jitpean et al., 2014",
+          "contexto": "19 de 315"
+        },
+        {
+          "texto": "Infección de la herida",
+          "frecuencia_pct": 2.5,
+          "fuente": "Jitpean S, Ström-Holst B, Emanuelson U, et al. Outcome of pyometra in female dogs and predictors of peritonitis and prolonged postoperative hospitalization in surgically treated cases. BMC Vet Res. 2014;10:6. doi:10.1186/1746-6148-10-6",
+          "ref": "Jitpean et al., 2014",
+          "contexto": "8 de 315"
+        },
+        {
+          "texto": "Uveítis (inflamación ocular)",
+          "frecuencia_pct": 1.9,
+          "fuente": "Jitpean S, Ström-Holst B, Emanuelson U, et al. Outcome of pyometra in female dogs and predictors of peritonitis and prolonged postoperative hospitalization in surgically treated cases. BMC Vet Res. 2014;10:6. doi:10.1186/1746-6148-10-6",
+          "ref": "Jitpean et al., 2014",
+          "contexto": "6 de 315"
+        },
+        {
+          "texto": "Arritmias cardiacas",
+          "frecuencia_pct": 1.6,
+          "fuente": "Jitpean S, Ström-Holst B, Emanuelson U, et al. Outcome of pyometra in female dogs and predictors of peritonitis and prolonged postoperative hospitalization in surgically treated cases. BMC Vet Res. 2014;10:6. doi:10.1186/1746-6148-10-6",
+          "ref": "Jitpean et al., 2014",
+          "contexto": "5 de 315"
+        }
+      ],
+      "cuidados": [
+        "Hospitalización con fluidos y antibióticos el tiempo necesario",
+        "Collar isabelino",
+        "Control de la herida"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado (incluido el antibiótico)",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (10–14 días)",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "No bañar al animal ni mojar la herida hasta que se indique",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Tratamiento médico con fármacos (solo en casos seleccionados; riesgo de recaída y de empeoramiento)",
+        "Eutanasia, si el pronóstico es muy malo"
+      ],
+      "sin_tratamiento": "La infección puede extenderse al abdomen y a la sangre (sepsis) y ser mortal.",
+      "recidiva": null
+    },
+    {
+      "id": "cesarea",
+      "grupo": "Reproducción",
+      "nombre": "Cesárea",
+      "nombre_en": "Caesarean section",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "45–90 minutos",
+      "finalidad": "Extraer los cachorros por vía quirúrgica cuando el parto no puede completarse o hay riesgo para la madre o las crías. Se indicará si se hace también esterilización.",
+      "preparacion": [
+        "Radiografía o ecografía para valorar número y viabilidad de los fetos",
+        "Analítica (glucosa, calcio) según el caso",
+        "Traer una caja o manta caliente para los cachorros"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento de la madre",
+          "frecuencia_pct": 1,
+          "fuente": "Moon PF, Erb HN, Ludders JW, Gleed RD, Pascoe PJ. Perioperative management and mortality rates of dogs undergoing cesarean section in the United States and Canada. J Am Vet Med Assoc. 1998;213(3):365-9. PMID 9702224.",
+          "ref": "Moon et al., 1998",
+          "contexto": "807 camadas de perras; datos de 1998"
+        },
+        {
+          "texto": "Cachorros que no sobreviven a la primera semana",
+          "frecuencia_pct": 20,
+          "fuente": "Moon PF, Erb HN, Ludders JW, Gleed RD, Pascoe PJ. Perioperative management and mortality rates of dogs undergoing cesarean section in the United States and Canada. J Am Vet Med Assoc. 1998;213(3):365-9. PMID 9702224.",
+          "ref": "Moon et al., 1998",
+          "contexto": "supervivencia del 92 % al nacer, 87 % a las 2 horas y 80 % a los 7 días"
+        },
+        {
+          "texto": "Mortalidad neonatal en cesáreas de urgencia",
+          "frecuencia_pct": 19.6,
+          "fuente": "Schmidt K, Feng C, Wu T, Duke-Novakovski T. Influence of maternal, anesthetic, and surgical factors on neonatal survival after emergency cesarean section in 78 dogs. Can Vet J. 2021;62(9):961-968. PMID 34475581.",
+          "ref": "Schmidt et al., 2021",
+          "contexto": "78 perras; más riesgo si un cachorro estaba encajado en el canal del parto o la anestesia duró más de 80 minutos"
+        },
+        {
+          "texto": "Hemorragia uterina, infección o dehiscencia de la herida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Mastitis o problemas de lactancia",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Rechazo de los cachorros por la madre",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Vigilar que la madre acepte y amamante a las crías",
+        "Control de la herida y del flujo vaginal",
+        "Calor para los cachorros"
+      ],
+      "compromisos": [
+        "Vigilar que todos los cachorros mamen y ganen peso a diario",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "Revisar las mamas a diario (calor, dolor, color)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Usar body en lugar de collar isabelino si así se indica, para no impedir la lactancia",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar si la madre tiene fiebre, flujo maloliente, deja de comer o rechaza a las crías",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Tratamiento médico del parto (oxitocina, calcio) si no hay obstrucción",
+        "Esperar con vigilancia, cuando el veterinario lo considere seguro"
+      ],
+      "sin_tratamiento": "Riesgo de muerte de los fetos y de la madre en un parto obstruido o prolongado.",
+      "recidiva": "La necesidad de cesárea puede repetirse en partos futuros, sobre todo en razas braquicéfalas.",
+      "nota_alcance": "Las cifras proceden de perras; en gatas no hay datos equivalentes revisados."
+    },
+    {
+      "id": "otohematoma-punch",
+      "grupo": "Piel y oído",
+      "nombre": "Otohematoma: técnica de punch (orificios de drenaje)",
+      "nombre_en": "Aural haematoma: punch technique (drainage holes)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "20–40 minutos",
+      "finalidad": "Vaciar el otohematoma mediante varios orificios hechos con un punch de biopsia para que drene y el pabellón vuelva a adherirse. Hay que tratar también la causa (otitis, picor, sacudidas de cabeza).",
+      "preparacion": [
+        "Ayuno de sólidos según indicación del centro",
+        "Revisión del conducto auditivo y citología del oído"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Recidiva del otohematoma en el mismo sitio",
+          "frecuencia_pct": 4,
+          "fuente": "Itoh T, Kojimoto A, Kojima K, Mikawa K, Shii H. Surgical creation of multiple drainage holes versus local injection of corticosteroids for treatment of aural hematomas in dogs: 51 dogs with 71 aural hematomas (2000-2017). J Am Vet Med Assoc. 2021;260(S1):S15-S23. doi:10.2460/javma.20.12.0672",
+          "ref": "Itoh et al., 2021",
+          "contexto": "técnica de orificios múltiples; con inyección local de corticoides, 33 %"
+        },
+        {
+          "texto": "Aparición de un otohematoma nuevo en otra zona u otra oreja",
+          "frecuencia_pct": 31,
+          "fuente": "Itoh T, Kojimoto A, Kojima K, Mikawa K, Shii H. Surgical creation of multiple drainage holes versus local injection of corticosteroids for treatment of aural hematomas in dogs: 51 dogs with 71 aural hematomas (2000-2017). J Am Vet Med Assoc. 2021;260(S1):S15-S23. doi:10.2460/javma.20.12.0672",
+          "ref": "Itoh et al., 2021",
+          "contexto": "más frecuente en retrievers y en perros con dermatitis alérgica"
+        },
+        {
+          "texto": "Deformidad o arrugamiento de la oreja",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Vendaje de cabeza o de la oreja si se indica",
+        "Tratamiento de la otitis",
+        "Collar isabelino"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Mantener el vendaje limpio y seco y no retirarlo por cuenta propia",
+        "Aplicar el tratamiento del oído (gotas, limpiador) todos los días indicados",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Tratar la causa del picor o la otitis aunque la oreja ya esté bien",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Drenaje con aguja e inyección de corticoides (más recidivas)",
+        "Incisión con suturas y almohadilla o capitoné",
+        "Plasma rico en plaquetas",
+        "Drenaje continuo por vacío"
+      ],
+      "sin_tratamiento": "El hematoma se reabsorbe lentamente y la oreja suele quedar engrosada y deformada («oreja de coliflor»).",
+      "recidiva": "Ver la tabla: depende sobre todo de controlar la otitis o el picor."
+    },
+    {
+      "id": "otohematoma-almohadilla",
+      "grupo": "Piel y oído",
+      "nombre": "Otohematoma: incisión con suturas y almohadilla (capitoné)",
+      "nombre_en": "Aural haematoma: incision with quilting sutures and bolster",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "30–60 minutos",
+      "finalidad": "Abrir el otohematoma, vaciarlo y fijar las capas de la oreja con suturas sobre una almohadilla o placa (capitoné) para que no se vuelva a llenar. Hay que tratar también la causa.",
+      "preparacion": [
+        "Ayuno de sólidos según indicación del centro",
+        "Revisión del conducto auditivo y citología del oído"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Recidiva del otohematoma",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Deformidad o cicatriz visible en la oreja",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección o necrosis de la piel bajo la almohadilla",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Molestias por las suturas",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Vendaje de cabeza",
+        "Retirada de suturas y almohadilla en 2–3 semanas",
+        "Tratamiento de la otitis"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Mantener el vendaje limpio y seco y no retirarlo por cuenta propia",
+        "Aplicar el tratamiento del oído todos los días indicados",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Tratar la causa del picor o la otitis aunque la oreja ya esté bien",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Técnica de punch (orificios de drenaje)",
+        "Drenaje con aguja e inyección de corticoides",
+        "Plasma rico en plaquetas",
+        "Drenaje continuo por vacío"
+      ],
+      "sin_tratamiento": "El hematoma se reabsorbe lentamente y la oreja suele quedar engrosada y deformada.",
       "recidiva": null,
-      "nombre_en": "Castration (tom)"
+      "nota_alcance": "No hemos encontrado un estudio reciente que dé porcentajes específicos de esta técnica; se indicarán cuando el equipo revise uno."
+    },
+    {
+      "id": "boas",
+      "grupo": "Vías respiratorias",
+      "nombre": "Síndrome braquicefálico: paladar blando (estafilectomía) y narinas",
+      "nombre_en": "Brachycephalic airway surgery: soft palate and nostrils",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "45–90 minutos",
+      "finalidad": "Acortar el paladar blando y abrir las narinas (y otras correcciones si hacen falta) para que el perro respire mejor. Mejora mucho la calidad de vida, pero no convierte la vía aérea en normal.",
+      "preparacion": [
+        "Ayuno según indicación (a menudo con protector gástrico los días previos)",
+        "Valoración de la laringe y de signos digestivos",
+        "Evitar el calor y el estrés antes de la cirugía"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Alguna complicación respiratoria tras la cirugía",
+          "frecuencia_pct": 23.4,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020",
+          "contexto": "248 perros"
+        },
+        {
+          "texto": "Dificultad respiratoria que obliga a reanestesiar e intubar",
+          "frecuencia_pct": 8.9,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020"
+        },
+        {
+          "texto": "Necesidad de traqueostomía temporal",
+          "frecuencia_pct": 8.9,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020"
+        },
+        {
+          "texto": "Dificultad respiratoria tratada solo con oxígeno",
+          "frecuencia_pct": 7.3,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020"
+        },
+        {
+          "texto": "Neumonía por aspiración",
+          "frecuencia_pct": 4,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020"
+        },
+        {
+          "texto": "Fallecimiento",
+          "frecuencia_pct": 2.4,
+          "fuente": "Lindsay B, Cook D, Wetzel JM, Siess S, Moses P. Brachycephalic airway syndrome: management of post-operative respiratory complications in 248 dogs. Aust Vet J. 2020;98(5):173-180. doi:10.1111/avj.12926",
+          "ref": "Lindsay et al., 2020",
+          "contexto": "más riesgo en perros mayores, con otras lesiones de la vía aérea o en urgencias"
+        },
+        {
+          "texto": "Fallecimiento antes del alta",
+          "frecuencia_pct": 4.0,
+          "fuente": "Jones SA, Kennedy SC. Comparison of mortality of brachycephalic dogs undergoing partial staphylectomy using conventional incisional, carbon dioxide laser, or bipolar vessel sealing device. Vet Surg. 2024;53(1):122-130. doi:10.1111/vsu.14002",
+          "ref": "Jones y Kennedy, 2024",
+          "contexto": "606 bulldogs y carlinos; más riesgo con colapso laríngeo de grado II–III. El uso de un sellador de vasos bipolar (tipo LigaSure) para cortar el paladar se asoció a más mortalidad que el bisturí o el láser de CO2"
+        }
+      ],
+      "cuidados": [
+        "Vigilancia hospitalaria al menos 24 horas",
+        "Comida blanda en bolas pequeñas",
+        "Evitar calor, ejercicio y excitación"
+      ],
+      "compromisos": [
+        "Evitar el calor, el ejercicio y la excitación durante las semanas indicadas",
+        "Usar arnés en lugar de collar para siempre",
+        "Dar comida blanda en bolas pequeñas durante los días indicados",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Controlar el peso: la obesidad empeora la respiración",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Acudir de urgencia si respira con dificultad, ronca mucho más, tiene las encías moradas o se desmaya",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Control de peso, arnés y evitar el calor, sin cirugía",
+        "Cirugía en varias fases"
+      ],
+      "sin_tratamiento": "El síndrome suele empeorar con la edad y puede causar colapso laríngeo, golpes de calor y crisis respiratorias.",
+      "recidiva": "Puede quedar ronquido o intolerancia al ejercicio; algunos perros necesitan una segunda cirugía."
+    },
+    {
+      "id": "luxacion-cadera-cerrada",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Luxación de cadera: reducción cerrada y vendaje (Ehmer)",
+      "nombre_en": "Hip luxation: closed reduction and Ehmer sling",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "20–45 minutos",
+      "finalidad": "Volver a colocar la cabeza del fémur en la articulación sin abrir y mantenerla con un vendaje especial durante 1–2 semanas.",
+      "preparacion": [
+        "Radiografías para descartar fracturas",
+        "Ayuno de sólidos según indicación del centro"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Nueva luxación al retirar el vendaje (perros)",
+          "frecuencia_pct": 43.5,
+          "fuente": "Schlag AN, Hayes GM, Taylor AQ, et al. Analysis of outcomes following treatment of craniodorsal hip luxation with closed reduction and Ehmer sling application in dogs. J Am Vet Med Assoc. 2019;254(12):1436-1440. doi:10.2460/javma.254.12.1436",
+          "ref": "Schlag et al., 2019",
+          "contexto": "92 perros; más frecuente si la luxación fue por un traumatismo"
+        },
+        {
+          "texto": "Lesiones en la piel o los tejidos por el vendaje (perros)",
+          "frecuencia_pct": 50,
+          "fuente": "Schlag AN, Hayes GM, Taylor AQ, et al. Analysis of outcomes following treatment of craniodorsal hip luxation with closed reduction and Ehmer sling application in dogs. J Am Vet Med Assoc. 2019;254(12):1436-1440. doi:10.2460/javma.254.12.1436",
+          "ref": "Schlag et al., 2019",
+          "contexto": "graves en 17 de 92 perros; uno requirió amputación"
+        },
+        {
+          "texto": "Nueva luxación (gatos)",
+          "frecuencia_pct": 49,
+          "fuente": "LeFloch MD, Coronado GS. Outcome of coxofemoral luxation treated with closed reduction in 51 cats. J Feline Med Surg. 2022;24(8):709-714. doi:10.1177/1098612X211041535",
+          "ref": "LeFloch y Coronado, 2022",
+          "contexto": "51 gatos: la reducción cerrada funcionó en el 51 %"
+        }
+      ],
+      "cuidados": [
+        "Vendaje durante el tiempo indicado",
+        "Revisiones del vendaje",
+        "Reposo estricto"
+      ],
+      "compromisos": [
+        "Mantener el vendaje limpio y seco; si se moja, se ensucia o se mueve, venir al centro el mismo día",
+        "No retirar ni recolocar el vendaje en casa",
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado",
+        "Acudir a todas las revisiones del vendaje",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Llamar si aparece hinchazón, mal olor, heridas o el animal se muerde el vendaje",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Reducción abierta con estabilización quirúrgica (por ejemplo, toggle)",
+        "Excisión de la cabeza y el cuello del fémur",
+        "Prótesis de cadera"
+      ],
+      "sin_tratamiento": "La cadera queda luxada, con cojera y dolor persistentes.",
+      "recidiva": "Ver la tabla: si vuelve a salirse, suele recomendarse cirugía."
+    },
+    {
+      "id": "luxacion-cadera-toggle",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Luxación de cadera: reducción abierta con toggle",
+      "nombre_en": "Hip luxation: open reduction with toggle rod",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos",
+      "finalidad": "Abrir la articulación, recolocar la cadera y sustituir el ligamento redondo roto por un implante (toggle con sutura) que la mantiene en su sitio mientras cicatriza.",
+      "preparacion": [
+        "Radiografías",
+        "Ayuno de sólidos según indicación del centro"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 24.2,
+          "fuente": "Mathews ME, Barnhart MD. Risk factors for reluxation after toggle rod stabilization for treatment of coxofemoral luxation in 128 dogs. Vet Surg. 2021;50(1):142-149. doi:10.1111/vsu.13498",
+          "ref": "Mathews y Barnhart, 2021",
+          "contexto": "128 perros; en otra serie de 58 perros, 43 %"
+        },
+        {
+          "texto": "Nueva luxación",
+          "frecuencia_pct": 14.8,
+          "fuente": "Mathews ME, Barnhart MD. Risk factors for reluxation after toggle rod stabilization for treatment of coxofemoral luxation in 128 dogs. Vet Surg. 2021;50(1):142-149. doi:10.1111/vsu.13498",
+          "ref": "Mathews y Barnhart, 2021",
+          "contexto": "más riesgo si la luxación no fue por un traumatismo fuerte"
+        },
+        {
+          "texto": "Nueva luxación",
+          "frecuencia_pct": 10,
+          "fuente": "Trostel CT, Fox DB. Coxofemoral joint luxation in dogs treated with toggle rod stabilization: a multi-institutional retrospective review with client survey. J Am Anim Hosp Assoc. 2020;56(2):83-91. doi:10.5326/JAAHA-MS-6937",
+          "ref": "Trostel y Fox, 2020",
+          "contexto": "58 perros"
+        },
+        {
+          "texto": "Complicaciones graves",
+          "frecuencia_pct": 15.5,
+          "fuente": "Trostel CT, Fox DB. Coxofemoral joint luxation in dogs treated with toggle rod stabilization: a multi-institutional retrospective review with client survey. J Am Anim Hosp Assoc. 2020;56(2):83-91. doi:10.5326/JAAHA-MS-6937",
+          "ref": "Trostel y Fox, 2020"
+        },
+        {
+          "texto": "Infección, rotura del implante o artrosis a largo plazo",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Reposo estricto 4–6 semanas",
+        "A veces, vendaje o eslinga",
+        "Rehabilitación progresiva"
+      ],
+      "compromisos": [
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado (4–6 semanas)",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado",
+        "Evitar suelos resbaladizos y escaleras; usar alfombras o una toalla bajo el abdomen como apoyo si se indica",
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Seguir el plan de rehabilitación indicado",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Reducción cerrada y vendaje",
+        "Excisión de la cabeza y el cuello del fémur",
+        "Prótesis de cadera"
+      ],
+      "sin_tratamiento": "La cadera queda luxada, con cojera y dolor persistentes.",
+      "recidiva": null
+    },
+    {
+      "id": "tplo",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Rotura de ligamento cruzado: TPLO",
+      "nombre_en": "Cruciate ligament rupture: TPLO",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos",
+      "finalidad": "Cortar y girar la parte superior de la tibia y fijarla con una placa para que la rodilla sea estable sin el ligamento cruzado craneal. Se revisan los meniscos.",
+      "preparacion": [
+        "Radiografías de planificación",
+        "Ayuno de sólidos según indicación del centro",
+        "Baño previo si se indica"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 14.8,
+          "fuente": "Fitzpatrick N, Solano MA. Predictive variables for complications after TPLO with stifle inspection by arthrotomy in 1000 consecutive dogs. Vet Surg. 2010;39(4):460-74. doi:10.1111/j.1532-950X.2010.00663.x",
+          "ref": "Fitzpatrick y Solano, 2010",
+          "contexto": "1.000 perros operados por un cirujano con mucha experiencia; las revisiones publicadas dan entre el 10 % y el 34 %"
+        },
+        {
+          "texto": "Complicaciones graves",
+          "frecuencia_pct": 6.6,
+          "fuente": "Fitzpatrick N, Solano MA. Predictive variables for complications after TPLO with stifle inspection by arthrotomy in 1000 consecutive dogs. Vet Surg. 2010;39(4):460-74. doi:10.1111/j.1532-950X.2010.00663.x",
+          "ref": "Fitzpatrick y Solano, 2010"
+        },
+        {
+          "texto": "Infección postoperatoria",
+          "frecuencia_pct": 6.6,
+          "fuente": "Fitzpatrick N, Solano MA. Predictive variables for complications after TPLO with stifle inspection by arthrotomy in 1000 consecutive dogs. Vet Surg. 2010;39(4):460-74. doi:10.1111/j.1532-950X.2010.00663.x",
+          "ref": "Fitzpatrick y Solano, 2010",
+          "contexto": "más en perros grandes y machos enteros"
+        },
+        {
+          "texto": "Lesión del menisco posterior a la cirugía",
+          "frecuencia_pct": 2.8,
+          "fuente": "Fitzpatrick N, Solano MA. Predictive variables for complications after TPLO with stifle inspection by arthrotomy in 1000 consecutive dogs. Vet Surg. 2010;39(4):460-74. doi:10.1111/j.1532-950X.2010.00663.x",
+          "ref": "Fitzpatrick y Solano, 2010"
+        },
+        {
+          "texto": "Necesidad de reintervención por una complicación (dato de revisión: 2–4 %)",
+          "frecuencia_pct": null,
+          "fuente": "Bergh MS, Peirone B. Complications of tibial plateau levelling osteotomy in dogs. Vet Comp Orthop Traumatol. 2012;25(5):349-58. doi:10.3415/VCOT-11-09-0122",
+          "ref": "Bergh y Peirone, 2012"
+        },
+        {
+          "texto": "Fractura, rotura o aflojamiento del implante",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Reposo 8–12 semanas con paseos controlados",
+        "Radiografía de control a las 6–8 semanas",
+        "Rehabilitación"
+      ],
+      "compromisos": [
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (8–12 semanas, aumentando según indique el veterinario)",
+        "Evitar suelos resbaladizos y escaleras; usar alfombras o una toalla bajo el abdomen como apoyo si se indica",
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Venir a la radiografía de control para comprobar que el hueso ha soldado",
+        "Controlar el peso",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "TTA",
+        "Osteotomía basada en el CORA (CBLO)",
+        "Sutura extracapsular lateral",
+        "Tratamiento conservador (reposo, control de peso, antiinflamatorios)"
+      ],
+      "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
+      "recidiva": "El otro ligamento cruzado se rompe con frecuencia en los años siguientes."
+    },
+    {
+      "id": "tta",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Rotura de ligamento cruzado: TTA",
+      "nombre_en": "Cruciate ligament rupture: TTA",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos",
+      "finalidad": "Adelantar la tuberosidad de la tibia con un implante para estabilizar la rodilla sin el ligamento cruzado craneal.",
+      "preparacion": [
+        "Radiografías de planificación",
+        "Ayuno de sólidos según indicación del centro"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones graves",
+          "frecuencia_pct": 13.4,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017",
+          "contexto": "1.613 perros"
+        },
+        {
+          "texto": "Infección superficial de la herida",
+          "frecuencia_pct": 6.9,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Lesión del menisco posterior",
+          "frecuencia_pct": 2,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Luxación de rótula",
+          "frecuencia_pct": 1.2,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Infección profunda o apertura de la herida",
+          "frecuencia_pct": 1.1,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Fallo del implante",
+          "frecuencia_pct": 1,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Fractura",
+          "frecuencia_pct": 0.9,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        },
+        {
+          "texto": "Artritis séptica",
+          "frecuencia_pct": 0.4,
+          "fuente": "Costa M, Craig D, Cambridge T, et al. Major complications of tibial tuberosity advancement in 1613 dogs. Vet Surg. 2017;46(4):494-500. doi:10.1111/vsu.12649",
+          "ref": "Costa et al., 2017"
+        }
+      ],
+      "cuidados": [
+        "Reposo 8–12 semanas con paseos controlados",
+        "Radiografía de control",
+        "Rehabilitación"
+      ],
+      "compromisos": [
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (8–12 semanas)",
+        "Evitar suelos resbaladizos y escaleras; usar alfombras o una toalla bajo el abdomen como apoyo si se indica",
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Venir a la radiografía de control",
+        "Controlar el peso",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "TPLO",
+        "CBLO",
+        "Sutura extracapsular lateral",
+        "Tratamiento conservador"
+      ],
+      "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
+      "recidiva": "El otro ligamento cruzado se rompe con frecuencia en los años siguientes.",
+      "nota_alcance": "En bóxer, un estudio encontró más complicaciones tras TTA que en otras razas."
+    },
+    {
+      "id": "cblo",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Rotura de ligamento cruzado: osteotomía basada en el CORA (CBLO)",
+      "nombre_en": "Cruciate ligament rupture: CORA-based leveling osteotomy (CBLO)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos",
+      "finalidad": "Corte curvo de la tibia en el centro de rotación de la deformidad, girado y fijado con placa, para estabilizar la rodilla. Es una alternativa a la TPLO, útil en perros jóvenes o con deformidades.",
+      "preparacion": [
+        "Radiografías de planificación",
+        "Ayuno de sólidos según indicación del centro"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 16,
+          "fuente": "Kishi EN, Hulse D. Owner evaluation of a CORA-based leveling osteotomy for treatment of cranial cruciate ligament injury in dogs. Vet Surg. 2016;45(4):507-14. doi:10.1111/vsu.12472",
+          "ref": "Kishi y Hulse, 2016",
+          "contexto": "70 rodillas"
+        },
+        {
+          "texto": "Lesión tardía del menisco",
+          "frecuencia_pct": 8.6,
+          "fuente": "Kishi EN, Hulse D. Owner evaluation of a CORA-based leveling osteotomy for treatment of cranial cruciate ligament injury in dogs. Vet Surg. 2016;45(4):507-14. doi:10.1111/vsu.12472",
+          "ref": "Kishi y Hulse, 2016",
+          "contexto": "6 de 70"
+        },
+        {
+          "texto": "Complicaciones de la herida",
+          "frecuencia_pct": 4.3,
+          "fuente": "Kishi EN, Hulse D. Owner evaluation of a CORA-based leveling osteotomy for treatment of cranial cruciate ligament injury in dogs. Vet Surg. 2016;45(4):507-14. doi:10.1111/vsu.12472",
+          "ref": "Kishi y Hulse, 2016",
+          "contexto": "3 de 70"
+        },
+        {
+          "texto": "Problemas del implante",
+          "frecuencia_pct": 2.9,
+          "fuente": "Kishi EN, Hulse D. Owner evaluation of a CORA-based leveling osteotomy for treatment of cranial cruciate ligament injury in dogs. Vet Surg. 2016;45(4):507-14. doi:10.1111/vsu.12472",
+          "ref": "Kishi y Hulse, 2016",
+          "contexto": "2 de 70"
+        }
+      ],
+      "cuidados": [
+        "Reposo 8–12 semanas",
+        "Radiografía de control",
+        "Rehabilitación"
+      ],
+      "compromisos": [
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (8–12 semanas)",
+        "Evitar suelos resbaladizos y escaleras; usar alfombras o una toalla bajo el abdomen como apoyo si se indica",
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Venir a la radiografía de control",
+        "Controlar el peso",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "TPLO",
+        "TTA",
+        "Sutura extracapsular lateral",
+        "Tratamiento conservador"
+      ],
+      "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
+      "recidiva": null
+    },
+    {
+      "id": "sutura-lateral",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Rotura de ligamento cruzado: sutura extracapsular lateral",
+      "nombre_en": "Cruciate ligament rupture: lateral extracapsular suture",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "45–90 minutos",
+      "finalidad": "Estabilizar la rodilla con una sutura resistente por fuera de la articulación mientras se forma tejido fibroso. Más usada en perros pequeños y gatos.",
+      "preparacion": [
+        "Radiografías",
+        "Ayuno de sólidos según indicación del centro"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 17.4,
+          "fuente": "Casale SA, McCarthy RJ. Complications associated with lateral fabellotibial suture surgery for cranial cruciate ligament injury in dogs: 363 cases (1997-2005). J Am Vet Med Assoc. 2009;234(2):229-35. doi:10.2460/javma.234.2.229",
+          "ref": "Casale y McCarthy, 2009",
+          "contexto": "363 cirugías; más en perros pesados y jóvenes"
+        },
+        {
+          "texto": "Segunda cirugía para resolver una complicación",
+          "frecuencia_pct": 7.2,
+          "fuente": "Casale SA, McCarthy RJ. Complications associated with lateral fabellotibial suture surgery for cranial cruciate ligament injury in dogs: 363 cases (1997-2005). J Am Vet Med Assoc. 2009;234(2):229-35. doi:10.2460/javma.234.2.229",
+          "ref": "Casale y McCarthy, 2009"
+        },
+        {
+          "texto": "Rotura o aflojamiento de la sutura, infección o reacción al implante",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Reposo 6–8 semanas",
+        "Rehabilitación"
+      ],
+      "compromisos": [
+        "Reposo estricto en un espacio reducido (jaula o habitación pequeña sin muebles a los que subir) durante el tiempo indicado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (6–8 semanas)",
+        "Evitar suelos resbaladizos y escaleras; usar alfombras o una toalla bajo el abdomen como apoyo si se indica",
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Controlar el peso",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "TPLO",
+        "TTA",
+        "CBLO",
+        "Tratamiento conservador"
+      ],
+      "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
+      "recidiva": null
+    },
+    {
+      "id": "enterotomia",
+      "grupo": "Abdomen",
+      "nombre": "Cuerpo extraño intestinal: enterotomía",
+      "nombre_en": "Intestinal foreign body: enterotomy",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "60–120 minutos",
+      "finalidad": "Abrir el intestino para extraer el cuerpo extraño. Si una parte del intestino está dañada, puede ser necesario extirparla (enterectomía), lo que se decide durante la cirugía.",
+      "preparacion": [
+        "Estabilización con fluidos si hay deshidratación",
+        "Radiografías o ecografía",
+        "Analítica"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Apertura de la sutura intestinal (dehiscencia) con peritonitis",
+          "frecuencia_pct": 2.0,
+          "fuente": "Strelchik A, Coleman MC, Scharf VF, et al. Intestinal incisional dehiscence rate following enterotomy for foreign body removal in 247 dogs. J Am Vet Med Assoc. 2019;255(6):695-699. doi:10.2460/javma.255.6.695",
+          "ref": "Strelchik et al., 2019",
+          "contexto": "247 perros; es la complicación más grave y suele requerir otra cirugía"
+        },
+        {
+          "texto": "Necesidad de extirpar un tramo de intestino",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Íleo (el intestino tarda en moverse), vómitos",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección de la herida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Hospitalización",
+        "Reintroducción gradual de la comida",
+        "Control de la herida"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar solo la comida indicada, en pequeñas cantidades, durante los días indicados",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (10–14 días)",
+        "Impedir el acceso a juguetes, huesos, calcetines u otros objetos que pueda tragar",
+        "Llamar de inmediato si vomita, se decae, tiene el abdomen hinchado o dolorido o no come",
+        "Acudir a las revisiones programadas y a la retirada de puntos"
+      ],
+      "alternativas": [
+        "Endoscopia, si el objeto está en el estómago y es accesible",
+        "Esperar con vigilancia, solo si el objeto puede avanzar sin obstruir"
+      ],
+      "sin_tratamiento": "La obstrucción puede perforar el intestino y causar peritonitis mortal.",
+      "recidiva": null
+    },
+    {
+      "id": "cistotomia",
+      "grupo": "Abdomen",
+      "nombre": "Cálculos urinarios: cistotomía",
+      "nombre_en": "Bladder stones: cystotomy",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "45–90 minutos",
+      "finalidad": "Abrir la vejiga para extraer los cálculos y enviarlos a analizar. El análisis determina la dieta o el tratamiento para evitar que se formen de nuevo.",
+      "preparacion": [
+        "Radiografía o ecografía reciente",
+        "Analítica de sangre y orina"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cálculos que quedan tras la cirugía",
+          "frecuencia_pct": 20,
+          "fuente": "Grant DC, Harper TAM, Werre SR. Frequency of incomplete urolith removal, complications, and diagnostic imaging following cystotomy for removal of uroliths from the lower urinary tract in dogs: 128 cases (1994-2006). J Am Vet Med Assoc. 2010;236(7):763-6. doi:10.2460/javma.236.7.763",
+          "ref": "Grant et al., 2010",
+          "contexto": "9 de 44 perros en los que se pudo comprobar; por eso se hace radiografía de control"
+        },
+        {
+          "texto": "Complicaciones de la cirugía",
+          "frecuencia_pct": 4,
+          "fuente": "Grant DC, Harper TAM, Werre SR. Frequency of incomplete urolith removal, complications, and diagnostic imaging following cystotomy for removal of uroliths from the lower urinary tract in dogs: 128 cases (1994-2006). J Am Vet Med Assoc. 2010;236(7):763-6. doi:10.2460/javma.236.7.763",
+          "ref": "Grant et al., 2010",
+          "contexto": "5 de 128"
+        },
+        {
+          "texto": "Sangre en la orina los primeros días",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Fuga de orina o infección",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Sacarlo a orinar a menudo",
+        "Radiografía de control",
+        "Dieta según el análisis del cálculo"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Sacarlo a orinar con frecuencia y avisar si hace fuerza sin orinar",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Seguir la dieta o el tratamiento indicado según el análisis del cálculo, de forma indefinida si se pauta así",
+        "Venir a la radiografía o analítica de control",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Disolución con dieta (según el tipo de cálculo)",
+        "Extracción por sondaje o técnicas mínimamente invasivas, según tamaño y centro"
+      ],
+      "sin_tratamiento": "Riesgo de infección urinaria, dolor y obstrucción de la uretra, que es una urgencia.",
+      "recidiva": "Los cálculos pueden volver a formarse si no se sigue la dieta o el tratamiento."
+    },
+    {
+      "id": "dtg",
+      "grupo": "Abdomen",
+      "nombre": "Dilatación-torsión gástrica: cirugía de urgencia y gastropexia",
+      "nombre_en": "Gastric dilatation-volvulus: emergency surgery and gastropexy",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "60–150 minutos",
+      "finalidad": "Descomprimir y recolocar el estómago, valorar el bazo y la pared gástrica y fijar el estómago a la pared abdominal (gastropexia) para evitar que vuelva a girarse.",
+      "preparacion": [
+        "Estabilización urgente (fluidos, descompresión)",
+        "Analítica, lactato y ECG"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento (global)",
+          "frecuencia_pct": 10,
+          "fuente": "Mackenzie G, Barnhart M, Kennedy S, DeHoff W, Schertel E. A retrospective study of factors influencing survival following surgery for gastric dilatation-volvulus syndrome in 306 dogs. J Am Anim Hosp Assoc. 2010;46(2):97-102. doi:10.5326/0460097",
+          "ref": "Mackenzie et al., 2010",
+          "contexto": "306 perros; más riesgo con arritmias, si hay que extirpar bazo o parte del estómago"
+        },
+        {
+          "texto": "Fallecimiento tras la cirugía",
+          "frecuencia_pct": 6.1,
+          "fuente": "Mackenzie G, Barnhart M, Kennedy S, DeHoff W, Schertel E. A retrospective study of factors influencing survival following surgery for gastric dilatation-volvulus syndrome in 306 dogs. J Am Anim Hosp Assoc. 2010;46(2):97-102. doi:10.5326/0460097",
+          "ref": "Mackenzie et al., 2010"
+        },
+        {
+          "texto": "Arritmias cardiacas",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Necrosis de la pared del estómago",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Peritonitis, coagulopatía",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "cuidados": [
+        "Hospitalización con monitorización y ECG",
+        "Comida en pequeñas tomas",
+        "Control de la herida"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar varias tomas pequeñas al día y evitar el ejercicio después de comer",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (2 semanas)",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Acudir de urgencia si intenta vomitar sin éxito o se le hincha el abdomen",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Eutanasia, si el pronóstico es muy malo o no es posible la cirugía"
+      ],
+      "sin_tratamiento": "Es mortal en pocas horas.",
+      "recidiva": "Con gastropexia, la torsión rara vez se repite; puede haber nuevas dilataciones sin giro."
     },
     {
       "id": "dental",
+      "grupo": "Boca",
       "nombre": "Limpieza dental y extracciones",
+      "nombre_en": "Dental cleaning and extractions",
       "especies": [
         "perro",
         "gato"
@@ -214,27 +1294,32 @@
         {
           "texto": "Sangrado de los alveolos",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Dolor e inflamación oral los primeros días",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Restos radiculares que requieran otra intervención",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Fractura mandibular en piezas con pérdida ósea importante",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Comunicación oronasal tras extraer caninos superiores",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
@@ -242,18 +1327,27 @@
         "Analgesia pautada",
         "Higiene dental en casa"
       ],
+      "compromisos": [
+        "Dar comida blanda los días indicados y no dar juguetes duros, huesos ni palos",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Empezar la higiene dental en casa cuando se indique",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar si sangra la boca, no come o tiene mal olor intenso",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "Tratamiento médico temporal",
         "Limpieza sin extracciones si el estado de las piezas lo permite"
       ],
       "sin_tratamiento": "Progresión de la enfermedad periodontal, dolor, infección y pérdida de piezas.",
       "recidiva": "El sarro vuelve a formarse; la frecuencia de nuevas limpiezas depende de la higiene en casa.",
-      "nota_alcance": "El número de extracciones se decide con el animal anestesiado y las radiografías. Indicar en el consentimiento si se autoriza extraer lo necesario hasta el techo de gasto o si hay que llamar antes.",
-      "nombre_en": "Dental cleaning and extractions"
+      "nota_alcance": "El número de extracciones se decide con el animal anestesiado y las radiografías. Indicar en el consentimiento si se autoriza extraer lo necesario hasta el techo de gasto o si hay que llamar antes."
     },
     {
       "id": "mastectomia",
+      "grupo": "Oncología y piel",
       "nombre": "Mastectomía (parcial, regional o de cadena)",
+      "nombre_en": "Mastectomy",
       "especies": [
         "perro",
         "gato"
@@ -267,24 +1361,30 @@
       ],
       "complicaciones": [
         {
-          "texto": "Seroma, hematoma o infección de la herida",
-          "frecuencia_pct": null,
-          "fuente": null
+          "texto": "Complicaciones de la herida (seroma, absceso, dehiscencia, infección)",
+          "frecuencia_pct": 16.9,
+          "fuente": "Evans BJ, Holt DE, Stefanovski D, Sorenmo KU. Factors influencing complications following mastectomy procedures in dogs with mammary gland tumors: 140 cases (2009-2015). J Am Vet Med Assoc. 2021;258(3):295-302. doi:10.2460/javma.258.3.295",
+          "ref": "Evans et al., 2021",
+          "contexto": "154 mastectomías en perras; una de cada tres requirió hospitalización. Más riesgo en perras grandes y cirugías bilaterales o de cadena"
         },
         {
-          "texto": "Dehiscencia por tensión de la sutura",
-          "frecuencia_pct": null,
-          "fuente": null
+          "texto": "Infección de la herida",
+          "frecuencia_pct": 8.9,
+          "fuente": "Spåre P, Ljungvall I, Ljungvall K, Bergström A. Evaluation of post-operative complications after mastectomy performed without perioperative antimicrobial prophylaxis in dogs. Acta Vet Scand. 2021;63:35. doi:10.1186/s13028-021-00600-3",
+          "ref": "Spåre et al., 2021",
+          "contexto": "135 perras; 1,7 % si se extirpa una sola mama"
         },
         {
           "texto": "Dolor postoperatorio",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Aparición de nuevos nódulos o metástasis según el tipo de tumor",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
@@ -292,18 +1392,29 @@
         "Reposo",
         "Revisión con el resultado de la biopsia"
       ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Paseos cortos con correa, sin correr, saltar ni jugar, durante el tiempo indicado (2 semanas)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "No bañar al animal ni mojar la herida hasta que se indique",
+        "Volver a por el resultado de la biopsia para decidir el seguimiento",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "Seguimiento sin cirugía",
         "Cirugía más o menos extensa",
         "Derivación a oncología"
       ],
       "sin_tratamiento": "Crecimiento del nódulo, ulceración y, si es maligno, posible diseminación.",
-      "recidiva": "Depende del diagnóstico histopatológico; se informará con el resultado.",
-      "nombre_en": "Mastectomy"
+      "recidiva": "Depende del diagnóstico histopatológico; se informará con el resultado."
     },
     {
       "id": "nodulo-cutaneo",
+      "grupo": "Oncología y piel",
       "nombre": "Extirpación de nódulo cutáneo o subcutáneo",
+      "nombre_en": "Removal of a skin or subcutaneous lump",
       "especies": [
         "perro",
         "gato"
@@ -319,34 +1430,46 @@
         {
           "texto": "Seroma, hematoma o infección",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Dehiscencia",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         },
         {
           "texto": "Márgenes incompletos que obliguen a ampliar la cirugía",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
         "Proteger la herida",
         "Revisión con el resultado de la biopsia"
       ],
+      "compromisos": [
+        "Mantener el collar isabelino o el body puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Revisar la herida a diario y no aplicar productos que no haya indicado el veterinario",
+        "Volver a por el resultado de la biopsia",
+        "Acudir a las revisiones programadas y a la retirada de puntos",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "Citología y seguimiento",
         "Biopsia incisional previa"
       ],
       "sin_tratamiento": "Depende de la naturaleza del nódulo.",
-      "recidiva": "Depende del diagnóstico histopatológico y de los márgenes.",
-      "nombre_en": "Removal of a skin or subcutaneous lump"
+      "recidiva": "Depende del diagnóstico histopatológico y de los márgenes."
     },
     {
       "id": "pruebas-diagnosticas",
+      "grupo": "Otros",
       "nombre": "Anestesia o sedación para pruebas diagnósticas",
+      "nombre_en": "Anaesthesia or sedation for diagnostic tests",
       "especies": [
         "perro",
         "gato"
@@ -361,18 +1484,23 @@
         {
           "texto": "Complicaciones propias de la prueba (sangrado tras biopsia, perforación en endoscopia…)",
           "frecuencia_pct": null,
-          "fuente": null
+          "fuente": null,
+          "ref": null
         }
       ],
       "cuidados": [
         "Vigilar la recuperación las primeras horas en casa"
       ],
+      "compromisos": [
+        "Vigilar al animal las primeras horas en casa y ofrecer agua y comida cuando se indique",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
       "alternativas": [
         "Otras pruebas sin anestesia, con menor información"
       ],
       "sin_tratamiento": "Se retrasa o no se llega al diagnóstico.",
-      "recidiva": null,
-      "nombre_en": "Anaesthesia or sedation for diagnostic tests"
+      "recidiva": null
     }
   ]
 }

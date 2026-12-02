@@ -4,7 +4,7 @@
 // Todas las traducciones deben revisarlas hablantes nativos con criterio veterinario antes de usarlas.
 
 const num = (n, loc, dec) => Number(n).toLocaleString(loc, dec != null ? { minimumFractionDigits: dec, maximumFractionDigits: dec } : undefined);
-export const pct = (n, loc) => `${n < 10 ? num(n, loc, 2) : Number(n).toLocaleString(loc, { maximumFractionDigits: 1 })} %`;
+export const pct = (n, loc) => `${Number(n).toLocaleString(loc, { maximumFractionDigits: n < 10 ? 2 : 1 })} %`;
 
 // Fragmentos que cambian con los datos (se generan igual en todos los idiomas)
 const ref = (s) => (r, loc) => s(num(r.fuente.n, loc), r.fuente.centros, r.asaBase, pct(r.pct, loc), pct(r.ic95[0], loc), pct(r.ic95[1], loc), num(r.unoDe, loc), pct(r.global, loc), r.especie);
@@ -67,6 +67,7 @@ export const TEXTOS = {
     eco: 'Información económica', importe: 'Importe', tipo: 'Tipo', cerrado: 'Cerrado', estimado: 'Estimado', techo: 'Techo de gasto autorizado', validez: 'Validez', dias: 'días', conceptos: 'Incluye',
     ecoTxt: 'Si durante el ingreso el coste previsto va a superar el techo de gasto, el centro lo comunicará antes al titular y anotará la autorización (fecha, hora e interlocutor) en la historia clínica.',
     ecoRef: 'Ver el presupuesto detallado en el documento de información económica con la misma referencia.',
+    compromisos: 'Compromisos del titular', compromisosTxt: 'Para que la recuperación vaya bien, me comprometo a:', compromisosAviso: 'No seguir estas indicaciones aumenta el riesgo de complicaciones. Si no puedo cumplir alguna, lo comunicaré al centro.',
     preguntas: 'Preguntas del titular y respuestas',
     declaracion: 'Declaración',
     declaracionTxt: 'Declaro que he recibido esta información con antelación, que la he leído y entendido, que he podido hacer preguntas y que se me han respondido. Sé que puedo retirar este consentimiento en cualquier momento antes del procedimiento. Autorizo lo descrito en este documento.',
@@ -134,6 +135,7 @@ export const TEXTOS = {
     eco: 'Cost information', importe: 'Amount', tipo: 'Type', cerrado: 'Fixed', estimado: 'Estimate', techo: 'Authorised spending limit', validez: 'Valid for', dias: 'days', conceptos: 'Includes',
     ecoTxt: 'If the expected cost is going to exceed the spending limit, the practice will tell the owner beforehand and record the authorisation (date, time and person) in the clinical record.',
     ecoRef: 'See the detailed estimate in the cost information document with the same reference.',
+    compromisos: 'Owner’s commitments', compromisosTxt: 'For the recovery to go well, I agree to:', compromisosAviso: 'Not following these instructions increases the risk of complications. If I cannot follow any of them, I will tell the practice.',
     preguntas: 'Owner’s questions and answers',
     declaracion: 'Declaration',
     declaracionTxt: 'I declare that I received this information in advance, that I have read and understood it, that I was able to ask questions and they were answered. I know I can withdraw this consent at any time before the procedure. I authorise what is described in this document.',
@@ -201,6 +203,7 @@ export const TEXTOS = {
     eco: 'Información económica', importe: 'Importe', tipo: 'Tipo', cerrado: 'Pechado', estimado: 'Estimado', techo: 'Teito de gasto autorizado', validez: 'Validez', dias: 'días', conceptos: 'Inclúe',
     ecoTxt: 'Se durante o ingreso o custo previsto vai superar o teito de gasto, o centro comunicarállo antes ao titular e anotará a autorización (data, hora e interlocutor) na historia clínica.',
     ecoRef: 'Ver o orzamento detallado no documento de información económica coa mesma referencia.',
+    compromisos: 'Compromisos do titular', compromisosTxt: 'Para que a recuperación vaia ben, comprométome a:', compromisosAviso: 'Non seguir estas indicacións aumenta o risco de complicacións. Se non podo cumprir algunha, comunicareillo ao centro.',
     preguntas: 'Preguntas do titular e respostas',
     declaracion: 'Declaración',
     declaracionTxt: 'Declaro que recibín esta información con antelación, que a lin e entendín, que puiden facer preguntas e que se me responderon. Sei que podo retirar este consentimento en calquera momento antes do procedemento. Autorizo o descrito neste documento.',
@@ -268,6 +271,7 @@ export const TEXTOS = {
     eco: 'Informação económica', importe: 'Valor', tipo: 'Tipo', cerrado: 'Fechado', estimado: 'Estimado', techo: 'Limite de despesa autorizado', validez: 'Validade', dias: 'dias', conceptos: 'Inclui',
     ecoTxt: 'Se durante o internamento o custo previsto for ultrapassar o limite de despesa, o centro comunicá-lo-á antes ao titular e registará a autorização (data, hora e interlocutor) na ficha clínica.',
     ecoRef: 'Ver o orçamento detalhado no documento de informação económica com a mesma referência.',
+    compromisos: 'Compromissos do titular', compromisosTxt: 'Para que a recuperação corra bem, comprometo-me a:', compromisosAviso: 'Não seguir estas indicações aumenta o risco de complicações. Se não puder cumprir alguma, informarei o centro.',
     preguntas: 'Perguntas do titular e respostas',
     declaracion: 'Declaração',
     declaracionTxt: 'Declaro que recebi esta informação com antecedência, que a li e compreendi, que pude fazer perguntas e que me foram respondidas. Sei que posso retirar este consentimento a qualquer momento antes do procedimento. Autorizo o descrito neste documento.',
@@ -335,6 +339,7 @@ export const TEXTOS = {
     eco: 'Information financière', importe: 'Montant', tipo: 'Type', cerrado: 'Forfaitaire', estimado: 'Estimatif', techo: 'Plafond de dépenses autorisé', validez: 'Validité', dias: 'jours', conceptos: 'Comprend',
     ecoTxt: 'Si, pendant l’hospitalisation, le coût prévu risque de dépasser le plafond de dépenses, l’établissement en informera au préalable le propriétaire et consignera l’autorisation (date, heure et interlocuteur) dans le dossier médical.',
     ecoRef: 'Voir le devis détaillé dans le document d’information financière portant la même référence.',
+    compromisos: 'Engagements du propriétaire', compromisosTxt: 'Pour que la convalescence se passe bien, je m’engage à :', compromisosAviso: 'Ne pas suivre ces consignes augmente le risque de complications. Si je ne peux pas en respecter une, j’en informerai l’établissement.',
     preguntas: 'Questions du propriétaire et réponses',
     declaracion: 'Déclaration',
     declaracionTxt: 'Je déclare avoir reçu ces informations à l’avance, les avoir lues et comprises, avoir pu poser des questions et avoir obtenu des réponses. Je sais que je peux retirer ce consentement à tout moment avant l’intervention. J’autorise ce qui est décrit dans ce document.',
@@ -402,6 +407,7 @@ export const TEXTOS = {
     eco: 'Kosteninformation', importe: 'Betrag', tipo: 'Art', cerrado: 'Festpreis', estimado: 'Schätzung', techo: 'Genehmigte Kostenobergrenze', validez: 'Gültigkeit', dias: 'Tage', conceptos: 'Enthält',
     ecoTxt: 'Sollten die voraussichtlichen Kosten während des Aufenthalts die Kostenobergrenze überschreiten, informiert die Praxis den Halter vorher und dokumentiert die Zustimmung (Datum, Uhrzeit und Gesprächspartner) in der Patientenakte.',
     ecoRef: 'Den detaillierten Kostenvoranschlag finden Sie im Dokument zur Kosteninformation mit derselben Referenz.',
+    compromisos: 'Verpflichtungen des Halters', compromisosTxt: 'Damit die Genesung gut verläuft, verpflichte ich mich:', compromisosAviso: 'Werden diese Anweisungen nicht befolgt, steigt das Risiko von Komplikationen. Kann ich eine davon nicht einhalten, informiere ich die Praxis.',
     preguntas: 'Fragen des Halters und Antworten',
     declaracion: 'Erklärung',
     declaracionTxt: 'Ich erkläre, dass ich diese Informationen rechtzeitig erhalten, gelesen und verstanden habe, dass ich Fragen stellen konnte und diese beantwortet wurden. Mir ist bekannt, dass ich diese Einwilligung jederzeit vor dem Eingriff widerrufen kann. Ich stimme dem in diesem Dokument Beschriebenen zu.',
@@ -469,6 +475,7 @@ export const TEXTOS = {
     eco: 'Informazioni economiche', importe: 'Importo', tipo: 'Tipo', cerrado: 'Fisso', estimado: 'Stimato', techo: 'Tetto di spesa autorizzato', validez: 'Validità', dias: 'giorni', conceptos: 'Comprende',
     ecoTxt: 'Se durante il ricovero il costo previsto dovesse superare il tetto di spesa, la struttura lo comunicherà prima al proprietario e annoterà l’autorizzazione (data, ora e interlocutore) nella cartella clinica.',
     ecoRef: 'Vedere il preventivo dettagliato nel documento di informazioni economiche con lo stesso riferimento.',
+    compromisos: 'Impegni del proprietario', compromisosTxt: 'Perché la convalescenza vada bene, mi impegno a:', compromisosAviso: 'Non seguire queste indicazioni aumenta il rischio di complicanze. Se non potrò rispettarne qualcuna, lo comunicherò alla struttura.',
     preguntas: 'Domande del proprietario e risposte',
     declaracion: 'Dichiarazione',
     declaracionTxt: 'Dichiaro di aver ricevuto queste informazioni con anticipo, di averle lette e comprese, di aver potuto fare domande e di aver ricevuto risposta. So di poter revocare questo consenso in qualsiasi momento prima della procedura. Autorizzo quanto descritto in questo documento.',
@@ -536,6 +543,7 @@ export const TEXTOS = {
     eco: 'Informació econòmica', importe: 'Import', tipo: 'Tipus', cerrado: 'Tancat', estimado: 'Estimat', techo: 'Límit de despesa autoritzat', validez: 'Validesa', dias: 'dies', conceptos: 'Inclou',
     ecoTxt: 'Si durant l’ingrés el cost previst ha de superar el límit de despesa, el centre ho comunicarà abans al titular i anotarà l’autorització (data, hora i interlocutor) a la història clínica.',
     ecoRef: 'Vegeu el pressupost detallat al document d’informació econòmica amb la mateixa referència.',
+    compromisos: 'Compromisos del titular', compromisosTxt: 'Perquè la recuperació vagi bé, em comprometo a:', compromisosAviso: 'No seguir aquestes indicacions augmenta el risc de complicacions. Si no en puc complir alguna, ho comunicaré al centre.',
     preguntas: 'Preguntes del titular i respostes',
     declaracion: 'Declaració',
     declaracionTxt: 'Declaro que he rebut aquesta informació amb antelació, que l’he llegida i entesa, que he pogut fer preguntes i que se m’han respost. Sé que puc retirar aquest consentiment en qualsevol moment abans del procediment. Autoritzo el que es descriu en aquest document.',

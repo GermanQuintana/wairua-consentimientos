@@ -125,7 +125,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:rgba(25
 
 .novale{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .nv{background:var(--ink);padding:30px 28px 34px}
-.nv h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;margin:0 0 12px;text-decoration:line-through;text-decoration-color:rgba(255,154,133,.55);text-decoration-thickness:1px}
+.nv h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;margin:0 0 12px;text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px;text-decoration-skip-ink:none}
 .nv p{margin:0;color:var(--muted);font-size:14.5px}
 
 /* ---------- Herramienta ---------- */
@@ -353,7 +353,7 @@ select option{background:var(--ink-2)}
 [data-tema=dia] .tab.is-active{background:var(--cyan);color:#fff}
 [data-tema=dia] .btn-ghost{background:#fff}
 [data-tema=dia] .modo{background:#fff6ea}
-[data-tema=dia] .nv h3{text-decoration-color:rgba(179,38,30,.5)}
+
 [data-tema=dia] .riesgo-card{background:#fff}
 [data-tema=dia] .ia-box{background:#eef5fd;border-color:#b9d3ee}
 [data-tema=dia] .toast{background:#0c1b2c;color:#fff}
