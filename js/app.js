@@ -1,5 +1,6 @@
 import { evaluar, sugerirASA, fmtPct } from './riesgo.js';
 import { montar, comprobar, nuevaReferencia, IDIOMAS_LOCALES } from './documento.js';
+import { TEXTOS } from './textos-documento.js';
 import { cargarClinica, guardarClinica, leerLogo, nuevoId } from './ajustes.js';
 import * as api from './api.js';
 
@@ -7,14 +8,45 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const estado = { R: null, ASA: null, OCV: null, PROCS: [], clinica: cargarClinica(), ref: nuevaReferencia(), doc: 'anestesia', ia: null, html: null };
+const estado = { R: null, ASA: null, OCV: null, PROCS: [], clinica: cargarClinica(), ref: nuevaReferencia(), doc: 'anestesia', ia: null, html: null, idiomaTocado: false };
+
+// ---------------------------------------------------------------- idioma de la interfaz
+const ui = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
+const tx = (es, en) => (ui() === 'en' ? en : es);
+const loc = () => (ui() === 'en' ? 'en-GB' : 'es-ES');
+const eur = (c) => (c / 100).toLocaleString(loc(), { style: 'currency', currency: 'EUR' });
+const pctUI = (n) => fmtPct(n, ui());
+
+function aplicarIdiomaUI() {
+  const en = ui() === 'en';
+  $$('[data-en]').forEach((el) => {
+    if (el.dataset.es == null) el.dataset.es = el.innerHTML;
+    el.innerHTML = en ? el.dataset.en : el.dataset.es;
+  });
+  $$('[data-en-ph]').forEach((el) => {
+    if (el.dataset.esPh == null) el.dataset.esPh = el.placeholder;
+    el.placeholder = en ? el.dataset.enPh : el.dataset.esPh;
+  });
+  $$('[data-en-label]').forEach((el) => {
+    if (el.dataset.esLabel == null) el.dataset.esLabel = el.getAttribute('aria-label');
+    el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.esLabel);
+  });
+  document.title = tx('Wairua Consentimiento · Consentimientos informados veterinarios', 'Wairua Consent · Veterinary informed consent');
+}
+
+// ---------------------------------------------------------------- tema
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  $('meta[name=theme-color]').content = tema === 'dia' ? '#ffffff' : '#05090f';
+  try { localStorage.setItem('wc.tema', tema); } catch {}
+}
 
 function toast(msg, tipo = '') {
   const t = $('#toast');
   t.textContent = msg;
   t.className = `toast is-on ${tipo}`;
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => (t.className = 'toast'), 4200);
+  toast._t = setTimeout(() => (t.className = 'toast'), 4600);
 }
 
 // ---------------------------------------------------------------- datos
@@ -28,16 +60,14 @@ async function cargarDatos() {
 }
 
 function leerFormulario() {
-  const f = $('#form');
-  const fd = new FormData(f);
+  const fd = new FormData($('#form'));
   const d = Object.fromEntries(fd.entries());
   d.pruebasRechazadas = fd.getAll('pruebasRechazadas');
   d.fueraHorario = fd.has('fueraHorario');
   d.locorregional = fd.has('locorregional');
   d.bilingue = fd.has('bilingue');
-  const a = parseInt(d.edadAnios || 0, 10), m = parseInt(d.edadMeses || 0, 10);
-  d.edadMeses = d.edadAnios || d.edadMeses ? a * 12 + m : null;
-  d.edadTexto = d.edadMeses == null ? '' : [a ? `${a} ${a === 1 ? 'año' : 'años'}` : '', m ? `${m} ${m === 1 ? 'mes' : 'meses'}` : ''].filter(Boolean).join(' y ') || '0 meses';
+  const a = parseInt(d.edadA || 0, 10), m = parseInt(d.edadM || 0, 10);
+  d.edadMeses = d.edadA || d.edadM ? a * 12 + m : null;
   d.duracionMin = parseInt(d.duracionMin, 10) || null;
   return d;
 }
@@ -46,17 +76,20 @@ const procActual = (d) => estado.PROCS.find((p) => p.id === d.procId) || null;
 
 // ---------------------------------------------------------------- render estático
 function pintarLanding() {
-  $('#principios').innerHTML = estado.OCV.principios.map((p) => `<li>${esc(p)}</li>`).join('');
-  $('#minimos').innerHTML = estado.OCV.contenido_minimo.map((c) => `<li><h3>${esc(c.titulo)}</h3><p>${c.campos.map(esc).join(', ')}.</p></li>`).join('');
-  $('#novale').innerHTML = estado.OCV.no_vale.map((n) => `<div class="nv"><h3>${esc(n.titulo)}</h3><p>${esc(n.detalle)}</p></div>`).join('');
-  $('#asa-guia').innerHTML = Object.entries(estado.ASA.clases).map(([k, v]) => `<div class="asa-g"><b>ASA ${k}</b> <span>${esc(v.definicion)}</span><p>${v.ejemplos.map(esc).join(' · ')}</p></div>`).join('') + `<p class="fine">${esc(estado.ASA.sufijo_E)} Fuente: ${esc(estado.ASA.fuente)}</p>`;
+  const en = ui() === 'en';
+  const O = estado.OCV;
+  $('#principios').innerHTML = (en ? O.principios_en : O.principios).map((p) => `<li>${esc(p)}</li>`).join('');
+  $('#minimos').innerHTML = O.contenido_minimo.map((c) => `<li><h3>${esc(en ? c.titulo_en : c.titulo)}</h3><p>${(en ? c.campos_en : c.campos).map(esc).join(', ')}.</p></li>`).join('');
+  $('#novale').innerHTML = O.no_vale.map((n) => `<div class="nv"><h3>${esc(en ? n.titulo_en : n.titulo)}</h3><p>${esc(en ? n.detalle_en : n.detalle)}</p></div>`).join('');
+  $('#asa-guia').innerHTML = Object.entries(estado.ASA.clases).map(([k, v]) => `<div class="asa-g"><b>ASA ${k}</b> <span>${esc(en ? v.definicion_en : v.definicion)}</span><p>${(en ? v.ejemplos_en : v.ejemplos).map(esc).join(' · ')}</p></div>`).join('') + `<p class="fine">${esc(en ? estado.ASA.sufijo_E_en : estado.ASA.sufijo_E)} ${tx('Fuente', 'Source')}: ${esc(estado.ASA.fuente)}</p>`;
+  $('#modo').textContent = api.modo === 'demo' ? tx('Modo demo · IA simulada', 'Demo mode · simulated AI') : tx('Conectado a Wairua', 'Connected to Wairua');
 }
 
 function pintarProcedimientos() {
   const esp = $('[name=especie]:checked').value;
   const sel = $('#procId');
   const actual = sel.value;
-  sel.innerHTML = estado.PROCS.filter((p) => p.especies.includes(esp)).map((p) => `<option value="${p.id}">${esc(p.nombre)}</option>`).join('') + '<option value="otro">Otro procedimiento…</option>';
+  sel.innerHTML = estado.PROCS.filter((p) => p.especies.includes(esp)).map((p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`).join('') + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;
   if ([...sel.options].some((o) => o.value === actual)) sel.value = actual;
 }
 
@@ -64,9 +97,18 @@ function pintarVeterinarios() {
   const sel = $('#vetId');
   const actual = sel.value;
   const vs = estado.clinica.veterinarios;
-  sel.innerHTML = vs.length ? vs.map((v) => `<option value="${v.id}">${esc(v.nombre)}${v.colegiado ? ` · n.º ${esc(v.colegiado)}` : ''}</option>`).join('') : '<option value="">Añade veterinarios en «Datos de la clínica»</option>';
+  sel.innerHTML = vs.length ? vs.map((v) => `<option value="${v.id}">${esc(v.nombre)}${v.colegiado ? ` · ${tx('n.º', 'no.')} ${esc(v.colegiado)}` : ''}</option>`).join('') : `<option value="">${tx('Añade veterinarios en «Datos de la clínica»', 'Add veterinarians in “Practice details”')}</option>`;
   if (vs.some((v) => v.id === actual)) sel.value = actual;
 }
+
+const MOTIVOS = {
+  soplo: (v) => tx(`Soplo grado ${v}/6`, `Grade ${v}/6 murmur`),
+  deshidratacion: (v) => tx(`Deshidratación ${v}`, `${{ leve: 'Mild', moderada: 'Moderate', grave: 'Severe' }[v]} dehydration`),
+  braquicefalo: () => tx('Raza braquicéfala', 'Brachycephalic breed'),
+  condicion: (v) => tx(`Condición corporal: ${v}`, `Body condition: ${{ sobrepeso: 'overweight', obeso: 'obese', caquexico: 'cachectic' }[v] || v}`),
+  pediatrico: () => tx('Menor de 12 semanas', 'Under 12 weeks'),
+  hto: (v) => tx(`Hematocrito ${v} %`, `PCV ${v}%`),
+};
 
 // ---------------------------------------------------------------- render dinámico
 function actualizar() {
@@ -79,7 +121,7 @@ function actualizar() {
 
   // ASA sugerido
   const sug = sugerirASA({ ...d }, estado.ASA);
-  $('#asa-sug').innerHTML = `<span>Clase mínima según lo que has marcado</span><b>ASA ${sug.clase}</b>${sug.motivos.length ? `<small>${sug.motivos.map(esc).join('<br>')}</small>` : '<small>Sin hallazgos que suban la clase. Revisa la exploración y el historial.</small>'}`;
+  $('#asa-sug').innerHTML = `<span>${tx('Clase mínima según lo que has marcado', 'Minimum class from what you entered')}</span><b>ASA ${sug.clase}</b>${sug.motivos.length ? `<small>${sug.motivos.map((m) => `${esc(MOTIVOS[m.tipo](m.valor))} → ASA ${m.clase}`).join('<br>')}</small>` : `<small>${tx('Sin hallazgos que suban la clase. Revisa la exploración y el historial.', 'Nothing entered raises the class. Check the examination and history.')}</small>`}`;
   if (!actualizar._tocadoASA) {
     const r = $(`[name=asa][value="${sug.clase}"]`);
     if (r) { r.checked = true; d.asa = sug.clase; }
@@ -87,79 +129,95 @@ function actualizar() {
 
   // Riesgo
   const riesgo = evaluar(d, estado.R);
-  pintarRiesgo(riesgo, d);
+  pintarRiesgo(riesgo);
 
   // Comprobación guía OCV
-  const checks = comprobar(d, estado.clinica, proc);
+  const checks = comprobar(d, estado.clinica, proc, ui());
   const dias = d.fechaPrevista ? Math.round((new Date(d.fechaPrevista) - new Date(new Date().toDateString())) / 864e5) : null;
   if (dias != null && dias < (estado.clinica.antelacionDias ?? 2) && d.programacion === 'programada') {
-    checks.push({ titulo: 'Antelación', ok: false, falta: [`faltan ${Math.max(dias, 0)} días: envíalo hoy y guarda el justificante`] });
+    const n = Math.max(dias, 0);
+    checks.push({ titulo: tx('Antelación', 'Advance notice'), ok: false, falta: [tx(`faltan ${n} días: envíalo hoy y guarda el justificante`, `${n} days to go: send it today and keep proof`)] });
   }
   const ok = checks.filter((c) => c.ok).length;
-  $('#checklist').innerHTML = `<div class="ck-head"><b>Guía colegial</b><span>${ok} de ${checks.length} apartados completos</span></div>
-    <ul>${checks.map((c) => `<li class="${c.ok ? 'ok' : 'falta'}"><span>${esc(c.titulo)}</span>${c.ok ? '' : `<small>Falta: ${c.falta.map(esc).join(', ')}</small>`}</li>`).join('')}</ul>`;
+  $('#checklist').innerHTML = `<div class="ck-head"><b>${tx('Guía colegial', 'OCV guide')}</b><span>${tx(`${ok} de ${checks.length} apartados completos`, `${ok} of ${checks.length} sections complete`)}</span></div>
+    <ul>${checks.map((c) => `<li class="${c.ok ? 'ok' : 'falta'}"><span>${esc(c.titulo)}</span>${c.ok ? '' : `<small>${tx('Falta', 'Missing')}: ${c.falta.map(esc).join(', ')}</small>`}</li>`).join('')}</ul>`;
 
   // Documento
   const lang = IDIOMAS_LOCALES.includes(d.idioma) ? d.idioma : 'es';
-  estado.html = montar({ d, riesgo, proc, clinica: estado.clinica, ia: estado.ia, ref: estado.ref, lang });
-  if (d.bilingue && lang !== 'es') {
-    const es = montar({ d, riesgo, proc, clinica: estado.clinica, ia: estado.ia, ref: estado.ref, lang: 'es' });
-    for (const k of Object.keys(es)) estado.html[k] += es[k];
-  }
-  const traducido = estado.ia?.html && estado.ia.idioma === d.idioma;
-  if (traducido) for (const k of Object.keys(estado.html)) estado.html[k] = estado.ia.html[k] + (d.bilingue ? montar({ d, riesgo, proc, clinica: estado.clinica, ia: estado.ia, ref: estado.ref, lang: 'es' })[k] : '');
+  const traducido = !!(estado.ia?.html && estado.ia.idioma === d.idioma);
+  const base = montar({ d, riesgo, proc, clinica: estado.clinica, ia: estado.ia, ref: estado.ref, lang });
+  const es = d.bilingue && d.idioma !== 'es' ? montar({ d, riesgo, proc, clinica: estado.clinica, ia: estado.ia, ref: estado.ref, lang: 'es' }) : null;
+  estado.html = {};
+  for (const k of Object.keys(base)) estado.html[k] = (traducido ? estado.ia.html[k] : base[k]) + (es ? es[k] : '');
   $('#papel').innerHTML = estado.html[estado.doc];
-  $('#papel').classList.toggle('ia-pend', !IDIOMAS_LOCALES.includes(d.idioma) && !traducido);
-  estado.d = d; estado.riesgo = riesgo; estado.proc = proc;
+
+  // Aviso de idioma
+  const aviso = $('#aviso-idioma');
+  if (d.idioma === 'es' || traducido) aviso.hidden = true;
+  else {
+    aviso.hidden = false;
+    aviso.textContent = d.idioma === 'eu'
+      ? tx('El euskera lo traduce la IA. Pulsa «Revisar con IA»; mientras tanto ves la versión en español.', 'Basque is translated by the AI. Press “Review with AI”; until then you see the Spanish version.')
+      : tx('La plantilla ya está traducida. La ficha del procedimiento y el texto que escribes siguen en español: tradúcelos con «Revisar con IA» o revísalos antes de imprimir.', 'The template is already translated. The procedure sheet and anything you type stay in Spanish: translate them with “Review with AI” or check them before printing.');
+  }
+  Object.assign(estado, { d, riesgo, proc });
 }
 
-function pintarRiesgo(r, d) {
+function pintarRiesgo(r) {
   const el = $('#riesgo-card');
-  if (!r) { el.innerHTML = '<p class="fine">Elige la clase ASA para ver el riesgo anestésico.</p>'; return; }
+  if (!r) { el.innerHTML = `<p class="fine">${tx('Elige la clase ASA para ver el riesgo anestésico.', 'Choose the ASA class to see the anaesthetic risk.')}</p>`; return; }
+  const T = TEXTOS[ui()];
   el.dataset.nivel = r.nivel.replace(' ', '-');
+  const especie = r.especie === 'perro' ? tx('perros', 'dogs') : tx('gatos', 'cats');
   el.innerHTML = `
     <div class="rc-main">
       <div class="rc-asa"><span>ASA</span><b>${r.asa}</b></div>
-      <div class="rc-num"><b>${fmtPct(r.pct)}</b><span>mortalidad anestésica de referencia · 1 de cada ${r.unoDe.toLocaleString('es-ES')}</span><small>IC 95 % ${fmtPct(r.ic95[0])}–${fmtPct(r.ic95[1])} · ${r.especie === 'perro' ? 'perros' : 'gatos'}, n = ${r.fuente.n.toLocaleString('es-ES')}</small></div>
-      <div class="rc-nivel">Riesgo ${r.nivel}</div>
+      <div class="rc-num"><b>${pctUI(r.pct)}</b><span>${tx('mortalidad anestésica de referencia', 'reference anaesthetic mortality')} · ${tx('1 de cada', '1 in')} ${r.unoDe.toLocaleString(loc())}</span><small>${tx('IC 95 %', '95% CI')} ${pctUI(r.ic95[0])}–${pctUI(r.ic95[1])} · ${especie}, n = ${r.fuente.n.toLocaleString(loc())}</small></div>
+      <div class="rc-nivel">${tx('Riesgo', 'Risk')} ${T.niveles[r.nivel]}</div>
     </div>
-    ${r.factores.length ? `<ul class="rc-f">${r.factores.map((f) => `<li><span>${esc(f.etiqueta)}</span><b>${fmtPct(f.pct)}</b></li>`).join('')}</ul><p class="fine">Mortalidad bruta de cada grupo en el estudio (global ${fmtPct(r.global)}). No se suman: el documento las muestra por separado.</p>` : ''}
-    ${r.nota ? `<p class="fine aviso">${esc(r.nota)}</p>` : ''}
-    ${r.sinAnalitica ? '<p class="fine aviso">Se añade la cláusula de renuncia a pruebas preanestésicas.</p>' : ''}`;
+    ${r.factores.length ? `<ul class="rc-f">${r.factores.map((f) => `<li><span>${esc(T.factores[f.grupo]?.[f.valor] || f.etiqueta)}</span><b>${pctUI(f.pct)}</b></li>`).join('')}</ul><p class="fine">${tx(`Mortalidad bruta de cada grupo en el estudio (global ${pctUI(r.global)}). No se suman: el documento las muestra por separado.`, `Crude mortality of each group in the study (overall ${pctUI(r.global)}). They are not added up: the document lists them separately.`)}</p>` : ''}
+    ${r.nota ? `<p class="fine aviso">${esc(tx(r.nota, 'The article reports 33.33% in the text and 26.56% in Table 2 for ASA V cats. The text figure is shown because it has a confidence interval.'))}</p>` : ''}
+    ${r.sinAnalitica ? `<p class="fine aviso">${tx('Se añade la cláusula de renuncia a pruebas preanestésicas.', 'The clause for declined pre-anaesthetic tests is added.')}</p>` : ''}`;
 }
 
 // ---------------------------------------------------------------- IA
+const PRIV = ['titularNombre', 'titularDni', 'titularDireccion', 'titularTelefono', 'titularEmail'];
+
 async function revisarIA() {
   const btn = $('#btn-ia');
   const d = leerFormulario();
-  if (!d.historial.trim() && IDIOMAS_LOCALES.includes(d.idioma)) {
-    toast('Pega el historial o las analíticas en el paso 7 para que la IA tenga algo que revisar.', 'is-error');
+  const necesitaTraduccion = d.idioma !== 'es';
+  if (!d.historial.trim() && !necesitaTraduccion) {
+    toast(tx('Pega el historial o las analíticas en el paso 7 para que la IA tenga algo que revisar.', 'Paste the history or lab results in step 7 so the AI has something to review.'), 'is-error');
     $('[name=historial]').closest('details').open = true;
     $('[name=historial]').focus();
     return;
   }
   btn.disabled = true;
-  btn.textContent = 'Revisando…';
+  btn.textContent = tx('Revisando…', 'Reviewing…');
   try {
-    const necesitaTraduccion = !IDIOMAS_LOCALES.includes(d.idioma);
     // Los datos del titular no salen del navegador: se sustituyen por marcadores y se reponen al volver.
-    const PRIV = ['titularNombre', 'titularDni', 'titularDireccion', 'titularTelefono', 'titularEmail'];
-    const dAnon = { ...d, historial: d.historial };
+    const dAnon = { ...d };
     PRIV.forEach((k, i) => { dAnon[k] = d[k] ? `⟦T${i}⟧` : ''; });
     const html_es = necesitaTraduccion ? montar({ d: dAnon, riesgo: estado.riesgo, proc: estado.proc, clinica: { ...estado.clinica, logo: '' }, ia: null, ref: estado.ref, lang: 'es' }) : null;
     const datosIA = Object.fromEntries(Object.entries(d).filter(([k]) => !PRIV.includes(k)));
     const ia = await api.generarConIA({ datos: datosIA, riesgo: estado.riesgo, procedimiento: estado.proc, referencia: estado.ref, idioma: d.idioma, html_es });
-    if (ia.html && estado.clinica.logo) for (const k of Object.keys(ia.html)) ia.html[k] = ia.html[k].replace(/<div class="doc-logo-vacio">[\s\S]*?<\/div>/, `<img class="doc-logo" src="${estado.clinica.logo}" alt="">`);
+    if (ia.html) {
+      for (const k of Object.keys(ia.html)) {
+        let h = PRIV.reduce((acc, campo, i) => acc.split(`⟦T${i}⟧`).join(esc(d[campo])), ia.html[k]);
+        if (estado.clinica.logo) h = h.replace(/<div class="doc-logo-vacio">[\s\S]*?<\/div>/, `<img class="doc-logo" src="${estado.clinica.logo}" alt="">`);
+        ia.html[k] = h;
+      }
+    }
+    ia.idioma = d.idioma;
     estado.ia = ia;
     $('#ia-res').hidden = false;
     $('#ia-res').innerHTML = `
-      ${ia.demo ? '<p class="fine aviso">Modo demo: la IA está simulada y no se cobra nada.</p>' : `<p class="fine">Coste: ${(ia.coste_centimos / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</p>`}
-      ${ia.asa_sugerido ? `<p><b>ASA propuesto: ${esc(ia.asa_sugerido)}</b> — ${esc(ia.justificacion_asa)}</p>` : ''}
-      ${ia.hallazgos?.length ? `<p class="sub">Hallazgos del historial</p><ul>${ia.hallazgos.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      ${ia.riesgos_particulares?.length ? `<p class="sub">Riesgos particulares añadidos al documento</p><ul>${ia.riesgos_particulares.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      ${ia.omisiones?.length ? `<p class="sub">Te falta</p><ul>${ia.omisiones.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
-    if (ia.html) for (const k of Object.keys(ia.html)) ia.html[k] = PRIV.reduce((h, campo, i) => h.split(`⟦T${i}⟧`).join(esc(d[campo])), ia.html[k]);
-    ia.idioma = d.idioma;
+      ${ia.demo ? `<p class="fine aviso">${tx('Modo demo: la IA está simulada y no se cobra nada.', 'Demo mode: the AI is simulated and nothing is charged.')}</p>` : `<p class="fine">${tx('Coste', 'Cost')}: ${eur(ia.coste_centimos)}</p>`}
+      ${ia.asa_sugerido ? `<p><b>${tx('ASA propuesto', 'Suggested ASA')}: ${esc(ia.asa_sugerido)}</b> — ${esc(ia.justificacion_asa)}</p>` : ''}
+      ${ia.hallazgos?.length ? `<p class="sub">${tx('Hallazgos del historial', 'Findings in the history')}</p><ul>${ia.hallazgos.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${ia.riesgos_particulares?.length ? `<p class="sub">${tx('Riesgos particulares añadidos al documento', 'Particular risks added to the document')}</p><ul>${ia.riesgos_particulares.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${ia.omisiones?.length ? `<p class="sub">${tx('Te falta', 'Still missing')}</p><ul>${ia.omisiones.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     actualizar();
     refrescarSaldo();
   } catch (e) {
@@ -167,26 +225,28 @@ async function revisarIA() {
     if (e.codigo === 'sin_saldo') location.hash = '#creditos';
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Revisar con IA';
+    btn.textContent = tx('Revisar con IA', 'Review with AI');
   }
 }
 
 async function refrescarSaldo() {
   const el = $('#saldo');
-  if (api.modo === 'demo') { el.innerHTML = '<span>Modo demo: sin conexión a la plataforma.</span>'; return; }
+  if (api.modo === 'demo') { el.innerHTML = `<span>${tx('Modo demo: sin conexión a la plataforma.', 'Demo mode: not connected to the platform.')}</span>`; return; }
   try {
     const s = await api.saldo();
-    el.innerHTML = `<span>Tu saldo</span><b>${(s.saldo_centimos / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</b>`;
+    el.innerHTML = `<span>${tx('Tu saldo', 'Your balance')}</span><b>${eur(s.saldo_centimos)}</b>`;
   } catch (e) {
     el.innerHTML = `<span>${esc(e.message)}</span>`;
   }
 }
 
 // ---------------------------------------------------------------- clínica
+const CAMPOS_CLINICA = ['nombre', 'razonSocial', 'cif', 'telefono', 'direccion', 'email', 'web', 'pieLegal', 'antelacionDias'];
+
 function abrirClinica() {
   const f = $('#form-clinica');
   const c = estado.clinica;
-  for (const k of ['nombre', 'razonSocial', 'cif', 'telefono', 'direccion', 'email', 'web', 'pieLegal', 'antelacionDias']) f.elements[k].value = c[k] ?? '';
+  for (const k of CAMPOS_CLINICA) f.elements[k].value = c[k] ?? '';
   f.elements.avisoAsistencia.checked = !!c.avisoAsistencia;
   estado.borrador = structuredClone(c);
   pintarLogo();
@@ -194,37 +254,54 @@ function abrirClinica() {
   $('#dlg-clinica').showModal();
 }
 function pintarLogo() {
-  const l = estado.borrador.logo;
-  $('#logo-prev').innerHTML = l ? `<img src="${l}" alt="Logo">` : 'Sin logo';
+  const l = estado.borrador?.logo;
+  $('#logo-prev').innerHTML = l ? `<img src="${l}" alt="Logo">` : tx('Sin logo', 'No logo');
 }
 function pintarVets() {
-  $('#vets').innerHTML = estado.borrador.veterinarios.map((v) => `<li><span>${esc(v.nombre)}</span><small>${esc([v.colegiado && 'n.º ' + v.colegiado, v.colegio].filter(Boolean).join(' · '))}</small><button type="button" class="x" data-del="${v.id}" aria-label="Quitar a ${esc(v.nombre)}">Quitar</button></li>`).join('') || '<li class="fine">Todavía no hay veterinarios.</li>';
+  $('#vets').innerHTML = estado.borrador.veterinarios.map((v) => `<li><span>${esc(v.nombre)}</span><small>${esc([v.colegiado && tx('n.º ', 'no. ') + v.colegiado, v.colegio].filter(Boolean).join(' · '))}</small><button type="button" class="x" data-del="${v.id}" aria-label="${tx('Quitar a', 'Remove')} ${esc(v.nombre)}">${tx('Quitar', 'Remove')}</button></li>`).join('') || `<li class="fine">${tx('Todavía no hay veterinarios.', 'No veterinarians yet.')}</li>`;
 }
 
 // ---------------------------------------------------------------- imprimir
 function imprimir() {
   actualizar();
-  const out = $('#imprimir');
-  out.innerHTML = estado.html.anestesia + estado.html.procedimiento + estado.html.economico;
+  $('#imprimir').innerHTML = estado.html.anestesia + estado.html.procedimiento + estado.html.economico;
   const titulo = document.title;
-  const d = estado.d;
-  document.title = `${estado.ref} ${d.nombreAnimal || ''}`.trim();
+  document.title = `${estado.ref} ${estado.d.nombreAnimal || ''}`.trim();
   window.print();
   document.title = titulo;
 }
 
 // ---------------------------------------------------------------- eventos
+function cambiarIdiomaUI() {
+  const nuevo = ui() === 'en' ? 'es' : 'en';
+  document.documentElement.lang = nuevo;
+  try { localStorage.setItem('wc.ui', nuevo); } catch {}
+  if (!estado.idiomaTocado) $('#idioma').value = nuevo;
+  aplicarIdiomaUI();
+  pintarLanding();
+  pintarProcedimientos();
+  pintarVeterinarios();
+  if (estado.borrador) { pintarLogo(); pintarVets(); }
+  actualizar();
+  refrescarSaldo();
+}
+
 function enlazar() {
   const form = $('#form');
   form.addEventListener('input', (e) => {
-    if (e.target.name === 'asa') actualizar._tocadoASA = true;
-    if (e.target.name === 'especie') pintarProcedimientos();
-    if (e.target.name === 'procId') {
+    const n = e.target.name;
+    if (n === 'asa') actualizar._tocadoASA = true;
+    if (n === 'especie') pintarProcedimientos();
+    if (n === 'idioma') estado.idiomaTocado = true;
+    if (n === 'procId') {
       const p = estado.PROCS.find((x) => x.id === e.target.value);
       if (p) form.elements.categoria.value = p.categoria_anestesica;
     }
-    if (e.target.name === 'idioma' || e.target.name === 'historial') estado.ia = null;
-    else if (estado.ia?.html) { estado.ia.html = null; toast('Has cambiado datos después de traducir. Vuelve a pulsar «Revisar con IA» para traducir la versión nueva.'); }
+    if (n === 'idioma' || n === 'historial') estado.ia = null;
+    else if (estado.ia?.html) {
+      estado.ia.html = null;
+      toast(tx('Has cambiado datos después de traducir. Vuelve a pulsar «Revisar con IA» para traducir la versión nueva.', 'You changed details after translating. Press “Review with AI” again to translate the new version.'));
+    }
     actualizar();
   });
 
@@ -237,8 +314,9 @@ function enlazar() {
   $('#btn-ia').addEventListener('click', revisarIA);
   $('#btn-imprimir').addEventListener('click', imprimir);
   $('#btn-nuevo').addEventListener('click', () => {
-    if (!confirm('Se borrarán los datos del paciente y del titular. La clínica y los veterinarios se mantienen.')) return;
+    if (!confirm(tx('Se borrarán los datos del paciente y del titular. La clínica y los veterinarios se mantienen.', 'Patient and owner details will be cleared. Practice and veterinarian details are kept.'))) return;
     $('#form').reset();
+    if (!estado.idiomaTocado) $('#idioma').value = ui();
     actualizar._tocadoASA = false;
     estado.ref = nuevaReferencia();
     estado.ia = null;
@@ -246,6 +324,9 @@ function enlazar() {
     pintarProcedimientos();
     actualizar();
   });
+
+  $('#btn-tema').addEventListener('click', () => aplicarTema(document.documentElement.dataset.tema === 'dia' ? 'noche' : 'dia'));
+  $('#btn-ui').addEventListener('click', cambiarIdiomaUI);
 
   $('#btn-clinica').addEventListener('click', abrirClinica);
   $('#logo-file').addEventListener('change', async (e) => {
@@ -256,7 +337,7 @@ function enlazar() {
   $('#logo-quitar').addEventListener('click', () => { estado.borrador.logo = ''; pintarLogo(); });
   $('#vet-add').addEventListener('click', () => {
     const n = $('#vet-nombre').value.trim();
-    if (!n) { toast('Escribe el nombre del veterinario.', 'is-error'); return; }
+    if (!n) { toast(tx('Escribe el nombre del veterinario.', 'Enter the veterinarian’s name.'), 'is-error'); return; }
     estado.borrador.veterinarios.push({ id: nuevoId(), nombre: n, colegiado: $('#vet-col').value.trim(), colegio: $('#vet-colegio').value.trim() });
     $('#vet-nombre').value = $('#vet-col').value = $('#vet-colegio').value = '';
     pintarVets();
@@ -271,12 +352,12 @@ function enlazar() {
     if ($('#dlg-clinica').returnValue !== 'ok') return;
     const f = $('#form-clinica');
     const c = estado.borrador;
-    for (const k of ['nombre', 'razonSocial', 'cif', 'telefono', 'direccion', 'email', 'web', 'pieLegal']) c[k] = f.elements[k].value.trim();
+    for (const k of CAMPOS_CLINICA) if (k !== 'antelacionDias') c[k] = f.elements[k].value.trim();
     c.antelacionDias = parseInt(f.elements.antelacionDias.value, 10) || 0;
     c.avisoAsistencia = f.elements.avisoAsistencia.checked;
     estado.clinica = c;
     const guardado = guardarClinica(c);
-    toast(guardado ? 'Datos de la clínica guardados.' : 'No se han podido guardar: el logo es demasiado grande para este navegador.', guardado ? 'is-ok' : 'is-error');
+    toast(guardado ? tx('Datos de la clínica guardados.', 'Practice details saved.') : tx('No se han podido guardar: el logo es demasiado grande para este navegador.', 'Could not save: the logo is too large for this browser.'), guardado ? 'is-ok' : 'is-error');
     pintarVeterinarios();
     actualizar();
   });
@@ -291,14 +372,16 @@ function enlazar() {
 
 // ---------------------------------------------------------------- inicio
 (async function iniciar() {
+  aplicarIdiomaUI();
+  aplicarTema(document.documentElement.dataset.tema || 'noche');
   try {
     await cargarDatos();
   } catch {
-    toast('No se han podido cargar los datos. Abre la página con un servidor local (iniciar.bat).', 'is-error');
+    toast(tx('No se han podido cargar los datos. Abre la página con un servidor local (iniciar.bat).', 'Could not load the data. Open the page with a local server (iniciar.bat).'), 'is-error');
     return;
   }
-  $('#modo').textContent = api.modo === 'demo' ? 'Modo demo · IA simulada' : 'Conectado a Wairua';
-  if (new URLSearchParams(location.search).has('ok')) toast('Recarga completada. Tu saldo se actualiza en unos segundos.', 'is-ok');
+  if (new URLSearchParams(location.search).has('ok')) toast(tx('Recarga completada. Tu saldo se actualiza en unos segundos.', 'Top-up complete. Your balance will update in a few seconds.'), 'is-ok');
+  $('#idioma').value = ui();
   pintarLanding();
   pintarProcedimientos();
   pintarVeterinarios();
@@ -307,5 +390,5 @@ function enlazar() {
   enlazar();
   actualizar();
   refrescarSaldo();
-  if (!estado.clinica.nombre) setTimeout(() => toast('Empieza por «Datos de la clínica»: logo, CIF y veterinarios se guardan para los siguientes.'), 1200);
+  if (!estado.clinica.nombre) setTimeout(() => toast(tx('Empieza por «Datos de la clínica»: logo, CIF y veterinarios se guardan para los siguientes.', 'Start with “Practice details”: logo, tax ID and veterinarians are saved for next time.')), 1200);
 })();

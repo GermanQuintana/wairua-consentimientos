@@ -4,7 +4,7 @@ import { admin, cors, json, usuario } from '../_shared/comun.ts';
 import { SISTEMA, VERSION_PROMPT } from '../_shared/prompt.ts';
 
 const MODELO = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-sonnet-5-5';
-const IDIOMAS_LOCALES = ['es', 'en'];
+const IDIOMAS_LOCALES = ['es']; // la plantilla existe en más idiomas, pero las fichas de procedimiento solo en español
 const MAX_HISTORIAL = 60_000; // caracteres
 
 Deno.serve(async (req) => {

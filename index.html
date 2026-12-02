@@ -10,12 +10,24 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Tema e idioma antes de pintar, para que no parpadee
+  (function () {
+    try {
+      var tema = localStorage.getItem('wc.tema') || (matchMedia('(prefers-color-scheme: light)').matches ? 'dia' : 'noche');
+      document.documentElement.dataset.tema = tema;
+      var nav = (navigator.language || 'es').slice(0, 2);
+      var ui = localStorage.getItem('wc.ui') || (['es', 'gl', 'ca', 'eu'].indexOf(nav) >= 0 ? 'es' : 'en');
+      document.documentElement.lang = ui;
+    } catch (e) { document.documentElement.dataset.tema = 'noche'; }
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="documento.css">
 <script src="config.js" onerror="window.WC_CONFIG={modo:'demo'}"></script>
 </head>
 <body>
-<div id="file-warning" class="file-warning" hidden>
+<div id="file-warning" class="file-warning" hidden data-en="<strong>This page was opened as a local file.</strong> The browser blocks the tool this way. Double-click <code>iniciar.bat</code> or run <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.">
   <strong>Esta página se ha abierto como archivo local.</strong>
   El navegador bloquea así la herramienta. Haz doble clic en <code>iniciar.bat</code> o ejecuta
   <code>python -m http.server 8000</code> y abre <code>http://localhost:8000</code>.
@@ -28,15 +40,23 @@
   <a class="brand" href="#top" aria-label="Wairua Consentimiento">
     <img class="brand-mark" src="assets/mark.png" alt="" width="46" height="18">
     <img class="brand-word" src="assets/wordmark.png" alt="Wairua" width="86" height="17">
-    <span class="brand-product">consentimiento</span>
+    <img class="brand-word-dia" src="assets/wordmark-dark.png" alt="Wairua" width="86" height="17">
+    <span class="brand-product" data-en="consent">consentimiento</span>
     <span class="brand-beta">beta</span>
   </a>
   <nav class="topnav">
-    <a href="#que-es">Qué es</a>
-    <a href="#contenido">Qué debe incluir</a>
-    <a href="#no-vale">Qué no vale</a>
-    <a href="#creditos">Precio</a>
-    <a class="chip chip-solid" href="#herramienta">Empezar</a>
+    <a href="#que-es" data-en="What it is">Qué es</a>
+    <a href="#contenido" data-en="What to include">Qué debe incluir</a>
+    <a href="#no-vale" data-en="What doesn’t work">Qué no vale</a>
+    <a href="#creditos" data-en="Pricing">Precio</a>
+    <a class="chip chip-solid" href="#herramienta" data-en="Start">Empezar</a>
+    <span class="ajustes-top">
+      <button class="icon-btn" type="button" id="btn-ui" aria-label="Ver la interfaz en inglés" data-en-label="Show the interface in Spanish" data-en="ES">EN</button>
+      <button class="icon-btn" type="button" id="btn-tema" aria-label="Cambiar entre modo día y noche" data-en-label="Switch between light and dark mode">
+        <svg class="icon-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </span>
   </nav>
 </header>
 
@@ -44,30 +64,30 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-copy">
-    <h1 class="hero-title">Dos documentos.<br>Un mismo paciente.</h1>
-    <p class="hero-sub">La guía colegial separa el consentimiento de la anestesia del de la cirugía. Rellena un solo formulario y obtén los dos, vinculados, con el riesgo anestésico de tu paciente calculado a partir de 70.000 anestesias publicadas.</p>
+    <h1 class="hero-title" data-en="Two documents.<br>One patient.">Dos documentos.<br>Un mismo paciente.</h1>
+    <p class="hero-sub" data-en="The Spanish veterinary council’s guide separates consent for anaesthesia from consent for surgery. Fill in one form and get both, linked, plus the cost estimate, with your patient’s anaesthetic risk based on 70,000 published anaesthetics.">La guía colegial separa el consentimiento de la anestesia del de la cirugía. Rellena un solo formulario y obtén los dos, vinculados, junto con el presupuesto, y con el riesgo anestésico de tu paciente calculado a partir de 70.000 anestesias publicadas.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#herramienta">Preparar un consentimiento</a>
-      <a class="btn btn-ghost" href="#contenido">Qué exige la guía</a>
+      <a class="btn btn-primary" href="#herramienta" data-en="Prepare a consent form">Preparar un consentimiento</a>
+      <a class="btn btn-ghost" href="#contenido" data-en="What the guide requires">Qué exige la guía</a>
     </div>
-    <p class="hero-foot">Para veterinarios. Tú revisas y firmas: la herramienta prepara el borrador y te avisa de lo que falta.</p>
+    <p class="hero-foot" data-en="For veterinarians. You review and sign: the tool prepares the draft and tells you what is missing.">Para veterinarios. Tú revisas y firmas: la herramienta prepara el borrador y te avisa de lo que falta.</p>
   </div>
 
   <div class="hero-sheets" aria-hidden="true">
     <div class="sheet sheet-a">
       <div class="sheet-top"><i class="sheet-logo"></i><span>CI-20261204-K7Q2-A</span></div>
-      <b>Anestesia y analgesia</b>
+      <b data-en="Anaesthesia and analgesia">Anestesia y analgesia</b>
       <div class="sheet-asa"><span>ASA</span><strong>III</strong><em>1,00 %</em></div>
       <i class="l"></i><i class="l"></i><i class="l s"></i>
-      <ul><li class="on">Analítica</li><li>Radiografía de tórax</li><li class="on">ECG</li></ul>
+      <ul><li class="on" data-en="Blood tests">Analítica</li><li data-en="Chest X-ray">Radiografía de tórax</li><li class="on">ECG</li></ul>
       <div class="sheet-sign"><i></i><i></i></div>
     </div>
-    <div class="thread"><span>misma referencia</span></div>
+    <div class="thread"><span data-en="same reference">misma referencia</span></div>
     <div class="sheet sheet-p">
       <div class="sheet-top"><i class="sheet-logo"></i><span>CI-20261204-K7Q2-P</span></div>
-      <b>Procedimiento</b>
+      <b data-en="Procedure">Procedimiento</b>
       <i class="l"></i><i class="l"></i><i class="l s"></i><i class="l"></i>
-      <div class="sheet-money"><span>Techo de gasto</span><strong>850,00 €</strong></div>
+      <div class="sheet-money"><span data-en="Spending limit">Techo de gasto</span><strong>850,00 €</strong></div>
       <i class="l"></i><i class="l s"></i>
       <div class="sheet-sign"><i></i><i></i></div>
     </div>
@@ -77,10 +97,10 @@
 <!-- ============ QUÉ ES ============ -->
 <section id="que-es" class="band">
   <div class="split">
-    <h2 class="display">No es un papel que se firma. Es una conversación que queda escrita.</h2>
+    <h2 class="display" data-en="It isn’t a form you sign. It’s a conversation put in writing.">No es un papel que se firma. Es una conversación que queda escrita.</h2>
     <div class="prose">
-      <p>El consentimiento informado es el proceso por el que el veterinario explica al titular, con palabras que entienda, qué se va a hacer, qué puede salir mal, qué alternativas hay y cuánto cuesta. El titular acepta o rechaza libremente.</p>
-      <p>El documento firmado prueba que esa conversación existió. La <a href="#fuentes">Guía colegial de la OCV (2026)</a> pide que sea completo, comprensible, trazable y defendible, y el artículo 18 del Código Deontológico exige que sea expreso y por escrito antes de cualquier acto clínico con riesgo: anestesia, sedación, cirugía u hospitalización.</p>
+      <p data-en="Informed consent is the process in which the veterinarian explains to the owner, in words they understand, what will be done, what can go wrong, what the alternatives are and what it costs. The owner freely accepts or declines.">El consentimiento informado es el proceso por el que el veterinario explica al titular, con palabras que entienda, qué se va a hacer, qué puede salir mal, qué alternativas hay y cuánto cuesta. El titular acepta o rechaza libremente.</p>
+      <p data-en="The signed document proves that conversation took place. The <a href=&quot;#fuentes&quot;>OCV guide (2026)</a> asks for it to be complete, understandable, traceable and defensible, and article 18 of the Spanish veterinary code of ethics requires it to be explicit and in writing before any clinical act with risk: anaesthesia, sedation, surgery or hospitalisation.">El documento firmado prueba que esa conversación existió. La <a href="#fuentes">Guía colegial de la OCV (2026)</a> pide que sea completo, comprensible, trazable y defendible, y el artículo 18 del Código Deontológico exige que sea expreso y por escrito antes de cualquier acto clínico con riesgo: anestesia, sedación, cirugía u hospitalización.</p>
       <ul class="principios" id="principios"></ul>
     </div>
   </div>
@@ -89,8 +109,8 @@
 <!-- ============ CONTENIDO MÍNIMO ============ -->
 <section id="contenido" class="band">
   <div class="band-head">
-    <h2 class="display">Lo que debe incluir</h2>
-    <p class="band-sub">Los diez apartados mínimos de la guía colegial. La herramienta los comprueba uno a uno antes de que imprimas.</p>
+    <h2 class="display" data-en="What it must include">Lo que debe incluir</h2>
+    <p class="band-sub" data-en="The ten minimum sections of the OCV guide. The tool checks them one by one before you print.">Los diez apartados mínimos de la guía colegial. La herramienta los comprueba uno a uno antes de que imprimas.</p>
   </div>
   <ol class="minimos" id="minimos"></ol>
 </section>
@@ -98,8 +118,8 @@
 <!-- ============ QUÉ NO VALE ============ -->
 <section id="no-vale" class="band">
   <div class="band-head">
-    <h2 class="display">Lo que no te protege</h2>
-    <p class="band-sub">Errores habituales en impresos antiguos que restan valor al documento si hay una reclamación.</p>
+    <h2 class="display" data-en="What doesn’t protect you">Lo que no te protege</h2>
+    <p class="band-sub" data-en="Common mistakes in old forms that weaken the document if there is a claim.">Errores habituales en impresos antiguos que restan valor al documento si hay una reclamación.</p>
   </div>
   <div class="novale" id="novale"></div>
 </section>
@@ -108,12 +128,12 @@
 <section id="herramienta" class="band band-tool">
   <div class="band-head tool-head">
     <div>
-      <h2 class="display">Preparar consentimiento</h2>
-      <p class="band-sub">Los datos de la clínica y de los veterinarios se guardan para los siguientes. Los del paciente y el titular no se guardan en este navegador.</p>
+      <h2 class="display" data-en="Prepare consent">Preparar consentimiento</h2>
+      <p class="band-sub" data-en="Practice and veterinarian details are saved for next time. Patient and owner details are not saved in this browser.">Los datos de la clínica y de los veterinarios se guardan para los siguientes. Los del paciente y el titular no se guardan en este navegador.</p>
     </div>
     <div class="tool-meta">
       <span class="modo" id="modo"></span>
-      <button class="chip" type="button" id="btn-clinica">Datos de la clínica</button>
+      <button class="chip" type="button" id="btn-clinica" data-en="Practice details">Datos de la clínica</button>
     </div>
   </div>
 
@@ -121,114 +141,113 @@
     <!-- ---------- FORMULARIO ---------- -->
     <form id="form" class="studio-col form-col" autocomplete="off" novalidate>
       <details class="paso" open>
-        <summary><span class="paso-n">1</span>Paciente</summary>
+        <summary><span class="paso-n">1</span><span data-en="Patient">Paciente</span></summary>
         <div class="grid2">
-          <div class="field" role="radiogroup" aria-label="Especie"><span>Especie</span>
-            <div class="seg2"><label><input type="radio" name="especie" value="perro" checked><span>Perro</span></label><label><input type="radio" name="especie" value="gato"><span>Gato</span></label></div></div>
-          <label class="field"><span>Nombre del animal</span><input name="nombreAnimal" placeholder="Luna"></label>
-          <label class="field"><span>Raza</span><input name="raza" placeholder="Bulldog francés"></label>
-          <label class="field"><span>Sexo</span><select name="sexo"><option value="">—</option><option>Hembra</option><option>Hembra esterilizada</option><option>Macho</option><option>Macho castrado</option></select></label>
-          <div class="field"><span>Edad</span><div class="pair"><input name="edadAnios" type="number" min="0" max="30" placeholder="años" inputmode="numeric"><input name="edadMeses" type="number" min="0" max="11" placeholder="meses" inputmode="numeric"></div></div>
-          <label class="field"><span>Peso (kg)</span><input name="peso" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <div class="field" role="radiogroup" aria-label="Especie"><span data-en="Species">Especie</span>
+            <div class="seg2"><label><input type="radio" name="especie" value="perro" checked><span data-en="Dog">Perro</span></label><label><input type="radio" name="especie" value="gato"><span data-en="Cat">Gato</span></label></div></div>
+          <label class="field"><span data-en="Animal’s name">Nombre del animal</span><input name="nombreAnimal" placeholder="Luna"></label>
+          <label class="field"><span data-en="Breed">Raza</span><input name="raza" placeholder="Bulldog francés" data-en-ph="French bulldog"></label>
+          <label class="field"><span data-en="Sex">Sexo</span><select name="sexo"><option value="">—</option><option value="hembra" data-en="Female">Hembra</option><option value="hembra_est" data-en="Female, neutered">Hembra esterilizada</option><option value="macho" data-en="Male">Macho</option><option value="macho_cast" data-en="Male, neutered">Macho castrado</option></select></label>
+          <div class="field"><span data-en="Age">Edad</span><div class="pair"><input name="edadA" type="number" min="0" max="30" placeholder="años" data-en-ph="years" inputmode="numeric" aria-label="Años"><input name="edadM" type="number" min="0" max="11" placeholder="meses" data-en-ph="months" inputmode="numeric" aria-label="Meses"></div></div>
+          <label class="field"><span data-en="Weight (kg)">Peso (kg)</span><input name="peso" type="number" min="0" step="0.1" inputmode="decimal"></label>
           <label class="field span2"><span>Microchip</span><input name="microchip" inputmode="numeric"></label>
         </div>
       </details>
 
       <details class="paso" open>
-        <summary><span class="paso-n">2</span>Estado clínico y ASA</summary>
+        <summary><span class="paso-n">2</span><span data-en="Clinical status and ASA">Estado clínico y ASA</span></summary>
         <div class="grid2">
-          <label class="field"><span>Condición corporal</span><select name="condicion"><option value="normal">Normal</option><option value="delgado">Delgado</option><option value="sobrepeso">Sobrepeso</option><option value="obeso">Obeso</option><option value="caquexico">Caquéctico</option></select></label>
-          <label class="field"><span>Soplo</span><select name="soplo"><option value="0">Sin soplo</option><option value="1">Grado 1/6</option><option value="2">Grado 2/6</option><option value="3">Grado 3/6</option><option value="4">Grado 4/6</option><option value="5">Grado 5/6</option><option value="6">Grado 6/6</option></select></label>
-          <label class="field"><span>Hematocrito (%)</span><input name="hto" type="number" min="0" max="80" step="0.1" placeholder="si lo tienes" inputmode="decimal"></label>
-          <label class="field"><span>Deshidratación</span><select name="deshidratacion"><option value="no">No</option><option value="leve">Leve (4–6 %)</option><option value="moderada">Moderada (7–9 %)</option><option value="grave">Grave (≥ 10 %)</option></select></label>
-          <label class="field span2"><span>Raza braquicéfala</span><select name="braquicefalo"><option value="no">No</option><option value="sin_signos">Sí, sin signos</option><option value="signos_leves">Sí, con signos respiratorios o digestivos leves</option><option value="signos_graves">Sí, con signos moderados o graves</option></select></label>
-          <label class="field span2"><span>Antecedentes y enfermedades</span><textarea name="antecedentes" rows="2" placeholder="Cardiopatía, nefropatía, endocrinopatías, anestesias previas…"></textarea></label>
-          <label class="field span2"><span>Medicación actual</span><input name="medicacion"></label>
+          <label class="field"><span data-en="Body condition">Condición corporal</span><select name="condicion"><option value="normal" data-en="Normal">Normal</option><option value="delgado" data-en="Thin">Delgado</option><option value="sobrepeso" data-en="Overweight">Sobrepeso</option><option value="obeso" data-en="Obese">Obeso</option><option value="caquexico" data-en="Cachectic">Caquéctico</option></select></label>
+          <label class="field"><span data-en="Murmur">Soplo</span><select name="soplo"><option value="0" data-en="No murmur">Sin soplo</option><option value="1" data-en="Grade 1/6">Grado 1/6</option><option value="2" data-en="Grade 2/6">Grado 2/6</option><option value="3" data-en="Grade 3/6">Grado 3/6</option><option value="4" data-en="Grade 4/6">Grado 4/6</option><option value="5" data-en="Grade 5/6">Grado 5/6</option><option value="6" data-en="Grade 6/6">Grado 6/6</option></select></label>
+          <label class="field"><span data-en="PCV (%)">Hematocrito (%)</span><input name="hto" type="number" min="0" max="80" step="0.1" placeholder="si lo tienes" data-en-ph="if available" inputmode="decimal"></label>
+          <label class="field"><span data-en="Dehydration">Deshidratación</span><select name="deshidratacion"><option value="no" data-en="None">No</option><option value="leve" data-en="Mild (4–6%)">Leve (4–6 %)</option><option value="moderada" data-en="Moderate (7–9%)">Moderada (7–9 %)</option><option value="grave" data-en="Severe (≥10%)">Grave (≥ 10 %)</option></select></label>
+          <label class="field span2"><span data-en="Brachycephalic breed">Raza braquicéfala</span><select name="braquicefalo"><option value="no" data-en="No">No</option><option value="sin_signos" data-en="Yes, no signs">Sí, sin signos</option><option value="signos_leves" data-en="Yes, mild respiratory or digestive signs">Sí, con signos respiratorios o digestivos leves</option><option value="signos_graves" data-en="Yes, moderate or severe signs">Sí, con signos moderados o graves</option></select></label>
+          <label class="field span2"><span data-en="History and conditions">Antecedentes y enfermedades</span><textarea name="antecedentes" rows="2" placeholder="Cardiopatía, nefropatía, endocrinopatías, anestesias previas…" data-en-ph="Heart or kidney disease, endocrine disorders, previous anaesthetics…"></textarea></label>
+          <label class="field span2"><span data-en="Current medication">Medicación actual</span><input name="medicacion"></label>
         </div>
         <div class="asa-box">
           <div class="asa-sug" id="asa-sug"></div>
-          <fieldset class="asa-pick"><legend>Clase ASA que asignas</legend>
+          <fieldset class="asa-pick"><legend data-en="ASA class you assign">Clase ASA que asignas</legend>
             <label><input type="radio" name="asa" value="I"><span>I</span></label><label><input type="radio" name="asa" value="II"><span>II</span></label><label><input type="radio" name="asa" value="III"><span>III</span></label><label><input type="radio" name="asa" value="IV"><span>IV</span></label><label><input type="radio" name="asa" value="V"><span>V</span></label>
           </fieldset>
-          <details class="asa-guia"><summary>Ver ejemplos de cada clase</summary><div id="asa-guia"></div></details>
+          <details class="asa-guia"><summary data-en="See examples of each class">Ver ejemplos de cada clase</summary><div id="asa-guia"></div></details>
         </div>
       </details>
 
       <details class="paso" open>
-        <summary><span class="paso-n">3</span>Procedimiento y anestesia</summary>
+        <summary><span class="paso-n">3</span><span data-en="Procedure and anaesthesia">Procedimiento y anestesia</span></summary>
         <div class="grid2">
-          <label class="field span2"><span>Procedimiento</span><select name="procId" id="procId"></select></label>
-          <label class="field span2" id="proc-libre" hidden><span>Nombre del procedimiento</span><input name="procNombreLibre"></label>
-          <label class="field"><span>Tipo, según el estudio</span><select name="categoria"><option value="menor">Menor (sin abrir cavidades)</option><option value="abdominal">Abdominal</option><option value="ortopedico">Ortopedia o neurocirugía</option><option value="diagnostico">Diagnóstico</option><option value="toracico">Torácico</option></select></label>
-          <label class="field"><span>Duración prevista (min)</span><input name="duracionMin" type="number" min="1" inputmode="numeric"></label>
-          <label class="field"><span>Programación</span><select name="programacion"><option value="programada">Programada</option><option value="no_programada">No programada, no urgente</option><option value="urgencia">Urgencia</option></select></label>
-          <label class="field"><span>Fecha prevista</span><input name="fechaPrevista" type="date"></label>
-          <label class="toggle span2"><input type="checkbox" name="fueraHorario"><span></span><em>Fuera del horario habitual</em></label>
-          <label class="toggle span2"><input type="checkbox" name="locorregional"><span></span><em>Se usará anestesia locorregional</em></label>
-          <label class="field span2"><span>Veterinario responsable</span><select name="vetId" id="vetId"></select></label>
+          <label class="field span2"><span data-en="Procedure">Procedimiento</span><select name="procId" id="procId"></select></label>
+          <label class="field span2" id="proc-libre" hidden><span data-en="Procedure name">Nombre del procedimiento</span><input name="procNombreLibre"></label>
+          <label class="field"><span data-en="Type, as in the study">Tipo, según el estudio</span><select name="categoria"><option value="menor" data-en="Minor (no body cavity opened)">Menor (sin abrir cavidades)</option><option value="abdominal" data-en="Abdominal">Abdominal</option><option value="ortopedico" data-en="Orthopaedic or neurosurgery">Ortopedia o neurocirugía</option><option value="diagnostico" data-en="Diagnostic">Diagnóstico</option><option value="toracico" data-en="Thoracic">Torácico</option></select></label>
+          <label class="field"><span data-en="Expected duration (min)">Duración prevista (min)</span><input name="duracionMin" type="number" min="1" inputmode="numeric"></label>
+          <label class="field"><span data-en="Scheduling">Programación</span><select name="programacion"><option value="programada" data-en="Scheduled">Programada</option><option value="no_programada" data-en="Unscheduled, not urgent">No programada, no urgente</option><option value="urgencia" data-en="Emergency">Urgencia</option></select></label>
+          <label class="field"><span data-en="Planned date">Fecha prevista</span><input name="fechaPrevista" type="date"></label>
+          <label class="toggle span2"><input type="checkbox" name="fueraHorario"><span></span><em data-en="Out of normal hours">Fuera del horario habitual</em></label>
+          <label class="toggle span2"><input type="checkbox" name="locorregional"><span></span><em data-en="Locoregional anaesthesia will be used">Se usará anestesia locorregional</em></label>
+          <label class="field span2"><span data-en="Responsible veterinarian">Veterinario responsable</span><select name="vetId" id="vetId"></select></label>
         </div>
       </details>
 
       <details class="paso" open>
-        <summary><span class="paso-n">4</span>Pruebas preanestésicas y reanimación</summary>
-        <fieldset class="radios"><legend>Pruebas preanestésicas</legend>
-          <label><input type="radio" name="analitica" value="hecha" checked><span>Hechas</span></label>
-          <label><input type="radio" name="analitica" value="rechazada"><span>Recomendadas y rechazadas por el titular</span></label>
-          <label><input type="radio" name="analitica" value="no_indicada"><span>No indicadas</span></label>
+        <summary><span class="paso-n">4</span><span data-en="Pre-anaesthetic tests and resuscitation">Pruebas preanestésicas y reanimación</span></summary>
+        <fieldset class="radios"><legend data-en="Pre-anaesthetic tests">Pruebas preanestésicas</legend>
+          <label><input type="radio" name="analitica" value="hecha" checked><span data-en="Done">Hechas</span></label>
+          <label><input type="radio" name="analitica" value="rechazada"><span data-en="Recommended and declined by the owner">Recomendadas y rechazadas por el titular</span></label>
+          <label><input type="radio" name="analitica" value="no_indicada"><span data-en="Not indicated">No indicadas</span></label>
         </fieldset>
-        <fieldset class="checks-f" id="pruebas" disabled><legend>Pruebas que rechaza</legend>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Analítica sanguínea (hemograma y bioquímica)"><span>Analítica sanguínea</span></label>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Radiografía de tórax"><span>Radiografía de tórax</span></label>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Electrocardiograma"><span>Electrocardiograma</span></label>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Ecocardiografía"><span>Ecocardiografía</span></label>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Pruebas de coagulación"><span>Coagulación</span></label>
-          <label><input type="checkbox" name="pruebasRechazadas" value="Presión arterial"><span>Presión arterial</span></label>
+        <fieldset class="checks-f" id="pruebas" disabled><legend data-en="Tests declined">Pruebas que rechaza</legend>
+          <label><input type="checkbox" name="pruebasRechazadas" value="analitica"><span data-en="Blood tests">Analítica sanguínea</span></label>
+          <label><input type="checkbox" name="pruebasRechazadas" value="rx"><span data-en="Chest X-ray">Radiografía de tórax</span></label>
+          <label><input type="checkbox" name="pruebasRechazadas" value="ecg"><span data-en="ECG">Electrocardiograma</span></label>
+          <label><input type="checkbox" name="pruebasRechazadas" value="eco"><span data-en="Echocardiography">Ecocardiografía</span></label>
+          <label><input type="checkbox" name="pruebasRechazadas" value="coag"><span data-en="Clotting">Coagulación</span></label>
+          <label><input type="checkbox" name="pruebasRechazadas" value="pa"><span data-en="Blood pressure">Presión arterial</span></label>
         </fieldset>
-        <fieldset class="radios"><legend>Si hay una parada cardiorrespiratoria</legend>
-          <label><input type="radio" name="rcp" value="completa"><span>Reanimación completa</span></label>
-          <label><input type="radio" name="rcp" value="limitada"><span>Reanimación limitada</span></label>
-          <label><input type="radio" name="rcp" value="dnr"><span>No reanimar</span></label>
+        <fieldset class="radios"><legend data-en="If cardiopulmonary arrest occurs">Si hay una parada cardiorrespiratoria</legend>
+          <label><input type="radio" name="rcp" value="completa"><span data-en="Full resuscitation">Reanimación completa</span></label>
+          <label><input type="radio" name="rcp" value="limitada"><span data-en="Limited resuscitation">Reanimación limitada</span></label>
+          <label><input type="radio" name="rcp" value="dnr"><span data-en="Do not resuscitate">No reanimar</span></label>
         </fieldset>
-        <label class="field" id="rcp-lim" hidden><span>Límites acordados (tiempo, medios, coste)</span><input name="rcpLimites"></label>
-        <fieldset class="radios"><legend>Hallazgos durante la cirugía</legend>
-          <label><input type="radio" name="hallazgos" value="0"><span>Llamar antes de hacer algo distinto</span></label>
-          <label><input type="radio" name="hallazgos" value="1"><span>Autoriza lo necesario dentro del techo de gasto</span></label>
+        <label class="field" id="rcp-lim" hidden><span data-en="Agreed limits (time, means, cost)">Límites acordados (tiempo, medios, coste)</span><input name="rcpLimites"></label>
+        <fieldset class="radios"><legend data-en="Findings during surgery">Hallazgos durante la cirugía</legend>
+          <label><input type="radio" name="hallazgos" value="0"><span data-en="Call before doing anything different">Llamar antes de hacer algo distinto</span></label>
+          <label><input type="radio" name="hallazgos" value="1"><span data-en="Authorises what is needed within the spending limit">Autoriza lo necesario dentro del techo de gasto</span></label>
         </fieldset>
       </details>
 
       <details class="paso">
-        <summary><span class="paso-n">5</span>Titular</summary>
+        <summary><span class="paso-n">5</span><span data-en="Owner">Titular</span></summary>
         <div class="grid2">
-          <label class="field span2"><span>Nombre y apellidos</span><input name="titularNombre"></label>
-          <label class="field"><span>DNI, NIE o pasaporte</span><input name="titularDni"></label>
-          <label class="field"><span>Relación con el animal</span><select name="titularRelacion"><option>Titular registrado</option><option>Autorizado por escrito por el titular</option><option>Representante legal</option></select></label>
-          <label class="field span2"><span>Dirección</span><input name="titularDireccion"></label>
-          <label class="field"><span>Teléfono</span><input name="titularTelefono" type="tel"></label>
-          <label class="field"><span>Correo electrónico</span><input name="titularEmail" type="email"></label>
+          <label class="field span2"><span data-en="Full name">Nombre y apellidos</span><input name="titularNombre"></label>
+          <label class="field"><span data-en="ID or passport">DNI, NIE o pasaporte</span><input name="titularDni"></label>
+          <label class="field"><span data-en="Relationship to the animal">Relación con el animal</span><select name="titularRelacion"><option value="titular" data-en="Registered owner">Titular registrado</option><option value="autorizado" data-en="Authorised in writing by the owner">Autorizado por escrito por el titular</option><option value="representante" data-en="Legal representative">Representante legal</option></select></label>
+          <label class="field span2"><span data-en="Address">Dirección</span><input name="titularDireccion"></label>
+          <label class="field"><span data-en="Phone">Teléfono</span><input name="titularTelefono" type="tel"></label>
+          <label class="field"><span data-en="Email">Correo electrónico</span><input name="titularEmail" type="email"></label>
         </div>
       </details>
 
       <details class="paso">
-        <summary><span class="paso-n">6</span>Presupuesto</summary>
+        <summary><span class="paso-n">6</span><span data-en="Cost estimate">Presupuesto</span></summary>
         <div class="grid2">
-          <label class="field"><span>Importe (€)</span><input name="importe" type="number" min="0" step="0.01" inputmode="decimal"></label>
-          <label class="field"><span>Tipo</span><select name="tipoPresupuesto"><option value="estimado">Estimado</option><option value="cerrado">Cerrado</option></select></label>
-          <label class="field"><span>Techo de gasto (€)</span><input name="techo" type="number" min="0" step="0.01" inputmode="decimal"></label>
-          <label class="field"><span>Validez (días)</span><input name="validezDias" type="number" min="1" value="30" inputmode="numeric"></label>
-          <label class="field span2"><span>Conceptos incluidos (uno por línea)</span><textarea name="conceptos" rows="4" placeholder="Anestesia y monitorización&#10;Cirugía&#10;Medicación postoperatoria&#10;Revisión"></textarea></label>
+          <label class="field"><span data-en="Amount (€)">Importe (€)</span><input name="importe" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field"><span data-en="Type">Tipo</span><select name="tipoPresupuesto"><option value="estimado" data-en="Estimate">Estimado</option><option value="cerrado" data-en="Fixed">Cerrado</option></select></label>
+          <label class="field"><span data-en="Spending limit (€)">Techo de gasto (€)</span><input name="techo" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field"><span data-en="Valid for (days)">Validez (días)</span><input name="validezDias" type="number" min="1" value="30" inputmode="numeric"></label>
+          <label class="field span2"><span data-en="Items included (one per line)">Conceptos incluidos (uno por línea)</span><textarea name="conceptos" rows="4" placeholder="Anestesia y monitorización&#10;Cirugía&#10;Medicación postoperatoria&#10;Revisión" data-en-ph="Anaesthesia and monitoring&#10;Surgery&#10;Post-operative medication&#10;Check-up"></textarea></label>
         </div>
       </details>
 
       <details class="paso">
-        <summary><span class="paso-n">7</span>Historial, preguntas e idioma</summary>
-        <label class="field"><span>Historial clínico y analíticas</span><textarea name="historial" rows="5" placeholder="Pega aquí el historial o las analíticas. Con la IA activa, se leen para proponer el ASA y los riesgos particulares del paciente."></textarea></label>
-        <label class="field"><span>Preguntas del titular y respuestas</span><textarea name="preguntas" rows="3" placeholder="Opcional. Si lo dejas vacío, el documento trae líneas para escribirlas a mano."></textarea></label>
+        <summary><span class="paso-n">7</span><span data-en="History, questions and language">Historial, preguntas e idioma</span></summary>
+        <label class="field"><span data-en="Clinical history and lab results">Historial clínico y analíticas</span><textarea name="historial" rows="5" placeholder="Pega aquí el historial o las analíticas. Con la IA activa, se leen para proponer el ASA y los riesgos particulares del paciente. No incluyas datos del propietario." data-en-ph="Paste the history or lab results here. With AI on, they are read to suggest the ASA class and this patient’s particular risks. Leave out the owner’s personal details."></textarea></label>
+        <label class="field"><span data-en="Owner’s questions and answers">Preguntas del titular y respuestas</span><textarea name="preguntas" rows="3" placeholder="Opcional. Si lo dejas vacío, el documento trae líneas para escribirlas a mano." data-en-ph="Optional. If left empty, the document has lines to write them by hand."></textarea></label>
         <div class="grid2">
-          <label class="field"><span>Idioma del documento</span><select name="idioma" id="idioma">
-            <option value="es">Español</option><option value="en">Inglés</option>
-            <option value="gl" data-ia>Gallego (IA)</option><option value="pt" data-ia>Portugués (IA)</option><option value="fr" data-ia>Francés (IA)</option><option value="de" data-ia>Alemán (IA)</option><option value="it" data-ia>Italiano (IA)</option><option value="ca" data-ia>Catalán (IA)</option><option value="eu" data-ia>Euskera (IA)</option>
+          <label class="field"><span data-en="Document language">Idioma del documento</span><select name="idioma" id="idioma">
+            <option value="es" data-en="Spanish">Español</option><option value="en" data-en="English">Inglés</option><option value="gl" data-en="Galician">Gallego</option><option value="pt" data-en="Portuguese">Portugués</option><option value="fr" data-en="French">Francés</option><option value="de" data-en="German">Alemán</option><option value="it" data-en="Italian">Italiano</option><option value="ca" data-en="Catalan">Catalán</option><option value="eu" data-en="Basque (AI)">Euskera (IA)</option>
           </select></label>
-          <label class="toggle"><input type="checkbox" name="bilingue"><span></span><em>Añadir copia en español</em></label>
+          <label class="toggle"><input type="checkbox" name="bilingue"><span></span><em data-en="Add a copy in Spanish">Añadir copia en español</em></label>
         </div>
       </details>
     </form>
@@ -239,23 +258,24 @@
       <div class="checklist" id="checklist"></div>
       <div class="ia-box" id="ia-box">
         <div>
-          <b>Revisión con IA</b>
-          <p>Lee el historial, propone el ASA con su justificación, añade los riesgos particulares del paciente y traduce. Nunca inventa porcentajes: usa solo las cifras de las fuentes.</p>
+          <b data-en="AI review">Revisión con IA</b>
+          <p data-en="Reads the history, suggests the ASA class with its reasoning, adds this patient’s particular risks and translates the whole document. It never invents percentages: it only uses the figures from the sources.">Lee el historial, propone el ASA con su justificación, añade los riesgos particulares del paciente y traduce el documento completo. Nunca inventa porcentajes: usa solo las cifras de las fuentes.</p>
         </div>
-        <button class="btn btn-primary" type="button" id="btn-ia">Revisar con IA</button>
+        <button class="btn btn-primary" type="button" id="btn-ia" data-en="Review with AI">Revisar con IA</button>
       </div>
       <div class="ia-res" id="ia-res" hidden></div>
       <div class="doc-tabs" role="tablist">
-        <button class="tab is-active" role="tab" data-doc="anestesia" aria-selected="true">Anestesia</button>
-        <button class="tab" role="tab" data-doc="procedimiento" aria-selected="false">Procedimiento</button>
-        <button class="tab" role="tab" data-doc="economico" aria-selected="false">Presupuesto</button>
+        <button class="tab is-active" role="tab" data-doc="anestesia" aria-selected="true" data-en="Anaesthesia">Anestesia</button>
+        <button class="tab" role="tab" data-doc="procedimiento" aria-selected="false" data-en="Procedure">Procedimiento</button>
+        <button class="tab" role="tab" data-doc="economico" aria-selected="false" data-en="Estimate">Presupuesto</button>
       </div>
+      <p class="aviso-idioma" id="aviso-idioma" hidden></p>
       <div class="papel" id="papel"></div>
       <div class="acciones">
-        <button class="btn btn-primary" type="button" id="btn-imprimir">Imprimir o guardar en PDF</button>
-        <button class="btn btn-ghost" type="button" id="btn-nuevo">Nuevo consentimiento</button>
+        <button class="btn btn-primary" type="button" id="btn-imprimir" data-en="Print or save as PDF">Imprimir o guardar en PDF</button>
+        <button class="btn btn-ghost" type="button" id="btn-nuevo" data-en="New consent">Nuevo consentimiento</button>
       </div>
-      <p class="fine">El PDF incluye las tres hojas. Envíalo al titular con días de antelación y guarda el justificante de envío.</p>
+      <p class="fine" data-en="The PDF includes all three sheets. Send it to the owner days in advance and keep proof of sending.">El PDF incluye las tres hojas. Envíalo al titular con días de antelación y guarda el justificante de envío.</p>
     </div>
   </div>
 </section>
@@ -263,24 +283,33 @@
 <!-- ============ CRÉDITOS ============ -->
 <section id="creditos" class="band">
   <div class="band-head">
-    <h2 class="display">Casi todo es gratis</h2>
-    <p class="band-sub">Pagas solo lo que usa inteligencia artificial, con créditos que recargas cuando quieras. Sin cuotas.</p>
+    <h2 class="display" data-en="Almost everything is free">Casi todo es gratis</h2>
+    <p class="band-sub" data-en="You only pay for what uses artificial intelligence, with credits you top up whenever you like. No subscription.">Pagas solo lo que usa inteligencia artificial, con créditos que recargas cuando quieras. Sin cuotas.</p>
   </div>
   <div class="precio">
     <div class="precio-col">
-      <h3>Gratis</h3>
-      <ul><li>Consentimiento de anestesia, de procedimiento y presupuesto</li><li>Riesgo anestésico por especie y ASA, con sus fuentes</li><li>Comprobación de los diez apartados de la guía</li><li>Documentos en español e inglés</li><li>Logo, datos fiscales y veterinarios guardados</li></ul>
+      <h3 data-en="Free">Gratis</h3>
+      <ul>
+        <li data-en="Anaesthesia consent, procedure consent and cost estimate">Consentimiento de anestesia, de procedimiento y presupuesto</li>
+        <li data-en="Anaesthetic risk by species and ASA class, with sources">Riesgo anestésico por especie y ASA, con sus fuentes</li>
+        <li data-en="Check of the guide’s ten sections">Comprobación de los diez apartados de la guía</li>
+        <li data-en="Document template in Spanish, English, Galician, Portuguese, French, German, Italian and Catalan">Plantilla del documento en español, inglés, gallego, portugués, francés, alemán, italiano y catalán</li>
+        <li data-en="Logo, tax details and veterinarians saved">Logo, datos fiscales y veterinarios guardados</li>
+      </ul>
     </div>
     <div class="precio-col precio-pago">
-      <h3>Con créditos</h3>
-      <ul><li>Lectura del historial y las analíticas: ASA propuesto y riesgos particulares <b>0,10 €</b></li><li>Traducción a otros idiomas <b>0,05 €</b></li></ul>
+      <h3 data-en="With credits">Con créditos</h3>
+      <ul>
+        <li><span data-en="Reading the history and lab results: suggested ASA and particular risks">Lectura del historial y las analíticas: ASA propuesto y riesgos particulares</span> <b>0,10 €</b></li>
+        <li><span data-en="Full translation, including procedure sheets, and Basque">Traducción completa, incluidas las fichas de procedimiento, y euskera</span> <b>0,05 €</b></li>
+      </ul>
       <div class="saldo" id="saldo"></div>
       <div class="recarga">
-        <button class="chip" type="button" data-recarga="10">Recargar 10 €</button>
-        <button class="chip" type="button" data-recarga="25">Recargar 25 €</button>
-        <button class="chip" type="button" data-recarga="50">Recargar 50 €</button>
+        <button class="chip" type="button" data-recarga="10" data-en="Top up €10">Recargar 10 €</button>
+        <button class="chip" type="button" data-recarga="25" data-en="Top up €25">Recargar 25 €</button>
+        <button class="chip" type="button" data-recarga="50" data-en="Top up €50">Recargar 50 €</button>
       </div>
-      <p class="fine">Precios provisionales. El pago se hace con Stripe; Wairua no ve ni guarda los datos de tu tarjeta.</p>
+      <p class="fine" data-en="Provisional prices. Payment is made through Stripe; Wairua never sees or stores your card details.">Precios provisionales. El pago se hace con Stripe; Wairua no ve ni guarda los datos de tu tarjeta.</p>
     </div>
   </div>
 </section>
@@ -288,10 +317,10 @@
 <!-- ============ RESPONSABILIDAD ============ -->
 <section id="fuentes" class="band">
   <div class="split">
-    <h2 class="display">Tú decides. La herramienta te recuerda.</h2>
+    <h2 class="display" data-en="You decide. The tool reminds you.">Tú decides. La herramienta te recuerda.</h2>
     <div class="prose">
-      <p>Es un asistente de redacción: no diagnostica ni asigna el riesgo por ti. El ASA lo eliges tú, el documento lo revisas tú y lo firmas tú. Funciona como una lista de comprobación para que no se quede nada fuera.</p>
-      <p>Las cifras de mortalidad salen solo de estas fuentes. Las complicaciones de cada procedimiento no llevan porcentaje mientras no haya una referencia publicada revisada por el equipo.</p>
+      <p data-en="It is a writing assistant: it doesn’t diagnose or assign the risk for you. You choose the ASA class, you review the document and you sign it. It works as a checklist so nothing is left out.">Es un asistente de redacción: no diagnostica ni asigna el riesgo por ti. El ASA lo eliges tú, el documento lo revisas tú y lo firmas tú. Funciona como una lista de comprobación para que no se quede nada fuera.</p>
+      <p data-en="Mortality figures come only from these sources. Complications for each procedure carry no percentage until there is a published reference reviewed by the team.">Las cifras de mortalidad salen solo de estas fuentes. Las complicaciones de cada procedimiento no llevan porcentaje mientras no haya una referencia publicada revisada por el equipo.</p>
       <ul class="refs">
         <li>Redondo JI, Otero PE, Martínez-Taboada F, et al. Anaesthetic mortality in dogs: a worldwide analysis and risk assessment. <i>Vet Rec</i>. 2023;e3604. doi:10.1002/vetr.3604</li>
         <li>Redondo JI, Martínez-Taboada F, Viscasillas J, et al. Anaesthetic mortality in cats: a worldwide analysis and risk assessment. <i>Vet Rec</i>. 2024;e4147. doi:10.1002/vetr.4147</li>
@@ -307,42 +336,42 @@
 <footer class="footer">
   <img src="assets/logo.png" alt="Wairua Veterinary Precision Medicine" width="96">
   <p>Wairua Veterinary Precision Medicine, S.L.U.</p>
-  <p class="fine">Prototipo no validado. Los documentos generados no sustituyen el asesoramiento jurídico.</p>
+  <p class="fine" data-en="Unvalidated prototype. The documents generated are not a substitute for legal advice.">Prototipo no validado. Los documentos generados no sustituyen el asesoramiento jurídico.</p>
 </footer>
 
 <!-- ============ DIÁLOGO CLÍNICA ============ -->
 <dialog class="dlg" id="dlg-clinica">
   <form method="dialog" id="form-clinica" class="dlg-body">
-    <h2>Datos de la clínica</h2>
-    <p class="fine">Se guardan en este navegador y aparecen en todos los consentimientos.</p>
+    <h2 data-en="Practice details">Datos de la clínica</h2>
+    <p class="fine" data-en="Saved in this browser and shown on every consent form.">Se guardan en este navegador y aparecen en todos los consentimientos.</p>
     <div class="logo-up">
-      <div class="logo-prev" id="logo-prev">Sin logo</div>
-      <label class="chip">Subir logo<input type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml" hidden></label>
-      <button class="chip" type="button" id="logo-quitar">Quitar</button>
+      <div class="logo-prev" id="logo-prev"></div>
+      <label class="chip"><span data-en="Upload logo">Subir logo</span><input type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml" hidden></label>
+      <button class="chip" type="button" id="logo-quitar" data-en="Remove">Quitar</button>
     </div>
     <div class="grid2">
-      <label class="field"><span>Nombre comercial</span><input name="nombre"></label>
-      <label class="field"><span>Razón social</span><input name="razonSocial"></label>
-      <label class="field"><span>CIF</span><input name="cif"></label>
-      <label class="field"><span>Teléfono</span><input name="telefono"></label>
-      <label class="field span2"><span>Dirección</span><input name="direccion"></label>
-      <label class="field"><span>Correo</span><input name="email"></label>
+      <label class="field"><span data-en="Trading name">Nombre comercial</span><input name="nombre"></label>
+      <label class="field"><span data-en="Company name">Razón social</span><input name="razonSocial"></label>
+      <label class="field"><span data-en="Tax ID">CIF</span><input name="cif"></label>
+      <label class="field"><span data-en="Phone">Teléfono</span><input name="telefono"></label>
+      <label class="field span2"><span data-en="Address">Dirección</span><input name="direccion"></label>
+      <label class="field"><span data-en="Email">Correo</span><input name="email"></label>
       <label class="field"><span>Web</span><input name="web"></label>
-      <label class="field span2"><span>Texto de protección de datos (pie del documento)</span><textarea name="pieLegal" rows="3"></textarea></label>
-      <label class="field"><span>Antelación mínima (días)</span><input name="antelacionDias" type="number" min="0" max="30"></label>
-      <label class="toggle span2"><input type="checkbox" name="avisoAsistencia"><span></span><em>Indicar en el pie que el documento se preparó con asistencia informática</em></label>
+      <label class="field span2"><span data-en="Data protection notice (document footer)">Texto de protección de datos (pie del documento)</span><textarea name="pieLegal" rows="3"></textarea></label>
+      <label class="field"><span data-en="Minimum advance notice (days)">Antelación mínima (días)</span><input name="antelacionDias" type="number" min="0" max="30"></label>
+      <label class="toggle span2"><input type="checkbox" name="avisoAsistencia"><span></span><em data-en="State in the footer that the document was prepared with computer assistance">Indicar en el pie que el documento se preparó con asistencia informática</em></label>
     </div>
-    <h3>Veterinarios</h3>
+    <h3 data-en="Veterinarians">Veterinarios</h3>
     <ul class="vets" id="vets"></ul>
     <div class="grid3">
-      <input id="vet-nombre" placeholder="Nombre y apellidos">
-      <input id="vet-col" placeholder="N.º colegiado">
-      <input id="vet-colegio" placeholder="Colegio (p. ej. Lugo)">
+      <input id="vet-nombre" placeholder="Nombre y apellidos" data-en-ph="Full name">
+      <input id="vet-col" placeholder="N.º colegiado" data-en-ph="Registration no.">
+      <input id="vet-colegio" placeholder="Colegio (p. ej. Lugo)" data-en-ph="Licensing body">
     </div>
-    <button class="chip" type="button" id="vet-add">Añadir veterinario</button>
+    <button class="chip" type="button" id="vet-add" data-en="Add veterinarian">Añadir veterinario</button>
     <div class="dlg-actions">
-      <button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
-      <button class="btn btn-primary" value="ok" id="clinica-guardar">Guardar datos</button>
+      <button class="btn btn-ghost" value="cancel" formnovalidate data-en="Cancel">Cancelar</button>
+      <button class="btn btn-primary" value="ok" id="clinica-guardar" data-en="Save details">Guardar datos</button>
     </div>
   </form>
 </dialog>

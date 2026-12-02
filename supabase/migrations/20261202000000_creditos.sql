@@ -35,7 +35,7 @@ create table if not exists public.tarifas (
 );
 insert into public.tarifas (servicio, descripcion, precio_centimos) values
   ('revision_ia', 'Lectura del historial: ASA propuesto, riesgos particulares y omisiones', 10),
-  ('traduccion', 'Traducción del consentimiento a un idioma distinto de español o inglés', 5)
+  ('traduccion', 'Traducción completa del consentimiento (incluidas las fichas de procedimiento) a un idioma distinto del español', 5)
 on conflict (servicio) do nothing;
 
 -- Datos de la clínica (para sincronizar entre dispositivos; el logo va en Storage)

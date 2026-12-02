@@ -5,35 +5,210 @@
   "clases": {
     "I": {
       "definicion": "Paciente sano",
-      "ejemplos": ["Animal sano no braquicéfalo, con condición corporal normal y sin enfermedad de base, para un procedimiento electivo (esterilización, reparación de fractura simple)"]
+      "ejemplos": [
+        "Animal sano no braquicéfalo, con condición corporal normal y sin enfermedad de base, para un procedimiento electivo (esterilización, reparación de fractura simple)"
+      ],
+      "definicion_en": "Healthy patient",
+      "ejemplos_en": [
+        "Healthy non-brachycephalic animal with normal body condition and no underlying disease, for an elective procedure (neutering, simple fracture repair)"
+      ]
     },
     "II": {
       "definicion": "Enfermedad sistémica leve (el animal compensa bien)",
-      "ejemplos": ["Anemia leve (Hto 30–40 % perro, 25–30 % gato)", "Raza braquicéfala considerada sana", "Soplo grado 1–2/6 antes de estudio cardiaco completo, o cardiopatía conocida y estudiada", "Deshidratación leve (4–6 %)", "Endocrinopatía estable", "Epilepsia controlada", "Enfermedad gastrointestinal leve o estable", "Infección leve o localizada", "Obesidad"]
+      "ejemplos": [
+        "Anemia leve (Hto 30–40 % perro, 25–30 % gato)",
+        "Raza braquicéfala considerada sana",
+        "Soplo grado 1–2/6 antes de estudio cardiaco completo, o cardiopatía conocida y estudiada",
+        "Deshidratación leve (4–6 %)",
+        "Endocrinopatía estable",
+        "Epilepsia controlada",
+        "Enfermedad gastrointestinal leve o estable",
+        "Infección leve o localizada",
+        "Obesidad"
+      ],
+      "definicion_en": "Mild systemic disease (well compensated)",
+      "ejemplos_en": [
+        "Mild anaemia (PCV 30–40% dogs, 25–30% cats)",
+        "Brachycephalic breed considered healthy",
+        "Grade 1–2/6 murmur before full cardiac work-up, or known cardiac disease that has been worked up",
+        "Mild dehydration (4–6%)",
+        "Stable endocrine disease",
+        "Controlled epilepsy",
+        "Mild or stable gastrointestinal disease",
+        "Mild or localised infection",
+        "Obesity"
+      ]
     },
     "III": {
       "definicion": "Enfermedad sistémica grave (el animal no compensa del todo)",
-      "ejemplos": ["Anemia moderada (Hto 20–30 % perro, 15–25 % gato)", "Braquicéfalo con signos respiratorios o digestivos leves", "Arritmia controlada", "Cardiopatía controlada o compensada", "Soplo grado 3/6 antes de estudio completo, o con cardiopatía conocida", "Deshidratación moderada (7–9 %)", "Endocrinopatía no controlada o inestable", "Epilepsia no controlada", "Hepatopatía, nefropatía o neumopatía controlada", "Infección moderada o sistémica (p. ej. piómetra)", "Pirexia", "Paciente muy joven o neonato (< 12 semanas) por lo demás sano"]
+      "ejemplos": [
+        "Anemia moderada (Hto 20–30 % perro, 15–25 % gato)",
+        "Braquicéfalo con signos respiratorios o digestivos leves",
+        "Arritmia controlada",
+        "Cardiopatía controlada o compensada",
+        "Soplo grado 3/6 antes de estudio completo, o con cardiopatía conocida",
+        "Deshidratación moderada (7–9 %)",
+        "Endocrinopatía no controlada o inestable",
+        "Epilepsia no controlada",
+        "Hepatopatía, nefropatía o neumopatía controlada",
+        "Infección moderada o sistémica (p. ej. piómetra)",
+        "Pirexia",
+        "Paciente muy joven o neonato (< 12 semanas) por lo demás sano"
+      ],
+      "definicion_en": "Severe systemic disease (not fully compensated)",
+      "ejemplos_en": [
+        "Moderate anaemia (PCV 20–30% dogs, 15–25% cats)",
+        "Brachycephalic with mild respiratory or digestive signs",
+        "Controlled arrhythmia",
+        "Controlled or compensated heart disease",
+        "Grade 3/6 murmur before full work-up, or with known heart disease",
+        "Moderate dehydration (7–9%)",
+        "Uncontrolled or unstable endocrine disease",
+        "Uncontrolled epilepsy",
+        "Controlled liver, kidney or lung disease",
+        "Moderate or systemic infection (e.g. pyometra)",
+        "Fever",
+        "Very young or neonatal patient (< 12 weeks) otherwise healthy"
+      ]
     },
     "IV": {
       "definicion": "Enfermedad sistémica grave que supone una amenaza constante para la vida",
-      "ejemplos": ["Anemia grave (Hto < 20 % perro, < 15 % gato)", "Braquicéfalo con signos respiratorios o digestivos moderados o graves", "Arritmia grave o no controlada", "Cardiopatía descompensada", "Soplo grado 4–6/6", "Deshidratación grave (≥ 10 %)", "Cetoacidosis diabética", "Disnea", "Caquexia", "Endotoxemia", "Estatus epiléptico", "Hepatopatía, nefropatía o neumopatía no controlada", "Shock moderado", "SIRS", "Uremia", "Obstrucción urinaria"]
+      "ejemplos": [
+        "Anemia grave (Hto < 20 % perro, < 15 % gato)",
+        "Braquicéfalo con signos respiratorios o digestivos moderados o graves",
+        "Arritmia grave o no controlada",
+        "Cardiopatía descompensada",
+        "Soplo grado 4–6/6",
+        "Deshidratación grave (≥ 10 %)",
+        "Cetoacidosis diabética",
+        "Disnea",
+        "Caquexia",
+        "Endotoxemia",
+        "Estatus epiléptico",
+        "Hepatopatía, nefropatía o neumopatía no controlada",
+        "Shock moderado",
+        "SIRS",
+        "Uremia",
+        "Obstrucción urinaria"
+      ],
+      "definicion_en": "Severe systemic disease that is a constant threat to life",
+      "ejemplos_en": [
+        "Severe anaemia (PCV < 20% dogs, < 15% cats)",
+        "Brachycephalic with moderate or severe respiratory or digestive signs",
+        "Severe or uncontrolled arrhythmia",
+        "Decompensated heart disease",
+        "Grade 4–6/6 murmur",
+        "Severe dehydration (≥ 10%)",
+        "Diabetic ketoacidosis",
+        "Dyspnoea",
+        "Cachexia",
+        "Endotoxaemia",
+        "Status epilepticus",
+        "Uncontrolled liver, kidney or lung disease",
+        "Moderate shock",
+        "SIRS",
+        "Uraemia",
+        "Urinary obstruction"
+      ]
     },
     "V": {
       "definicion": "Paciente moribundo que no se espera que sobreviva sin el procedimiento",
-      "ejemplos": ["Cardiopatía avanzada o descompensada", "CID", "Endotoxemia avanzada", "Dilatación-torsión gástrica", "Hepatopatía o nefropatía avanzada", "Hemorragia intracraneal", "Fallo multiorgánico", "Traumatismo grave", "Shock avanzado o descompensado", "Neoplasia terminal o metastásica"]
+      "ejemplos": [
+        "Cardiopatía avanzada o descompensada",
+        "CID",
+        "Endotoxemia avanzada",
+        "Dilatación-torsión gástrica",
+        "Hepatopatía o nefropatía avanzada",
+        "Hemorragia intracraneal",
+        "Fallo multiorgánico",
+        "Traumatismo grave",
+        "Shock avanzado o descompensado",
+        "Neoplasia terminal o metastásica"
+      ],
+      "definicion_en": "Moribund patient not expected to survive without the procedure",
+      "ejemplos_en": [
+        "Advanced or decompensated heart disease",
+        "DIC",
+        "Advanced endotoxaemia",
+        "Gastric dilatation-volvulus",
+        "Advanced liver or kidney disease",
+        "Intracranial haemorrhage",
+        "Multiple organ failure",
+        "Severe trauma",
+        "Advanced or decompensated shock",
+        "Terminal or metastatic cancer"
+      ]
     }
   },
   "reglas_sugerencia": {
     "_descripcion": "Reglas sencillas para PROPONER una clase mínima a partir del formulario. Siempre se muestra como sugerencia; el veterinario elige.",
-    "soplo": { "0": "I", "1": "II", "2": "II", "3": "III", "4": "IV", "5": "IV", "6": "IV" },
-    "deshidratacion": { "no": "I", "leve": "II", "moderada": "III", "grave": "IV" },
-    "braquicefalo": { "no": "I", "sin_signos": "II", "signos_leves": "III", "signos_graves": "IV" },
-    "condicion": { "normal": "I", "delgado": "I", "sobrepeso": "II", "obeso": "II", "caquexico": "IV" },
+    "soplo": {
+      "0": "I",
+      "1": "II",
+      "2": "II",
+      "3": "III",
+      "4": "IV",
+      "5": "IV",
+      "6": "IV"
+    },
+    "deshidratacion": {
+      "no": "I",
+      "leve": "II",
+      "moderada": "III",
+      "grave": "IV"
+    },
+    "braquicefalo": {
+      "no": "I",
+      "sin_signos": "II",
+      "signos_leves": "III",
+      "signos_graves": "IV"
+    },
+    "condicion": {
+      "normal": "I",
+      "delgado": "I",
+      "sobrepeso": "II",
+      "obeso": "II",
+      "caquexico": "IV"
+    },
     "edad_pediatrica_menor_12_semanas": "III",
     "hto": {
-      "perro": [[40, "I"], [30, "II"], [20, "III"], [0, "IV"]],
-      "gato":  [[30, "I"], [25, "II"], [15, "III"], [0, "IV"]]
+      "perro": [
+        [
+          40,
+          "I"
+        ],
+        [
+          30,
+          "II"
+        ],
+        [
+          20,
+          "III"
+        ],
+        [
+          0,
+          "IV"
+        ]
+      ],
+      "gato": [
+        [
+          30,
+          "I"
+        ],
+        [
+          25,
+          "II"
+        ],
+        [
+          15,
+          "III"
+        ],
+        [
+          0,
+          "IV"
+        ]
+      ]
     }
-  }
+  },
+  "sufijo_E_en": "An “E” after the class marks an emergency: delaying treatment would significantly increase the threat to life or to a body part."
 }

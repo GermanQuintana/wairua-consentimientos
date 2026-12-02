@@ -28,19 +28,20 @@ export function sugerirASA(d, asa) {
   const r = asa.reglas_sugerencia;
   let clase = 'I';
   const motivos = [];
-  const sube = (nueva, motivo) => {
-    if (ORDEN_ASA.indexOf(nueva) > ORDEN_ASA.indexOf('I')) motivos.push(`${motivo} → ASA ${nueva}`);
+  // motivos: [{ tipo, valor, clase }] — la interfaz los traduce
+  const sube = (nueva, tipo, valor) => {
+    if (ORDEN_ASA.indexOf(nueva) > ORDEN_ASA.indexOf('I')) motivos.push({ tipo, valor, clase: nueva });
     clase = max(clase, nueva);
   };
-  if (d.soplo && d.soplo !== '0') sube(r.soplo[d.soplo], `Soplo grado ${d.soplo}/6`);
-  if (d.deshidratacion && d.deshidratacion !== 'no') sube(r.deshidratacion[d.deshidratacion], `Deshidratación ${d.deshidratacion}`);
-  if (d.braquicefalo && d.braquicefalo !== 'no') sube(r.braquicefalo[d.braquicefalo], 'Raza braquicéfala');
-  if (d.condicion && r.condicion[d.condicion] !== 'I') sube(r.condicion[d.condicion], `Condición corporal: ${d.condicion}`);
-  if (d.edadMeses != null && d.edadMeses < 3) sube(r.edad_pediatrica_menor_12_semanas, 'Menor de 12 semanas');
+  if (d.soplo && d.soplo !== '0') sube(r.soplo[d.soplo], 'soplo', d.soplo);
+  if (d.deshidratacion && d.deshidratacion !== 'no') sube(r.deshidratacion[d.deshidratacion], 'deshidratacion', d.deshidratacion);
+  if (d.braquicefalo && d.braquicefalo !== 'no') sube(r.braquicefalo[d.braquicefalo], 'braquicefalo', d.braquicefalo);
+  if (d.condicion && r.condicion[d.condicion] !== 'I') sube(r.condicion[d.condicion], 'condicion', d.condicion);
+  if (d.edadMeses != null && d.edadMeses < 3) sube(r.edad_pediatrica_menor_12_semanas, 'pediatrico', d.edadMeses);
   const hto = parseFloat(d.hto);
   if (!isNaN(hto) && d.especie) {
     const tramo = r.hto[d.especie].find(([lim]) => hto >= lim);
-    if (tramo && tramo[1] !== 'I') sube(tramo[1], `Hematocrito ${hto} %`);
+    if (tramo && tramo[1] !== 'I') sube(tramo[1], 'hto', hto);
   }
   return { clase, motivos };
 }
@@ -110,4 +111,4 @@ export function evaluar(d, R) {
 }
 
 export const fmtPct = (n, lang = 'es') =>
-  (n < 10 ? n.toFixed(2) : n.toFixed(1)).replace('.', lang === 'es' ? ',' : '.') + ' %';
+  (n < 10 ? n.toFixed(2) : n.toFixed(1)).replace('.', lang === 'en' ? '.' : ',') + (lang === 'en' ? '%' : ' %');

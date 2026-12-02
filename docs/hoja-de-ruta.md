@@ -9,9 +9,12 @@
 - Datos de la clínica, logo y veterinarios guardados en el navegador.
 - Documentos en español e inglés; impresión A4 / PDF.
 - Los datos del titular no se envían a la IA.
+- Plantilla en 8 idiomas (es, en, gl, pt, fr, de, it, ca); interfaz en español e inglés; modo día y noche.
 - Backend preparado: créditos, tarifas, Stripe, IA con devolución automática si falla.
 
 ## Siguiente
+
+0. **Revisión nativa de las traducciones** de `js/textos-documento.js` (sobre todo los textos legales: declaración, revocación, renuncia).
 
 1. **Probar formatos** con varios casos reales anonimizados y ajustar textos.
 2. **Revisión clínica** de `data/procedimientos.json` y ampliar la biblioteca (piómetra, cesárea, cistotomía, TPLO, luxación rotuliana, enucleación…), con cifras solo si hay fuente.

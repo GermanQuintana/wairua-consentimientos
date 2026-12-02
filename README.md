@@ -6,7 +6,8 @@ Herramienta para veterinarios que prepara, a partir de un solo formulario, los *
 - Comprueba los **diez apartados mínimos** de la guía y avisa de lo que falta (DNI, microchip, techo de gasto, código de reanimación, antelación…).
 - Añade la **cláusula de renuncia a pruebas preanestésicas** cuando el titular las rechaza, con el dato de Cañón Pérez et al. (Vet Sci 2025).
 - Guarda **logo, datos fiscales y veterinarios** de la clínica para los siguientes consentimientos.
-- Documentos en **español e inglés** gratis; otros idiomas y la **lectura del historial** con IA, por **créditos prepago**.
+- Plantilla del documento en **español, inglés, gallego, portugués, francés, alemán, italiano y catalán**, gratis. La traducción completa (fichas de procedimiento y texto libre), el euskera y la **lectura del historial** con IA van por **créditos prepago**.
+- Interfaz en **español e inglés**, con **modo día** (blanco y azul, casillas bien visibles) y **modo noche**.
 - Imprime o guarda en PDF (A4) las tres hojas.
 
 Prototipo **no validado** clínica ni jurídicamente. El veterinario revisa y firma cada documento.
@@ -34,7 +35,8 @@ style.css             Interfaz (familia visual de Wairua Scribe)
 documento.css         La hoja de consentimiento y la impresión A4
 js/app.js             Formulario, vista previa, diálogo de la clínica, impresión
 js/riesgo.js          Motor de riesgo determinista y sugerencia de ASA
-js/documento.js       Montaje de las tres hojas (es/en) y comprobación de la guía
+js/documento.js       Montaje de las tres hojas y comprobación de la guía
+js/textos-documento.js  Texto fijo del documento en 8 idiomas
 js/ajustes.js         Datos de la clínica (localStorage) y logo
 js/api.js             Cliente de las Edge Functions (o simulación en modo demo)
 data/                 Única fuente de cifras y textos clínicos (ver docs/fuentes.md)

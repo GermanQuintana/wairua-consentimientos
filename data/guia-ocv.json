@@ -10,23 +10,209 @@
     "Si el titular rechaza una prueba o un tratamiento imprescindible, debe quedar por escrito con su firma."
   ],
   "contenido_minimo": [
-    { "id": "titular", "titulo": "Datos del titular o responsable legal", "campos": ["Nombre y apellidos", "Documento identificativo", "Dirección y datos de contacto", "Relación con el animal"] },
-    { "id": "animal", "titulo": "Identificación del animal", "campos": ["Nombre", "Especie, raza, sexo y edad", "Microchip o identificación", "Datos clínicos relevantes"] },
-    { "id": "veterinario", "titulo": "Veterinario responsable", "campos": ["Nombre y apellidos", "Número de colegiado y colegio", "Centro veterinario responsable", "Finalidad, objetivos y resultados esperados"] },
-    { "id": "procedimiento", "titulo": "Descripción del procedimiento", "campos": ["Nombre y finalidad", "Duración aproximada", "Preparación previa", "Posibles incidencias durante el procedimiento", "Medidas de bienestar antes, durante y después", "Cuidados y recomendaciones posteriores", "Pronóstico previsto"] },
-    { "id": "riesgos", "titulo": "Riesgos, complicaciones y secuelas", "campos": ["Riesgos generales y específicos", "Efectos secundarios, complicaciones o secuelas", "Riesgos por las condiciones particulares del animal"] },
-    { "id": "alternativas", "titulo": "Alternativas", "campos": ["Opciones diagnósticas o terapéuticas alternativas", "Justificación de la opción propuesta", "Consecuencias previsibles de no tratar"] },
-    { "id": "economica", "titulo": "Información económica", "campos": ["Coste aproximado", "Costes de pruebas o actuaciones adicionales", "Referencia al presupuesto adjunto"] },
-    { "id": "preguntas", "titulo": "Registro de preguntas del titular", "campos": ["Preguntas y respuestas"] },
-    { "id": "revocacion", "titulo": "Revocación", "campos": ["Espacio para revocar el consentimiento en cualquier momento"] },
-    { "id": "firmas", "titulo": "Declaración y firmas", "campos": ["Confirmación de que se ha comprendido", "Fecha y hora", "Firma del titular", "Firma y sello del veterinario"] }
+    {
+      "id": "titular",
+      "titulo": "Datos del titular o responsable legal",
+      "campos": [
+        "Nombre y apellidos",
+        "Documento identificativo",
+        "Dirección y datos de contacto",
+        "Relación con el animal"
+      ],
+      "titulo_en": "Owner or legal guardian",
+      "campos_en": [
+        "Full name",
+        "ID document",
+        "Address and contact details",
+        "Relationship to the animal"
+      ]
+    },
+    {
+      "id": "animal",
+      "titulo": "Identificación del animal",
+      "campos": [
+        "Nombre",
+        "Especie, raza, sexo y edad",
+        "Microchip o identificación",
+        "Datos clínicos relevantes"
+      ],
+      "titulo_en": "Animal identification",
+      "campos_en": [
+        "Name",
+        "Species, breed, sex and age",
+        "Microchip or ID",
+        "Relevant clinical information"
+      ]
+    },
+    {
+      "id": "veterinario",
+      "titulo": "Veterinario responsable",
+      "campos": [
+        "Nombre y apellidos",
+        "Número de colegiado y colegio",
+        "Centro veterinario responsable",
+        "Finalidad, objetivos y resultados esperados"
+      ],
+      "titulo_en": "Responsible veterinarian",
+      "campos_en": [
+        "Full name",
+        "Registration number and licensing body",
+        "Responsible practice",
+        "Purpose, aims and expected results"
+      ]
+    },
+    {
+      "id": "procedimiento",
+      "titulo": "Descripción del procedimiento",
+      "campos": [
+        "Nombre y finalidad",
+        "Duración aproximada",
+        "Preparación previa",
+        "Posibles incidencias durante el procedimiento",
+        "Medidas de bienestar antes, durante y después",
+        "Cuidados y recomendaciones posteriores",
+        "Pronóstico previsto"
+      ],
+      "titulo_en": "Description of the procedure",
+      "campos_en": [
+        "Name and purpose",
+        "Approximate duration",
+        "Preparation",
+        "Possible events during the procedure",
+        "Welfare measures before, during and after",
+        "Aftercare and advice",
+        "Expected prognosis"
+      ]
+    },
+    {
+      "id": "riesgos",
+      "titulo": "Riesgos, complicaciones y secuelas",
+      "campos": [
+        "Riesgos generales y específicos",
+        "Efectos secundarios, complicaciones o secuelas",
+        "Riesgos por las condiciones particulares del animal"
+      ],
+      "titulo_en": "Risks, complications and after-effects",
+      "campos_en": [
+        "General and specific risks",
+        "Side effects, complications or after-effects",
+        "Risks related to this animal’s condition"
+      ]
+    },
+    {
+      "id": "alternativas",
+      "titulo": "Alternativas",
+      "campos": [
+        "Opciones diagnósticas o terapéuticas alternativas",
+        "Justificación de la opción propuesta",
+        "Consecuencias previsibles de no tratar"
+      ],
+      "titulo_en": "Alternatives",
+      "campos_en": [
+        "Alternative diagnostic or treatment options",
+        "Why the proposed option was chosen",
+        "Expected consequences of no treatment"
+      ]
+    },
+    {
+      "id": "economica",
+      "titulo": "Información económica",
+      "campos": [
+        "Coste aproximado",
+        "Costes de pruebas o actuaciones adicionales",
+        "Referencia al presupuesto adjunto"
+      ],
+      "titulo_en": "Cost information",
+      "campos_en": [
+        "Approximate cost",
+        "Cost of additional tests or actions",
+        "Reference to the attached estimate"
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Registro de preguntas del titular",
+      "campos": [
+        "Preguntas y respuestas"
+      ],
+      "titulo_en": "Owner’s questions",
+      "campos_en": [
+        "Questions and answers"
+      ]
+    },
+    {
+      "id": "revocacion",
+      "titulo": "Revocación",
+      "campos": [
+        "Espacio para revocar el consentimiento en cualquier momento"
+      ],
+      "titulo_en": "Withdrawal",
+      "campos_en": [
+        "Space to withdraw consent at any time"
+      ]
+    },
+    {
+      "id": "firmas",
+      "titulo": "Declaración y firmas",
+      "campos": [
+        "Confirmación de que se ha comprendido",
+        "Fecha y hora",
+        "Firma del titular",
+        "Firma y sello del veterinario"
+      ],
+      "titulo_en": "Declaration and signatures",
+      "campos_en": [
+        "Confirmation that it has been understood",
+        "Date and time",
+        "Owner’s signature",
+        "Veterinarian’s signature and stamp"
+      ]
+    }
   ],
   "no_vale": [
-    { "titulo": "Firmar en el quirófano o con el animal ya premedicado", "detalle": "No deja margen real para pensar. Entrégalo días antes y deja constancia del envío." },
-    { "titulo": "Un impreso genérico «he sido informado verbalmente»", "detalle": "Sin riesgos concretos del procedimiento y del paciente, el documento prueba poco." },
-    { "titulo": "Cláusulas que eximen de toda responsabilidad", "detalle": "Frente a un consumidor son nulas (art. 86 del TRLGDCU). Restan credibilidad al documento." },
-    { "titulo": "Firma de un menor o de un acompañante sin autorización", "detalle": "Firma el titular registrado o la persona que este autorice por escrito." },
-    { "titulo": "Una cirugía distinta con el mismo consentimiento", "detalle": "Si aparece otra intervención necesaria, hay que volver a informar (y presupuestar) antes de hacerla, salvo urgencia vital." },
-    { "titulo": "Superar el presupuesto sin avisar", "detalle": "Si el coste va a pasar del techo pactado, se llama antes y se anota fecha, hora e interlocutor." }
+    {
+      "titulo": "Firmar en el quirófano o con el animal ya premedicado",
+      "detalle": "No deja margen real para pensar. Entrégalo días antes y deja constancia del envío.",
+      "titulo_en": "Signing in theatre or after premedication",
+      "detalle_en": "It leaves no real time to think. Hand it over days before and keep proof that it was sent."
+    },
+    {
+      "titulo": "Un impreso genérico «he sido informado verbalmente»",
+      "detalle": "Sin riesgos concretos del procedimiento y del paciente, el documento prueba poco.",
+      "titulo_en": "A generic form saying “I was told verbally”",
+      "detalle_en": "Without the specific risks of the procedure and the patient, the document proves little."
+    },
+    {
+      "titulo": "Cláusulas que eximen de toda responsabilidad",
+      "detalle": "Frente a un consumidor son nulas (art. 86 del TRLGDCU). Restan credibilidad al documento.",
+      "titulo_en": "Clauses waiving all liability",
+      "detalle_en": "Against a consumer they are void under Spanish consumer law (art. 86 TRLGDCU) and undermine the document."
+    },
+    {
+      "titulo": "Firma de un menor o de un acompañante sin autorización",
+      "detalle": "Firma el titular registrado o la persona que este autorice por escrito.",
+      "titulo_en": "Signature by a minor or by a companion without authorisation",
+      "detalle_en": "The registered owner signs, or a person they authorise in writing."
+    },
+    {
+      "titulo": "Una cirugía distinta con el mismo consentimiento",
+      "detalle": "Si aparece otra intervención necesaria, hay que volver a informar (y presupuestar) antes de hacerla, salvo urgencia vital.",
+      "titulo_en": "A different surgery under the same consent",
+      "detalle_en": "If another procedure becomes necessary, inform (and quote) again before doing it, unless it is a life-threatening emergency."
+    },
+    {
+      "titulo": "Superar el presupuesto sin avisar",
+      "detalle": "Si el coste va a pasar del techo pactado, se llama antes y se anota fecha, hora e interlocutor.",
+      "titulo_en": "Going over the estimate without warning",
+      "detalle_en": "If the cost will exceed the agreed limit, call first and record the date, time and person."
+    }
+  ],
+  "principios_en": [
+    "It is a communication process, not just a piece of paper: the veterinarian informs and the owner freely accepts or declines.",
+    "It is given with adequate notice and must make sure benefits, risks, alternatives, costs and consequences are understood.",
+    "It must be complete, understandable, traceable and defensible according to good clinical practice (lex artis ad hoc).",
+    "The owner or legal guardian signs. Never anyone under 18 or without legal capacity: their parents or guardians sign instead.",
+    "In a life-threatening emergency when the owner cannot be reached, the veterinarian acts according to professional judgement.",
+    "If the owner declines an essential test or treatment, this must be recorded in writing with their signature."
   ]
 }
