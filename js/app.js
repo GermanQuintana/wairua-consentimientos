@@ -80,7 +80,7 @@ function pintarLanding() {
   const O = estado.OCV;
   $('#principios').innerHTML = (en ? O.principios_en : O.principios).map((p) => `<li>${esc(p)}</li>`).join('');
   $('#minimos').innerHTML = O.contenido_minimo.map((c) => `<li><h3>${esc(en ? c.titulo_en : c.titulo)}</h3><p>${(en ? c.campos_en : c.campos).map(esc).join(', ')}.</p></li>`).join('');
-  $('#novale').innerHTML = O.no_vale.map((n) => `<div class="nv"><h3>${esc(en ? n.titulo_en : n.titulo)}</h3><p>${esc(en ? n.detalle_en : n.detalle)}</p></div>`).join('');
+  $('#novale').innerHTML = O.no_vale.map((n) => `<div class="nv"><h3><span class="nv-x" aria-hidden="true">✕</span><span>${esc(en ? n.titulo_en : n.titulo)}</span></h3><p>${esc(en ? n.detalle_en : n.detalle)}</p></div>`).join('');
   $('#asa-guia').innerHTML = Object.entries(estado.ASA.clases).map(([k, v]) => `<div class="asa-g"><b>ASA ${k}</b> <span>${esc(en ? v.definicion_en : v.definicion)}</span><p>${(en ? v.ejemplos_en : v.ejemplos).map(esc).join(' · ')}</p></div>`).join('') + `<p class="fine">${esc(en ? estado.ASA.sufijo_E_en : estado.ASA.sufijo_E)} ${tx('Fuente', 'Source')}: ${esc(estado.ASA.fuente)}</p>`;
   pintarBibliografia();
   $('#modo').textContent = api.modo === 'demo' ? tx('Modo demo · IA simulada', 'Demo mode · simulated AI') : tx('Conectado a Wairua', 'Connected to Wairua');
