@@ -56,4 +56,4 @@ referencias/          PDF y audio de referencia — SOLO en local, no se suben (
 
 1. Revisar con el equipo veterinario los textos de `data/procedimientos.json` (están marcados como borrador).
 2. Revisar con un abogado los textos fijos de `js/documento.js` (declaración, revocación, cláusula de renuncia).
-3. Completar en `index.html` los datos de la empresa marcados como `[pendiente]` (CIF, domicilio social y datos registrales) en el aviso legal y la política de privacidad, y que un abogado revise los textos legales y las condiciones de los créditos.
+3. Completar en `index.html` el tomo, folio y hoja del Registro Mercantil de Lugo (marcados como `[pendiente]`) y que un abogado revise los textos legales y las condiciones de los créditos.
