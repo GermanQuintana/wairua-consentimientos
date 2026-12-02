@@ -82,7 +82,33 @@ function pintarLanding() {
   $('#minimos').innerHTML = O.contenido_minimo.map((c) => `<li><h3>${esc(en ? c.titulo_en : c.titulo)}</h3><p>${(en ? c.campos_en : c.campos).map(esc).join(', ')}.</p></li>`).join('');
   $('#novale').innerHTML = O.no_vale.map((n) => `<div class="nv"><h3>${esc(en ? n.titulo_en : n.titulo)}</h3><p>${esc(en ? n.detalle_en : n.detalle)}</p></div>`).join('');
   $('#asa-guia').innerHTML = Object.entries(estado.ASA.clases).map(([k, v]) => `<div class="asa-g"><b>ASA ${k}</b> <span>${esc(en ? v.definicion_en : v.definicion)}</span><p>${(en ? v.ejemplos_en : v.ejemplos).map(esc).join(' · ')}</p></div>`).join('') + `<p class="fine">${esc(en ? estado.ASA.sufijo_E_en : estado.ASA.sufijo_E)} ${tx('Fuente', 'Source')}: ${esc(estado.ASA.fuente)}</p>`;
+  pintarBibliografia();
   $('#modo').textContent = api.modo === 'demo' ? tx('Modo demo · IA simulada', 'Demo mode · simulated AI') : tx('Conectado a Wairua', 'Connected to Wairua');
+}
+
+function enlaceCita(cita, doi) {
+  const d = doi || (cita.match(/doi:\s*(10\.[^\s]+?)\.?$/i) || [])[1];
+  const pmid = (cita.match(/PMID\s*(\d+)/) || [])[1];
+  const url = d ? `https://doi.org/${d}` : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null;
+  const texto = esc(cita) + (doi && !cita.includes(doi) ? ` doi:${esc(doi)}` : '');
+  return url ? `${texto} <a href="${url}" target="_blank" rel="noopener">${d ? 'DOI' : 'PubMed'}</a>` : texto;
+}
+
+function pintarBibliografia() {
+  const en = ui() === 'en';
+  const R = estado.R;
+  const grupos = [
+    [tx('Riesgo anestésico', 'Anaesthetic risk'), [[R.fuentes.perro.cita, R.fuentes.perro.doi, tx('Mortalidad por ASA y por factor en perros', 'Mortality by ASA and risk factor in dogs')], [R.fuentes.gato.cita, R.fuentes.gato.doi, tx('Mortalidad por ASA y por factor en gatos', 'Mortality by ASA and risk factor in cats')], [R.evaluacion_preanestesica.cita, R.evaluacion_preanestesica.doi, tx('Cláusula de renuncia a pruebas preanestésicas', 'Clause for declined pre-anaesthetic tests')]]],
+    [tx('Clasificación ASA', 'ASA classification'), [[estado.ASA.fuente, null, tx('Ejemplos de cada clase y reglas de sugerencia', 'Examples of each class and suggestion rules')]]],
+    [tx('Consentimiento informado: marco profesional', 'Informed consent: professional framework'), [[estado.OCV.fuente, null, tx('Contenido mínimo, principios y errores frecuentes', 'Minimum content, principles and common mistakes')], [estado.OCV.base_legal, null, '']]],
+  ];
+  const porFuente = new Map();
+  for (const p of estado.PROCS) for (const c of p.complicaciones) if (c.fuente) {
+    if (!porFuente.has(c.fuente)) porFuente.set(c.fuente, new Set());
+    porFuente.get(c.fuente).add(en ? p.nombre_en : p.nombre);
+  }
+  grupos.push([tx('Complicaciones de los procedimientos', 'Procedure complications'), [...porFuente].sort((a, b) => a[0].localeCompare(b[0])).map(([c, ps]) => [c, null, [...ps].join(' · ')])]);
+  $('#biblio').innerHTML = grupos.map(([titulo, refs]) => `<div class="biblio-g"><h3>${titulo}</h3><ol>${refs.map(([c, doi, uso]) => `<li>${enlaceCita(c, doi)}${uso ? `<small>${esc(uso)}</small>` : ''}</li>`).join('')}</ol></div>`).join('');
 }
 
 function pintarProcedimientos() {
@@ -125,10 +151,18 @@ function actualizar() {
   // ASA sugerido
   const sug = sugerirASA({ ...d }, estado.ASA);
   $('#asa-sug').innerHTML = `<span>${tx('Clase mínima según lo que has marcado', 'Minimum class from what you entered')}</span><b>ASA ${sug.clase}</b>${sug.motivos.length ? `<small>${sug.motivos.map((m) => `${esc(MOTIVOS[m.tipo](m.valor))} → ASA ${m.clase}`).join('<br>')}</small>` : `<small>${tx('Sin hallazgos que suban la clase. Revisa la exploración y el historial.', 'Nothing entered raises the class. Check the examination and history.')}</small>`}`;
-  if (!actualizar._tocadoASA) {
+  // La casilla sigue a la sugerencia cada vez que esta cambia; el veterinario puede corregirla después.
+  if (sug.clase !== estado.ultimaSug) {
+    const previa = d.asa;
     const r = $(`[name=asa][value="${sug.clase}"]`);
     if (r) { r.checked = true; d.asa = sug.clase; }
+    if (estado.ultimaSug && previa && previa !== sug.clase) toast(tx(`ASA actualizado a ${sug.clase} por el cambio que has hecho. Puedes corregirlo si no estás de acuerdo.`, `ASA updated to ${sug.clase} after your change. You can correct it if you disagree.`));
+    estado.ultimaSug = sug.clase;
   }
+  const manual = d.asa && d.asa !== sug.clase;
+  $('.asa-pick legend').innerHTML = manual
+    ? tx(`Clase ASA que asignas <em class="asa-manual">(has elegido ${d.asa}; la sugerida es ${sug.clase})</em>`, `ASA class you assign <em class="asa-manual">(you chose ${d.asa}; suggested ${sug.clase})</em>`)
+    : tx('Clase ASA que asignas', 'ASA class you assign');
 
   // Riesgo
   const riesgo = evaluar(d, estado.R);
@@ -293,7 +327,6 @@ function enlazar() {
   const form = $('#form');
   form.addEventListener('input', (e) => {
     const n = e.target.name;
-    if (n === 'asa') actualizar._tocadoASA = true;
     if (n === 'especie') pintarProcedimientos();
     if (n === 'idioma') estado.idiomaTocado = true;
     if (n === 'procId') {
@@ -320,7 +353,7 @@ function enlazar() {
     if (!confirm(tx('Se borrarán los datos del paciente y del titular. La clínica y los veterinarios se mantienen.', 'Patient and owner details will be cleared. Practice and veterinarian details are kept.'))) return;
     $('#form').reset();
     if (!estado.idiomaTocado) $('#idioma').value = ui();
-    actualizar._tocadoASA = false;
+    estado.ultimaSug = null;
     estado.ref = nuevaReferencia();
     estado.ia = null;
     $('#ia-res').hidden = true;
@@ -368,6 +401,12 @@ function enlazar() {
   $$('[data-recarga]').forEach((b) => b.addEventListener('click', async () => {
     try { await api.recargar(Number(b.dataset.recarga)); } catch (e) { toast(e.message, 'is-error'); }
   }));
+
+  $$('[data-dialog]').forEach((b) => b.addEventListener('click', () => $(`#${b.dataset.dialog}`).showModal()));
+  $$('.dlg-close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  $$('dialog.legal').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  try { if (!localStorage.getItem('wc.cookies')) $('#cookie-bar').hidden = false; } catch {}
+  $('#cookie-ok').addEventListener('click', () => { $('#cookie-bar').hidden = true; try { localStorage.setItem('wc.cookies', '1'); } catch {} });
 
   const bar = $('#topbar');
   addEventListener('scroll', () => bar.classList.toggle('is-scrolled', scrollY > 30), { passive: true });
