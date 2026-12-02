@@ -1,0 +1,12 @@
+# Configuración mínima de funciones. El resto se toma de `supabase init` / del proyecto remoto.
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.generar-consentimiento]
+verify_jwt = true
+
+[functions.recargar-creditos]
+verify_jwt = true
+
+[functions.saldo]
+verify_jwt = true

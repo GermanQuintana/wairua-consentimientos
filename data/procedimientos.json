@@ -1,0 +1,157 @@
+{
+  "_descripcion": "Biblioteca de procedimientos. Las complicaciones están descritas sin porcentaje a propósito: solo se rellena «frecuencia_pct» cuando haya una fuente publicada revisada por el equipo, con su cita en «fuente». Si no hay dato, el documento dice «sin dato publicado verificado» en lugar de inventar una cifra.",
+  "_estado": "BORRADOR. Textos clínicos pendientes de revisión por el equipo veterinario antes de usarlos con clientes.",
+  "procedimientos": [
+    {
+      "id": "ovh-perra",
+      "nombre": "Ovariohisterectomía / ovariectomía (perra)",
+      "especies": ["perro"],
+      "categoria_anestesica": "abdominal",
+      "duracion": "45–90 minutos",
+      "finalidad": "Esterilización: extirpación de los ovarios (con o sin útero) para evitar celos, gestaciones y enfermedades del aparato reproductor.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Agua disponible hasta el ingreso salvo indicación contraria", "Comunicar cualquier medicación que esté tomando"],
+      "complicaciones": [
+        { "texto": "Hemorragia durante o después de la cirugía", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Inflamación, seroma o infección de la herida", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Dehiscencia de la sutura si se lame o hace ejercicio intenso", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Restos ováricos con aparición de signos de celo", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Incontinencia urinaria a medio o largo plazo", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Aumento de peso si no se ajusta la dieta", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Collar isabelino o body hasta la revisión", "Paseos cortos con correa 10–14 días", "Revisión de la herida y retirada de puntos si procede"],
+      "alternativas": ["No esterilizar y controlar los celos", "Esterilización en otro momento del ciclo o de la edad", "Métodos farmacológicos temporales, si están indicados"],
+      "sin_tratamiento": "Persisten los celos y el riesgo de gestación, piómetra y tumores mamarios dependientes de hormonas.",
+      "recidiva": null
+    },
+    {
+      "id": "orquiectomia-perro",
+      "nombre": "Orquiectomía (castración del perro)",
+      "especies": ["perro"],
+      "categoria_anestesica": "menor",
+      "duracion": "20–45 minutos",
+      "finalidad": "Extirpación de ambos testículos.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Comunicar cualquier medicación que esté tomando"],
+      "complicaciones": [
+        { "texto": "Hematoma o inflamación escrotal", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Infección o dehiscencia de la herida", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Hemorragia del cordón espermático", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Aumento de peso si no se ajusta la dieta", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Collar isabelino hasta la revisión", "Reposo relativo 7–10 días"],
+      "alternativas": ["No castrar", "Castración química temporal, si está indicada"],
+      "sin_tratamiento": "Se mantienen la conducta y los riesgos asociados a las hormonas sexuales.",
+      "recidiva": null
+    },
+    {
+      "id": "ovh-gata",
+      "nombre": "Ovariohisterectomía / ovariectomía (gata)",
+      "especies": ["gato"],
+      "categoria_anestesica": "abdominal",
+      "duracion": "30–60 minutos",
+      "finalidad": "Esterilización: extirpación de los ovarios (con o sin útero).",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Transportín cerrado para el ingreso"],
+      "complicaciones": [
+        { "texto": "Hemorragia", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Inflamación, seroma o infección de la herida", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Restos ováricos con aparición de celos", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Aumento de peso si no se ajusta la dieta", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Collar o body hasta la revisión", "Mantener en interior y sin saltos los primeros días"],
+      "alternativas": ["No esterilizar", "Esterilización en otro momento"],
+      "sin_tratamiento": "Persisten celos, gestaciones y el riesgo de piómetra y tumores mamarios.",
+      "recidiva": null
+    },
+    {
+      "id": "orquiectomia-gato",
+      "nombre": "Orquiectomía (castración del gato)",
+      "especies": ["gato"],
+      "categoria_anestesica": "menor",
+      "duracion": "10–20 minutos",
+      "finalidad": "Extirpación de ambos testículos.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Transportín cerrado para el ingreso"],
+      "complicaciones": [
+        { "texto": "Inflamación o hematoma escrotal", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Infección de la herida", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Aumento de peso si no se ajusta la dieta", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Arena de papel unos días", "Vigilar la zona"],
+      "alternativas": ["No castrar"],
+      "sin_tratamiento": "Se mantienen marcaje, peleas y salidas asociadas a las hormonas.",
+      "recidiva": null
+    },
+    {
+      "id": "dental",
+      "nombre": "Limpieza dental y extracciones",
+      "especies": ["perro", "gato"],
+      "categoria_anestesica": "menor",
+      "duracion": "45–120 minutos, según el número de extracciones",
+      "finalidad": "Eliminar sarro y placa, valorar cada pieza y extraer las que no se puedan conservar.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro"],
+      "complicaciones": [
+        { "texto": "Sangrado de los alveolos", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Dolor e inflamación oral los primeros días", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Restos radiculares que requieran otra intervención", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Fractura mandibular en piezas con pérdida ósea importante", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Comunicación oronasal tras extraer caninos superiores", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Dieta blanda los días indicados", "Analgesia pautada", "Higiene dental en casa"],
+      "alternativas": ["Tratamiento médico temporal", "Limpieza sin extracciones si el estado de las piezas lo permite"],
+      "sin_tratamiento": "Progresión de la enfermedad periodontal, dolor, infección y pérdida de piezas.",
+      "recidiva": "El sarro vuelve a formarse; la frecuencia de nuevas limpiezas depende de la higiene en casa.",
+      "nota_alcance": "El número de extracciones se decide con el animal anestesiado y las radiografías. Indicar en el consentimiento si se autoriza extraer lo necesario hasta el techo de gasto o si hay que llamar antes."
+    },
+    {
+      "id": "mastectomia",
+      "nombre": "Mastectomía (parcial, regional o de cadena)",
+      "especies": ["perro", "gato"],
+      "categoria_anestesica": "menor",
+      "duracion": "60–180 minutos",
+      "finalidad": "Extirpar uno o varios nódulos mamarios con margen y enviarlos a análisis histopatológico.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Radiografías de tórax u otras pruebas de estadificación si se indican"],
+      "complicaciones": [
+        { "texto": "Seroma, hematoma o infección de la herida", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Dehiscencia por tensión de la sutura", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Dolor postoperatorio", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Aparición de nuevos nódulos o metástasis según el tipo de tumor", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Body o collar", "Reposo", "Revisión con el resultado de la biopsia"],
+      "alternativas": ["Seguimiento sin cirugía", "Cirugía más o menos extensa", "Derivación a oncología"],
+      "sin_tratamiento": "Crecimiento del nódulo, ulceración y, si es maligno, posible diseminación.",
+      "recidiva": "Depende del diagnóstico histopatológico; se informará con el resultado."
+    },
+    {
+      "id": "nodulo-cutaneo",
+      "nombre": "Extirpación de nódulo cutáneo o subcutáneo",
+      "especies": ["perro", "gato"],
+      "categoria_anestesica": "menor",
+      "duracion": "20–60 minutos",
+      "finalidad": "Extirpar el nódulo y enviarlo a análisis histopatológico.",
+      "preparacion": ["Ayuno de sólidos según indicación del centro", "Citología previa si se ha realizado"],
+      "complicaciones": [
+        { "texto": "Seroma, hematoma o infección", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Dehiscencia", "frecuencia_pct": null, "fuente": null },
+        { "texto": "Márgenes incompletos que obliguen a ampliar la cirugía", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Proteger la herida", "Revisión con el resultado de la biopsia"],
+      "alternativas": ["Citología y seguimiento", "Biopsia incisional previa"],
+      "sin_tratamiento": "Depende de la naturaleza del nódulo.",
+      "recidiva": "Depende del diagnóstico histopatológico y de los márgenes."
+    },
+    {
+      "id": "pruebas-diagnosticas",
+      "nombre": "Anestesia o sedación para pruebas diagnósticas",
+      "especies": ["perro", "gato"],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "15–60 minutos",
+      "finalidad": "Mantener al animal inmóvil y sin estrés para hacer la prueba (radiografía, TC, endoscopia, toma de muestras…).",
+      "preparacion": ["Ayuno de sólidos según indicación del centro"],
+      "complicaciones": [
+        { "texto": "Complicaciones propias de la prueba (sangrado tras biopsia, perforación en endoscopia…)", "frecuencia_pct": null, "fuente": null }
+      ],
+      "cuidados": ["Vigilar la recuperación las primeras horas en casa"],
+      "alternativas": ["Otras pruebas sin anestesia, con menor información"],
+      "sin_tratamiento": "Se retrasa o no se llega al diagnóstico.",
+      "recidiva": null
+    }
+  ]
+}

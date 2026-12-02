@@ -1,0 +1,16 @@
+# Configuración local con claves
+config.js
+.env
+.env.*
+!.env.example
+
+# Material de referencia con derechos de terceros (PDF, audio): solo en local
+referencias/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
+Thumbs.db
+node_modules/
