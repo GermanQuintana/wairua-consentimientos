@@ -15,6 +15,7 @@ export const CLINICA_VACIA = {
   logo: '',            // data URL (PNG/JPEG, máx. 600 px de ancho)
   pieLegal: '',        // texto de protección de datos del centro
   antelacionDias: 2,   // días mínimos de antelación recomendados para enviar el documento
+  avisoAsistencia: false, // pie opcional «preparado con asistencia informática»
   veterinarios: [],    // [{ id, nombre, colegiado, colegio }]
 };
 

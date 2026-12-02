@@ -58,7 +58,7 @@ const T = {
     firmaTitular: 'Firma del titular', firmaVet: 'Firma y sello del veterinario', fecha: 'Fecha y hora', entrega: 'Documento entregado el',
     revocacion: 'Revocación',
     revocacionTxt: 'Retiro el consentimiento otorgado en este documento.',
-    borrador: 'Borrador generado con asistencia informática. Lo revisa, completa y firma el veterinario responsable.',
+    borrador: 'Documento preparado con asistencia informática y revisado por el veterinario responsable.',
     fuentes: 'Fuentes',
   },
   en: {
@@ -109,7 +109,7 @@ const T = {
     firmaTitular: 'Owner’s signature', firmaVet: 'Veterinarian’s signature and stamp', fecha: 'Date and time', entrega: 'Document given on',
     revocacion: 'Withdrawal',
     revocacionTxt: 'I withdraw the consent given in this document.',
-    borrador: 'Draft prepared with computer assistance. Reviewed, completed and signed by the responsible veterinarian.',
+    borrador: 'Document prepared with computer assistance and reviewed by the responsible veterinarian.',
     fuentes: 'Sources',
   },
 };
@@ -185,7 +185,7 @@ function pie(c, t, fuentes) {
   return `<footer class="doc-foot">
     ${fuentes?.length ? `<p class="doc-fuentes"><b>${t.fuentes}:</b> ${fuentes.map(esc).join(' ')}</p>` : ''}
     ${c.pieLegal ? `<p>${esc(c.pieLegal)}</p>` : ''}
-    <p class="doc-borrador">${t.borrador}</p>
+    ${c.avisoAsistencia ? `<p class="doc-borrador">${t.borrador}</p>` : ''}
   </footer>`;
 }
 

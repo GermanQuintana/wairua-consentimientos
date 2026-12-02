@@ -7,7 +7,7 @@
 - **Hace:** prepara un borrador, calcula el riesgo de referencia a partir de estudios publicados, comprueba el contenido mínimo de la guía y avisa de omisiones.
 - **No hace:** diagnosticar, asignar el ASA, decidir el procedimiento ni firmar. El veterinario elige el ASA, revisa el texto, informa en persona al titular y firma.
 
-Esto se refleja en la interfaz («Tú decides. La herramienta te recuerda»), en el pie de cada hoja («Borrador generado con asistencia informática…») y en el prompt del modelo.
+Esto se refleja en la interfaz («Tú decides. La herramienta te recuerda») y en el prompt del modelo. El documento impreso sale limpio, como plantilla de la clínica: una vez revisado y firmado, es del veterinario. Si la clínica quiere indicarlo, puede activar en «Datos de la clínica» un pie opcional («Documento preparado con asistencia informática y revisado por el veterinario responsable»).
 
 ## Guía colegial OCV (2026)
 
@@ -24,7 +24,7 @@ Valoración preliminar:
 
 - La veterinaria no figura entre los usos de alto riesgo del anexo III, y el Reglamento de productos sanitarios (que enlaza con el anexo I) se aplica a medicina humana. Previsiblemente es un **sistema de riesgo mínimo**.
 - Aplica la **alfabetización en IA** (art. 4): explicar a los usuarios qué hace y qué no hace la herramienta (sección de responsabilidad de la web y esta documentación).
-- **Transparencia** (art. 50): el usuario sabe que interactúa con IA y el documento indica que el borrador se ha generado con asistencia informática.
+- **Transparencia** (art. 50): el veterinario sabe en todo momento qué parte propone la IA (se muestra aparte, antes de incorporarse). El aviso en el documento del cliente es opcional, porque el texto lo revisa y firma un profesional.
 - Trazabilidad: la tabla `uso_ia` registra modelo, versión del prompt, tokens y resultado, sin datos clínicos.
 
 Conviene contrastarlo con el trabajo de EVGAL sobre clasificación de la IA veterinaria.

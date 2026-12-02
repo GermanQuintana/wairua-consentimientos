@@ -187,6 +187,7 @@ function abrirClinica() {
   const f = $('#form-clinica');
   const c = estado.clinica;
   for (const k of ['nombre', 'razonSocial', 'cif', 'telefono', 'direccion', 'email', 'web', 'pieLegal', 'antelacionDias']) f.elements[k].value = c[k] ?? '';
+  f.elements.avisoAsistencia.checked = !!c.avisoAsistencia;
   estado.borrador = structuredClone(c);
   pintarLogo();
   pintarVets();
@@ -272,6 +273,7 @@ function enlazar() {
     const c = estado.borrador;
     for (const k of ['nombre', 'razonSocial', 'cif', 'telefono', 'direccion', 'email', 'web', 'pieLegal']) c[k] = f.elements[k].value.trim();
     c.antelacionDias = parseInt(f.elements.antelacionDias.value, 10) || 0;
+    c.avisoAsistencia = f.elements.avisoAsistencia.checked;
     estado.clinica = c;
     const guardado = guardarClinica(c);
     toast(guardado ? 'Datos de la clínica guardados.' : 'No se han podido guardar: el logo es demasiado grande para este navegador.', guardado ? 'is-ok' : 'is-error');
