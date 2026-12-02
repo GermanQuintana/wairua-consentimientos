@@ -78,7 +78,8 @@
         "Métodos farmacológicos temporales, si están indicados"
       ],
       "sin_tratamiento": "Persisten los celos y el riesgo de gestación, piómetra y tumores mamarios dependientes de hormonas.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "orquiectomia-perro",
@@ -140,7 +141,8 @@
         "Castración química temporal, si está indicada"
       ],
       "sin_tratamiento": "Se mantienen la conducta y los riesgos asociados a las hormonas sexuales.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "ovh-gata",
@@ -201,7 +203,8 @@
         "Esterilización en otro momento"
       ],
       "sin_tratamiento": "Persisten celos, gestaciones y el riesgo de piómetra y tumores mamarios.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "orquiectomia-gato",
@@ -253,7 +256,8 @@
         "No castrar"
       ],
       "sin_tratamiento": "Se mantienen marcaje, peleas y salidas asociadas a las hormonas.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "piometra",
@@ -339,7 +343,8 @@
         "Eutanasia, si el pronóstico es muy malo"
       ],
       "sin_tratamiento": "La infección puede extenderse al abdomen y a la sangre (sepsis) y ser mortal.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "cesarea",
@@ -420,7 +425,8 @@
       ],
       "sin_tratamiento": "Riesgo de muerte de los fetos y de la madre en un parto obstruido o prolongado.",
       "recidiva": "La necesidad de cesárea puede repetirse en partos futuros, sobre todo en razas braquicéfalas.",
-      "nota_alcance": "Las cifras proceden de perras; en gatas no hay datos equivalentes revisados."
+      "nota_alcance": "Las cifras proceden de perras; en gatas no hay datos equivalentes revisados.",
+      "eficacia": []
     },
     {
       "id": "otohematoma-punch",
@@ -487,7 +493,8 @@
         "Drenaje continuo por vacío"
       ],
       "sin_tratamiento": "El hematoma se reabsorbe lentamente y la oreja suele quedar engrosada y deformada («oreja de coliflor»).",
-      "recidiva": "Ver la tabla: depende sobre todo de controlar la otitis o el picor."
+      "recidiva": "Ver la tabla: depende sobre todo de controlar la otitis o el picor.",
+      "eficacia": []
     },
     {
       "id": "otohematoma-almohadilla",
@@ -553,7 +560,8 @@
       ],
       "sin_tratamiento": "El hematoma se reabsorbe lentamente y la oreja suele quedar engrosada y deformada.",
       "recidiva": null,
-      "nota_alcance": "No hemos encontrado un estudio reciente que dé porcentajes específicos de esta técnica; se indicarán cuando el equipo revise uno."
+      "nota_alcance": "No hemos encontrado un estudio reciente que dé porcentajes específicos de esta técnica; se indicarán cuando el equipo revise uno.",
+      "eficacia": []
     },
     {
       "id": "boas",
@@ -638,7 +646,8 @@
         "Cirugía en varias fases"
       ],
       "sin_tratamiento": "El síndrome suele empeorar con la edad y puede causar colapso laríngeo, golpes de calor y crisis respiratorias.",
-      "recidiva": "Puede quedar ronquido o intolerancia al ejercicio; algunos perros necesitan una segunda cirugía."
+      "recidiva": "Puede quedar ronquido o intolerancia al ejercicio; algunos perros necesitan una segunda cirugía.",
+      "eficacia": []
     },
     {
       "id": "luxacion-cadera-cerrada",
@@ -699,7 +708,8 @@
         "Prótesis de cadera"
       ],
       "sin_tratamiento": "La cadera queda luxada, con cojera y dolor persistentes.",
-      "recidiva": "Ver la tabla: si vuelve a salirse, suele recomendarse cirugía."
+      "recidiva": "Ver la tabla: si vuelve a salirse, suele recomendarse cirugía.",
+      "eficacia": []
     },
     {
       "id": "luxacion-cadera-toggle",
@@ -772,7 +782,8 @@
         "Prótesis de cadera"
       ],
       "sin_tratamiento": "La cadera queda luxada, con cojera y dolor persistentes.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "tplo",
@@ -853,7 +864,8 @@
         "Tratamiento conservador (reposo, control de peso, antiinflamatorios)"
       ],
       "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
-      "recidiva": "El otro ligamento cruzado se rompe con frecuencia en los años siguientes."
+      "recidiva": "El otro ligamento cruzado se rompe con frecuencia en los años siguientes.",
+      "eficacia": []
     },
     {
       "id": "tta",
@@ -945,7 +957,8 @@
       ],
       "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
       "recidiva": "El otro ligamento cruzado se rompe con frecuencia en los años siguientes.",
-      "nota_alcance": "En bóxer, un estudio encontró más complicaciones tras TTA que en otras razas."
+      "nota_alcance": "En bóxer, un estudio encontró más complicaciones tras TTA que en otras razas.",
+      "eficacia": []
     },
     {
       "id": "cblo",
@@ -1015,7 +1028,8 @@
         "Tratamiento conservador"
       ],
       "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "sutura-lateral",
@@ -1075,7 +1089,8 @@
         "Tratamiento conservador"
       ],
       "sin_tratamiento": "Inestabilidad de la rodilla, cojera, lesión de menisco y artrosis progresiva.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "enterotomia",
@@ -1140,7 +1155,8 @@
         "Esperar con vigilancia, solo si el objeto puede avanzar sin obstruir"
       ],
       "sin_tratamiento": "La obstrucción puede perforar el intestino y causar peritonitis mortal.",
-      "recidiva": null
+      "recidiva": null,
+      "eficacia": []
     },
     {
       "id": "cistotomia",
@@ -1205,7 +1221,8 @@
         "Extracción por sondaje o técnicas mínimamente invasivas, según tamaño y centro"
       ],
       "sin_tratamiento": "Riesgo de infección urinaria, dolor y obstrucción de la uretra, que es una urgencia.",
-      "recidiva": "Los cálculos pueden volver a formarse si no se sigue la dieta o el tratamiento."
+      "recidiva": "Los cálculos pueden volver a formarse si no se sigue la dieta o el tratamiento.",
+      "eficacia": []
     },
     {
       "id": "dtg",
@@ -1273,7 +1290,8 @@
         "Eutanasia, si el pronóstico es muy malo o no es posible la cirugía"
       ],
       "sin_tratamiento": "Es mortal en pocas horas.",
-      "recidiva": "Con gastropexia, la torsión rara vez se repite; puede haber nuevas dilataciones sin giro."
+      "recidiva": "Con gastropexia, la torsión rara vez se repite; puede haber nuevas dilataciones sin giro.",
+      "eficacia": []
     },
     {
       "id": "dental",
@@ -1341,7 +1359,8 @@
       ],
       "sin_tratamiento": "Progresión de la enfermedad periodontal, dolor, infección y pérdida de piezas.",
       "recidiva": "El sarro vuelve a formarse; la frecuencia de nuevas limpiezas depende de la higiene en casa.",
-      "nota_alcance": "El número de extracciones se decide con el animal anestesiado y las radiografías. Indicar en el consentimiento si se autoriza extraer lo necesario hasta el techo de gasto o si hay que llamar antes."
+      "nota_alcance": "El número de extracciones se decide con el animal anestesiado y las radiografías. Indicar en el consentimiento si se autoriza extraer lo necesario hasta el techo de gasto o si hay que llamar antes.",
+      "eficacia": []
     },
     {
       "id": "mastectomia",
@@ -1408,7 +1427,8 @@
         "Derivación a oncología"
       ],
       "sin_tratamiento": "Crecimiento del nódulo, ulceración y, si es maligno, posible diseminación.",
-      "recidiva": "Depende del diagnóstico histopatológico; se informará con el resultado."
+      "recidiva": "Depende del diagnóstico histopatológico; se informará con el resultado.",
+      "eficacia": []
     },
     {
       "id": "nodulo-cutaneo",
@@ -1463,7 +1483,8 @@
         "Biopsia incisional previa"
       ],
       "sin_tratamiento": "Depende de la naturaleza del nódulo.",
-      "recidiva": "Depende del diagnóstico histopatológico y de los márgenes."
+      "recidiva": "Depende del diagnóstico histopatológico y de los márgenes.",
+      "eficacia": []
     },
     {
       "id": "pruebas-diagnosticas",
@@ -1500,7 +1521,1251 @@
         "Otras pruebas sin anestesia, con menor información"
       ],
       "sin_tratamiento": "Se retrasa o no se llega al diagnóstico.",
+      "recidiva": null,
+      "eficacia": []
+    },
+    {
+      "id": "sondaje-urinario",
+      "grupo": "Urología",
+      "nombre": "Sondaje urinario (desobstrucción y sonda permanente)",
+      "nombre_en": "Urinary catheterisation (unblocking and indwelling catheter)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "20–60 minutos, más los días con sonda",
+      "finalidad": "Desobstruir la uretra y dejar una sonda para vaciar la vejiga mientras se recupera, o para controlar la producción de orina.",
+      "preparacion": [
+        "Estabilización con fluidos y corrección del potasio si hace falta",
+        "Sedación o anestesia"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Infección urinaria en perros con sonda permanente",
+          "frecuencia_pct": 42,
+          "fuente": "Bubenik LJ, Hosgood GL, Waldron DR, Snow LA. Frequency of urinary tract infection in catheterized dogs and comparison of bacterial culture and susceptibility testing results for catheterized and noncatheterized dogs with urinary tract infections. J Am Vet Med Assoc. 2007;231(6):893-9. doi:10.2460/javma.231.6.893",
+          "ref": "Bubenik et al., 2007",
+          "contexto": "perros con hernia discal; 55 % en perros con otras enfermedades. El riesgo sube un 27 % por cada día de sonda"
+        },
+        {
+          "texto": "Lesión o rotura de la uretra o la vejiga durante el sondaje",
+          "frecuencia_pct": null,
+          "fuente": "Toh CSL, Rossanese M, Cook SD. Successful conservative management of urinary tract rupture in dogs and cats: 52 cases (2003-2024). J Small Anim Pract. 2025;66(10):732-738. doi:10.1111/jsap.13882",
+          "ref": "Toh et al., 2025",
+          "contexto": "poco frecuente; es una de las causas descritas de rotura urinaria"
+        },
+        {
+          "texto": "Sangre en la orina, inflamación uretral, estrechez de la uretra a largo plazo",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Supervivencia de gatos con obstrucción uretral",
+          "frecuencia_pct": 92.5,
+          "fuente": "Cooper ES. Controversies in the management of feline urethral obstruction. J Vet Emerg Crit Care. 2015;25(1):130-7. doi:10.1111/vec.12278",
+          "ref": "Cooper, 2015",
+          "contexto": "entre el 90 % y el 95 % según los estudios revisados"
+        },
+        {
+          "texto": "Nueva obstrucción en gatos en los 30 días siguientes",
+          "frecuencia_pct": 11,
+          "fuente": "Davidow EB. Retrospective evaluation of urinary indwelling catheter type in cats with urethral obstruction: 91 cases. J Vet Emerg Crit Care. 2020;30(2):239-242. doi:10.1111/vec.12945",
+          "ref": "Davidow, 2020",
+          "contexto": "91 gatos; las revisiones dan entre el 15 % y el 40 % a más largo plazo"
+        }
+      ],
+      "cuidados": [
+        "Hospitalización con la sonda",
+        "Analgesia y fluidos",
+        "Control de la micción tras retirar la sonda"
+      ],
+      "compromisos": [
+        "Vigilar que orine bien en casa: si hace fuerza sin orinar o va a la bandeja sin resultado, es una urgencia",
+        "Fomentar que beba (fuentes, comida húmeda) y seguir la dieta indicada",
+        "Reducir el estrés en casa (bandejas limpias y suficientes, rutinas)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Cistocentesis descompresiva mientras se estabiliza",
+        "Uretrostomía, si las obstrucciones se repiten"
+      ],
+      "sin_tratamiento": "Una obstrucción uretral sin tratar es mortal en 1–3 días por insuficiencia renal y alteraciones del potasio.",
+      "recidiva": "Ver la tabla: las obstrucciones pueden repetirse, sobre todo en gatos macho."
+    },
+    {
+      "id": "cistocentesis",
+      "grupo": "Urología",
+      "nombre": "Cistocentesis (punción de vejiga), con o sin sedación",
+      "nombre_en": "Cystocentesis, with or without sedation",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "5–15 minutos",
+      "finalidad": "Obtener orina estéril directamente de la vejiga con una aguja, guiada por ecografía, para cultivo y análisis, o vaciar la vejiga en una obstrucción.",
+      "preparacion": [
+        "Vejiga con orina suficiente",
+        "Sedación solo si el animal no se deja manipular con seguridad"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Sangre microscópica en la orina, que puede alterar el análisis",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Reacción vagal (bajada de pulso o desmayo) al vaciar una vejiga muy distendida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Rotura o fuga de la vejiga",
+          "frecuencia_pct": null,
+          "fuente": "Toh CSL, Rossanese M, Cook SD. Successful conservative management of urinary tract rupture in dogs and cats: 52 cases (2003-2024). J Small Anim Pract. 2025;66(10):732-738. doi:10.1111/jsap.13882",
+          "ref": "Toh et al., 2025",
+          "contexto": "muy poco frecuente; más riesgo si la vejiga está enferma o muy distendida"
+        },
+        {
+          "texto": "Punción accidental de intestino",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (perros)",
+          "frecuencia_pct": 0.17,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "98.036 perros; 0,05 % en sanos y 1,33 % en enfermos"
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (gatos)",
+          "frecuencia_pct": 0.24,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "79.178 gatos; 0,11 % en sanos y 1,40 % en enfermos"
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Ninguno especial salvo vigilar la micción y la recuperación de la sedación"
+      ],
+      "compromisos": [
+        "Vigilar al animal las primeras horas en casa y ofrecer agua y comida solo cuando se indique",
+        "Avisar si hay sangre abundante en la orina, dolor abdominal o decaimiento",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Recogida de orina por micción espontánea (menos fiable para cultivo)",
+        "Sondaje uretral"
+      ],
+      "sin_tratamiento": "Sin muestra fiable no se puede confirmar o descartar una infección urinaria.",
       "recidiva": null
+    },
+    {
+      "id": "bullas-vbo",
+      "grupo": "Oído",
+      "nombre": "Osteotomía de la bulla timpánica (trepanación de bullas)",
+      "nombre_en": "Tympanic bulla osteotomy",
+      "especies": [
+        "gato",
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "45–120 minutos por lado",
+      "finalidad": "Abrir la bulla timpánica para limpiar el oído medio (otitis media, pólipos nasofaríngeos, tumores) y tomar muestras.",
+      "preparacion": [
+        "TC o radiografías de bullas",
+        "Ayuno de sólidos",
+        "Valoración neurológica previa"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Síndrome de Horner (párpado caído, pupila pequeña)",
+          "frecuencia_pct": 68.2,
+          "fuente": "Wainberg SH, Selmic LE, Haagsman AN, et al. Comparison of complications and outcome following unilateral, staged bilateral, and single-stage bilateral ventral bulla osteotomy in cats. J Am Vet Med Assoc. 2019;255(7):828-836. doi:10.2460/javma.255.7.828",
+          "ref": "Wainberg et al., 2019",
+          "contexto": "282 gatos; permanente en el 19,4 %"
+        },
+        {
+          "texto": "Inclinación de cabeza",
+          "frecuencia_pct": 30.1,
+          "fuente": "Wainberg SH, Selmic LE, Haagsman AN, et al. Comparison of complications and outcome following unilateral, staged bilateral, and single-stage bilateral ventral bulla osteotomy in cats. J Am Vet Med Assoc. 2019;255(7):828-836. doi:10.2460/javma.255.7.828",
+          "ref": "Wainberg et al., 2019",
+          "contexto": "permanente en el 22,1 %"
+        },
+        {
+          "texto": "Parálisis facial",
+          "frecuencia_pct": 13.5,
+          "fuente": "Wainberg SH, Selmic LE, Haagsman AN, et al. Comparison of complications and outcome following unilateral, staged bilateral, and single-stage bilateral ventral bulla osteotomy in cats. J Am Vet Med Assoc. 2019;255(7):828-836. doi:10.2460/javma.255.7.828",
+          "ref": "Wainberg et al., 2019",
+          "contexto": "permanente en el 8 %"
+        },
+        {
+          "texto": "Complicaciones respiratorias tras la cirugía (un lado)",
+          "frecuencia_pct": 9,
+          "fuente": "Wainberg SH, Selmic LE, Haagsman AN, et al. Comparison of complications and outcome following unilateral, staged bilateral, and single-stage bilateral ventral bulla osteotomy in cats. J Am Vet Med Assoc. 2019;255(7):828-836. doi:10.2460/javma.255.7.828",
+          "ref": "Wainberg et al., 2019",
+          "contexto": "47 % si se operan las dos bullas a la vez; por eso se recomienda operar en dos tiempos"
+        },
+        {
+          "texto": "Sordera o empeoramiento de la audición",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Recidiva de la enfermedad",
+          "frecuencia_pct": 6.2,
+          "fuente": "Wainberg SH, Selmic LE, Haagsman AN, et al. Comparison of complications and outcome following unilateral, staged bilateral, and single-stage bilateral ventral bulla osteotomy in cats. J Am Vet Med Assoc. 2019;255(7):828-836. doi:10.2460/javma.255.7.828",
+          "ref": "Wainberg et al., 2019"
+        }
+      ],
+      "cuidados": [
+        "Analgesia",
+        "Antibiótico según cultivo",
+        "Vigilancia de la respiración y de la alimentación"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Ayudar a comer si cuesta (comida blanda, templada)",
+        "Evitar escaleras o alturas si hay pérdida de equilibrio",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tracción-avulsión del pólipo (más recidivas)",
+        "Tratamiento médico prolongado"
+      ],
+      "sin_tratamiento": "La infección o el pólipo persisten y pueden extenderse al oído interno.",
+      "recidiva": "Ver la tabla.",
+      "nota_alcance": "Las cifras proceden de gatos. Las alteraciones previas a la cirugía (Horner, inclinación, parálisis facial) tienen más probabilidad de quedar permanentes."
+    },
+    {
+      "id": "zepp",
+      "grupo": "Oído",
+      "nombre": "Resección de la pared lateral del conducto auditivo (técnica de Zepp)",
+      "nombre_en": "Lateral ear canal resection (Zepp)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "45–90 minutos",
+      "finalidad": "Abrir la parte vertical del conducto auditivo para que ventile y drene mejor y facilitar el tratamiento de la otitis. Solo es útil si el conducto horizontal está sano.",
+      "preparacion": [
+        "Otoscopia y citología",
+        "Valorar el conducto horizontal y el oído medio (TC si es posible)"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Dehiscencia, infección o estenosis de la abertura",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Persistencia de la otitis",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Resultado no aceptable",
+          "frecuencia_pct": 55,
+          "fuente": "Sylvestre AM. Potential factors affecting the outcome of dogs with a resection of the lateral wall of the vertical ear canal. Can Vet J. 1998;39(3):157-60. PMID 9524720.",
+          "ref": "Sylvestre, 1998",
+          "contexto": "60 perros; 86,5 % de fracasos en cocker spaniel y 37 % en otras razas"
+        },
+        {
+          "texto": "Fracaso de la cirugía",
+          "frecuencia_pct": 62.5,
+          "fuente": "Doyle RS, Skelly C, Bellenger CR. Surgical management of 43 cases of chronic otitis externa in the dog. Ir Vet J. 2004;57(1):22-30. doi:10.1186/2046-0481-57-1-22",
+          "ref": "Doyle et al., 2004",
+          "contexto": "5 de 8 perros; los autores recomiendan la ablación total en otitis terminales"
+        }
+      ],
+      "cuidados": [
+        "Limpieza y tratamiento del oído según pauta",
+        "Collar isabelino"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Limpiar y tratar el oído según la pauta, de forma indefinida si así se indica",
+        "Tratar la causa de la otitis (alergia, etc.)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Ablación total del conducto con osteotomía de la bulla (TECA-LBO) si la otitis es terminal",
+        "Tratamiento médico intensivo"
+      ],
+      "sin_tratamiento": "La otitis crónica progresa, con dolor y calcificación del conducto.",
+      "recidiva": "Ver la tabla: falla con frecuencia, sobre todo en cocker spaniel."
+    },
+    {
+      "id": "teca-lbo",
+      "grupo": "Oído",
+      "nombre": "Ablación total del conducto auditivo con osteotomía lateral de la bulla (TECA-LBO)",
+      "nombre_en": "Total ear canal ablation with lateral bulla osteotomy (TECA-LBO)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "90–180 minutos por oído",
+      "finalidad": "Extirpar todo el conducto auditivo enfermo y limpiar el oído medio. Se indica en otitis terminales, conductos calcificados o tumores.",
+      "preparacion": [
+        "TC de los oídos",
+        "Cultivo",
+        "Ayuno de sólidos"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones perioperatorias",
+          "frecuencia_pct": 27.8,
+          "fuente": "Banks C, Beever L, Kaye B, et al. Influence of extreme brachycephalic conformation on perioperative complications associated with total ear canal ablation and lateral bulla osteotomy in 242 dogs (2010-2020). Vet Surg. 2023;52(5):661-673. doi:10.1111/vsu.13964",
+          "ref": "Banks et al., 2023",
+          "contexto": "306 cirugías en 242 perros"
+        },
+        {
+          "texto": "Complicaciones durante la cirugía",
+          "frecuencia_pct": 5.3,
+          "fuente": "Banks C, Beever L, Kaye B, et al. Influence of extreme brachycephalic conformation on perioperative complications associated with total ear canal ablation and lateral bulla osteotomy in 242 dogs (2010-2020). Vet Surg. 2023;52(5):661-673. doi:10.1111/vsu.13964",
+          "ref": "Banks et al., 2023",
+          "contexto": "11,1 % en razas braquicéfalas extremas"
+        },
+        {
+          "texto": "Reintervención por infección",
+          "frecuencia_pct": 10.8,
+          "fuente": "Folk CA, Lux CN, Sun X, Fryer KJ. Effect of empirical versus definitive antimicrobial selection on postoperative complications in dogs and cats undergoing total ear canal ablation with lateral bulla osteotomy: 120 cases (2009-2019). J Am Vet Med Assoc. 2022;260(8):899-910. doi:10.2460/javma.21.10.0462",
+          "ref": "Folk et al., 2022",
+          "contexto": "120 animales; el riesgo baja si se da el antibiótico según el cultivo"
+        },
+        {
+          "texto": "Parálisis facial, síndrome de Horner o problemas de equilibrio",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Sordera del lado operado (suele haberla ya antes)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Resultado excelente o mejoría",
+          "frecuencia_pct": 93,
+          "fuente": "Doyle RS, Skelly C, Bellenger CR. Surgical management of 43 cases of chronic otitis externa in the dog. Ir Vet J. 2004;57(1):22-30. doi:10.1186/2046-0481-57-1-22",
+          "ref": "Doyle et al., 2004",
+          "contexto": "27 de 29 perros con seguimiento"
+        }
+      ],
+      "cuidados": [
+        "Hospitalización y analgesia intensa",
+        "Antibiótico según cultivo",
+        "Control de la herida"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado (incluido el antibiótico según el cultivo)",
+        "Revisar la herida a diario y avisar si se hincha o supura, aunque sea meses después",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tratamiento médico prolongado",
+        "Resección de la pared lateral (Zepp), solo si el conducto horizontal está sano"
+      ],
+      "sin_tratamiento": "Dolor crónico, infección persistente y posible extensión al oído medio e interno.",
+      "recidiva": "Puede formarse un absceso o una fístula si quedan restos de conducto o de infección."
+    },
+    {
+      "id": "amputacion-dedo",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Amputación de dedo o falange",
+      "nombre_en": "Digit amputation",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "30–60 minutos",
+      "finalidad": "Extirpar un dedo o una falange por tumor, infección ósea, traumatismo grave o dolor que no responde al tratamiento.",
+      "preparacion": [
+        "Radiografías",
+        "Citología o biopsia si es un tumor",
+        "Ayuno de sólidos"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones a corto plazo (sobre todo apertura de la herida)",
+          "frecuencia_pct": 39.4,
+          "fuente": "Kaufman KL, Mann FA. Short- and long-term outcomes after digit amputation in dogs: 33 cases (1999-2011). J Am Vet Med Assoc. 2013;242(9):1249-54. doi:10.2460/javma.242.9.1249",
+          "ref": "Kaufman y Mann, 2013",
+          "contexto": "33 perros; más frecuentes en las patas traseras"
+        },
+        {
+          "texto": "Cojera a largo plazo",
+          "frecuencia_pct": 25,
+          "fuente": "Kaufman KL, Mann FA. Short- and long-term outcomes after digit amputation in dogs: 33 cases (1999-2011). J Am Vet Med Assoc. 2013;242(9):1249-54. doi:10.2460/javma.242.9.1249",
+          "ref": "Kaufman y Mann, 2013",
+          "contexto": "leve o intermitente en la mayoría"
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Propietarios satisfechos con el resultado",
+          "frecuencia_pct": 95.8,
+          "fuente": "Kaufman KL, Mann FA. Short- and long-term outcomes after digit amputation in dogs: 33 cases (1999-2011). J Am Vet Med Assoc. 2013;242(9):1249-54. doi:10.2460/javma.242.9.1249",
+          "ref": "Kaufman y Mann, 2013"
+        }
+      ],
+      "cuidados": [
+        "Vendaje",
+        "Reposo",
+        "Retirada de puntos"
+      ],
+      "compromisos": [
+        "Mantener el vendaje limpio y seco y no retirarlo por cuenta propia",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Paseos cortos con correa y por suelo limpio y seco hasta el alta",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Volver a por el resultado de la biopsia si se envió",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tratamiento médico (si es infección)",
+        "Extirpación parcial"
+      ],
+      "sin_tratamiento": "Depende de la causa: dolor persistente o progresión del tumor o la infección.",
+      "recidiva": "Si es un tumor, depende del diagnóstico."
+    },
+    {
+      "id": "amputacion-extremidad",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Amputación de una extremidad",
+      "nombre_en": "Limb amputation",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos",
+      "finalidad": "Extirpar una extremidad por tumor, traumatismo irreparable, infección o dolor sin otra solución.",
+      "preparacion": [
+        "Radiografías de tórax y estudio de extensión si es un tumor",
+        "Valorar las otras tres patas (artrosis, ligamentos)",
+        "Analítica"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Seroma, hematoma o infección de la herida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Dolor de miembro fantasma",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Cambios de comportamiento",
+          "frecuencia_pct": null,
+          "fuente": "Kirpensteijn J, van den Bos R, Endenburg N. Adaptation of dogs to the amputation of a limb and their owners' satisfaction with the procedure. Vet Rec. 1999;144(5):115-8. doi:10.1136/vr.144.5.115",
+          "ref": "Kirpensteijn et al., 1999",
+          "contexto": "en alrededor de un tercio de los perros, según sus propietarios"
+        },
+        {
+          "texto": "Sobrecarga y lesiones en las otras patas a largo plazo",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Adaptación a caminar con tres patas en menos de un mes",
+          "frecuencia_pct": null,
+          "fuente": "Kirpensteijn J, van den Bos R, Endenburg N. Adaptation of dogs to the amputation of a limb and their owners' satisfaction with the procedure. Vet Rec. 1999;144(5):115-8. doi:10.1136/vr.144.5.115",
+          "ref": "Kirpensteijn et al., 1999",
+          "contexto": "la mayoría de los perros, antes de lo que esperaban sus dueños"
+        }
+      ],
+      "cuidados": [
+        "Hospitalización y analgesia multimodal",
+        "Control de la herida",
+        "Rehabilitación"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Ayudar a caminar con una toalla o arnés los primeros días",
+        "Evitar suelos resbaladizos y escaleras",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Mantener un peso bajo de por vida para proteger las otras patas",
+        "Volver a por el resultado de la biopsia si se envió",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Cirugía de conservación del miembro",
+        "Amputación parcial con prótesis",
+        "Tratamiento paliativo"
+      ],
+      "sin_tratamiento": "Depende de la causa: dolor, progresión del tumor o de la infección.",
+      "recidiva": null
+    },
+    {
+      "id": "colgajo-conjuntival",
+      "grupo": "Ojos",
+      "nombre": "Colgajo conjuntival (úlcera corneal profunda)",
+      "nombre_en": "Conjunctival graft (deep corneal ulcer)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "45–90 minutos",
+      "finalidad": "Cubrir una úlcera corneal profunda o perforada con tejido conjuntival para aportar sangre y resistencia y salvar el ojo.",
+      "preparacion": [
+        "Cultivo y citología de la úlcera",
+        "Tratamiento tópico intensivo previo",
+        "Ayuno de sólidos"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones del colgajo (retracción, infección, dehiscencia)",
+          "frecuencia_pct": 15.1,
+          "fuente": "Osinchuk SC, Levitt S, Sandmeyer LS, Parker SE. Evaluation of conjunctival graft procedures and factors that lead to graft complications in canine cases. Vet Ophthalmol. 2023;26(1):53-61. doi:10.1111/vop.13008",
+          "ref": "Osinchuk et al., 2023",
+          "contexto": "16 de 106 perros; más con estreptococos y algunas pautas de antibiótico"
+        },
+        {
+          "texto": "Resultado negativo para el ojo",
+          "frecuencia_pct": 7.5,
+          "fuente": "Osinchuk SC, Levitt S, Sandmeyer LS, Parker SE. Evaluation of conjunctival graft procedures and factors that lead to graft complications in canine cases. Vet Ophthalmol. 2023;26(1):53-61. doi:10.1111/vop.13008",
+          "ref": "Osinchuk et al., 2023",
+          "contexto": "8 de 106"
+        },
+        {
+          "texto": "Cicatriz u opacidad en la córnea",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Éxito de la transposición corneo-limbo-conjuntival en úlceras profundas",
+          "frecuencia_pct": 97.1,
+          "fuente": "Cebrian P, Escanilla N, Lowe RC, Dawson C, Sanchez RF. Corneo-limbo-conjunctival transposition to treat deep and perforating corneal ulcers in dogs: a review of 418 eyes. Vet Ophthalmol. 2021;24(1):48-58. doi:10.1111/vop.12833",
+          "ref": "Cebrian et al., 2021",
+          "contexto": "418 ojos; el riesgo de fracaso aumenta si ya había perforación"
+        }
+      ],
+      "cuidados": [
+        "Colirios muy frecuentes",
+        "Collar isabelino permanente",
+        "Revisiones cada pocos días al principio"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Aplicar todos los colirios con la frecuencia indicada, también de noche si se pauta",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "No dejar que se frote el ojo",
+        "Acudir a las revisiones programadas (al principio, cada pocos días)",
+        "Llamar si aumenta el dolor, el ojo supura o cambia de aspecto",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Injerto corneal o de membranas biológicas",
+        "Tratamiento médico intensivo (úlceras menos profundas)",
+        "Enucleación, si el ojo no es salvable"
+      ],
+      "sin_tratamiento": "Riesgo de perforación, infección intraocular y pérdida del ojo.",
+      "recidiva": null
+    },
+    {
+      "id": "desbridamiento-corneal",
+      "grupo": "Ojos",
+      "nombre": "Desbridamiento corneal (úlcera indolente / SCCED)",
+      "nombre_en": "Corneal debridement (indolent ulcer / SCCED)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "10–20 minutos",
+      "finalidad": "Retirar el epitelio que no se adhiere en una úlcera indolente para que la córnea cicatrice. Puede hacerse con hisopo, con fresa de diamante o con queratotomía en rejilla.",
+      "preparacion": [
+        "Anestesia local; sedación si el perro no colabora"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Molestias y lagrimeo los primeros días",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección de la córnea",
+          "frecuencia_pct": null,
+          "fuente": "Gosling AA, Labelle AL, Breaux CB. Management of spontaneous chronic corneal epithelial defects (SCCEDs) in dogs with diamond burr debridement and placement of a bandage contact lens. Vet Ophthalmol. 2013;16(2):83-8. doi:10.1111/j.1463-5224.2012.01026.x",
+          "ref": "Gosling et al., 2013",
+          "contexto": "1 de 40 ojos tras fresa de diamante y lente de contacto"
+        },
+        {
+          "texto": "Pérdida de la lente de contacto",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Curación con un solo desbridamiento con hisopo",
+          "frecuencia_pct": 49,
+          "fuente": "Bromberg RB, Roszak K, Ripolles-Garcia A, et al. Risk factors and treatment outcomes for canine spontaneous chronic corneal epithelial defects (SCCED): 335 cases within a reference population. Vet Ophthalmol. 2026;29(2):e70059. doi:10.1111/vop.70059",
+          "ref": "Bromberg et al., 2026",
+          "contexto": "335 perros"
+        },
+        {
+          "texto": "Curación con hisopo más fresa de diamante",
+          "frecuencia_pct": 70,
+          "fuente": "Bromberg RB, Roszak K, Ripolles-Garcia A, et al. Risk factors and treatment outcomes for canine spontaneous chronic corneal epithelial defects (SCCED): 335 cases within a reference population. Vet Ophthalmol. 2026;29(2):e70059. doi:10.1111/vop.70059",
+          "ref": "Bromberg et al., 2026"
+        },
+        {
+          "texto": "Curación con hisopo más queratotomía en rejilla",
+          "frecuencia_pct": 66,
+          "fuente": "Bromberg RB, Roszak K, Ripolles-Garcia A, et al. Risk factors and treatment outcomes for canine spontaneous chronic corneal epithelial defects (SCCED): 335 cases within a reference population. Vet Ophthalmol. 2026;29(2):e70059. doi:10.1111/vop.70059",
+          "ref": "Bromberg et al., 2026"
+        },
+        {
+          "texto": "Curados a las 2–3 semanas con fresa de diamante y lente de contacto",
+          "frecuencia_pct": 92.5,
+          "fuente": "Gosling AA, Labelle AL, Breaux CB. Management of spontaneous chronic corneal epithelial defects (SCCEDs) in dogs with diamond burr debridement and placement of a bandage contact lens. Vet Ophthalmol. 2013;16(2):83-8. doi:10.1111/j.1463-5224.2012.01026.x",
+          "ref": "Gosling et al., 2013",
+          "contexto": "40 ojos; el 12,5 % necesitó un segundo desbridamiento"
+        }
+      ],
+      "cuidados": [
+        "Colirio antibiótico",
+        "Lente de contacto terapéutica si se coloca",
+        "Revisión a los 7–14 días"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Aplicar los colirios según la pauta",
+        "Avisar si se cae la lente de contacto",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Queratectomía superficial",
+        "Tratamiento médico solo (cura más lenta)"
+      ],
+      "sin_tratamiento": "La úlcera puede durar semanas o meses con dolor.",
+      "recidiva": "Puede repetirse en el mismo ojo o en el otro; a veces hacen falta varios desbridamientos (ver la tabla)."
+    },
+    {
+      "id": "cataratas",
+      "grupo": "Ojos",
+      "nombre": "Cirugía de cataratas (facoemulsificación)",
+      "nombre_en": "Cataract surgery (phacoemulsification)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "60–120 minutos",
+      "finalidad": "Extraer el cristalino opaco por ultrasonidos y, si es posible, colocar una lente intraocular para recuperar la visión.",
+      "preparacion": [
+        "Electrorretinograma y ecografía ocular",
+        "Control de la diabetes si la hay",
+        "Colirios antiinflamatorios previos"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Glaucoma postoperatorio",
+          "frecuencia_pct": null,
+          "fuente": "Lannek EB, Miller PE. Development of glaucoma after phacoemulsification for removal of cataracts in dogs: 22 cases (1987-1997). J Am Vet Med Assoc. 2001;218(1):70-6. doi:10.2460/javma.2001.218.70",
+          "ref": "Lannek y Miller, 2001",
+          "contexto": "más riesgo en Boston terrier, ojos con lesiones previas de úvea o retina y hemorragia durante la cirugía; puede aparecer meses o años después"
+        },
+        {
+          "texto": "Desprendimiento de retina",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Inflamación intraocular (uveítis)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Opacificación de la cápsula",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Úlcera corneal, infección",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Perros con visión en al menos un ojo al final del seguimiento",
+          "frecuencia_pct": 86,
+          "fuente": "Edelmann ML, Mohammed HO, Ledbetter EC. Retrospective evaluation of phacoemulsification and aspiration in 182 eyes: visual outcomes and CDE-predictive value. Vet Ophthalmol. 2022;25(5):316-325. doi:10.1111/vop.12978",
+          "ref": "Edelmann et al., 2022",
+          "contexto": "182 ojos; seguimiento mediano de 6 meses"
+        }
+      ],
+      "cuidados": [
+        "Colirios durante meses",
+        "Collar isabelino",
+        "Revisiones frecuentes y de por vida"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Aplicar todos los colirios con la frecuencia indicada durante el tiempo que se paute (meses)",
+        "Usar arnés en lugar de collar y evitar juegos bruscos",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones oftalmológicas de por vida (el glaucoma puede aparecer tarde)",
+        "Llamar de inmediato si el ojo se pone rojo, opaco, doloroso o pierde visión",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "No operar y tratar la inflamación del cristalino con colirios"
+      ],
+      "sin_tratamiento": "Ceguera del ojo afectado y riesgo de uveítis y glaucoma por la catarata.",
+      "recidiva": null,
+      "nota_alcance": "Cirugía de especialista. El resultado depende mucho del estado de la retina y de la inflamación previa."
+    },
+    {
+      "id": "sedacion-diagnostico",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Sedación para pruebas diagnósticas",
+      "nombre_en": "Sedation for diagnostic tests",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "15–45 minutos",
+      "finalidad": "Tranquilizar y relajar al animal para hacer pruebas con seguridad y sin estrés (radiografías, ecografías, toma de muestras).",
+      "preparacion": [
+        "Ayuno de sólidos según indicación"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (perros)",
+          "frecuencia_pct": 0.17,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "98.036 perros; 0,05 % en sanos y 1,33 % en enfermos"
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (gatos)",
+          "frecuencia_pct": 0.24,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "79.178 gatos; 0,11 % en sanos y 1,40 % en enfermos"
+        },
+        {
+          "texto": "Vómito, bajada de la temperatura o de la frecuencia cardiaca",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Recuperación lenta o desorientación",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Vigilar la recuperación en casa"
+      ],
+      "compromisos": [
+        "Vigilar al animal las primeras horas en casa y ofrecer agua y comida solo cuando se indique",
+        "Mantenerlo en un lugar tranquilo y templado hasta que se recupere del todo",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Hacer la prueba sin sedación si el animal colabora",
+        "Anestesia general para pruebas más largas"
+      ],
+      "sin_tratamiento": "La prueba puede no poder hacerse o ser de peor calidad.",
+      "recidiva": null
+    },
+    {
+      "id": "abdominocentesis",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Drenaje de líquido abdominal (abdominocentesis), con sedación",
+      "nombre_en": "Abdominal fluid drainage (abdominocentesis), with sedation",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "15–45 minutos",
+      "finalidad": "Sacar líquido del abdomen con una aguja o catéter para analizarlo y, si es mucho, aliviar la presión y mejorar la respiración.",
+      "preparacion": [
+        "Ecografía para localizar el líquido",
+        "Análisis de coagulación si se sospecha un problema de sangrado"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (perros)",
+          "frecuencia_pct": 0.17,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "98.036 perros; 0,05 % en sanos y 1,33 % en enfermos"
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (gatos)",
+          "frecuencia_pct": 0.24,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "79.178 gatos; 0,11 % en sanos y 1,40 % en enfermos"
+        },
+        {
+          "texto": "Sangrado en el punto de punción",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Punción de intestino u otro órgano",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Bajada de la tensión si se extrae mucho líquido de golpe",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Vigilar la zona de punción"
+      ],
+      "compromisos": [
+        "Vigilar al animal las primeras horas en casa y ofrecer agua y comida solo cuando se indique",
+        "Vigilar si el abdomen se vuelve a hinchar y avisar",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tratamiento médico (diuréticos) según la causa"
+      ],
+      "sin_tratamiento": "El líquido puede seguir acumulándose y dificultar la respiración; sin análisis no se conoce la causa.",
+      "recidiva": "El líquido suele volver a formarse si no se controla la causa.",
+      "nota_alcance": "No hemos encontrado un estudio con porcentajes de complicaciones de esta técnica."
+    },
+    {
+      "id": "toracocentesis",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Drenaje de líquido o aire del tórax (toracocentesis)",
+      "nombre_en": "Thoracocentesis (chest drainage)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "15–45 minutos",
+      "finalidad": "Sacar líquido o aire del tórax con una aguja o catéter para que el animal respire mejor y analizar la causa. Suele ser urgente.",
+      "preparacion": [
+        "Oxígeno y mínima manipulación",
+        "Ecografía torácica"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (perros)",
+          "frecuencia_pct": 0.17,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "98.036 perros; 0,05 % en sanos y 1,33 % en enfermos"
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (gatos)",
+          "frecuencia_pct": 0.24,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "79.178 gatos; 0,11 % en sanos y 1,40 % en enfermos"
+        },
+        {
+          "texto": "Neumotórax por la punción",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Sangrado o lesión del pulmón",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Empeoramiento respiratorio durante la manipulación",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Oxígeno y vigilancia de la respiración"
+      ],
+      "compromisos": [
+        "Vigilar la respiración en casa: contar las respiraciones en reposo como se indique y avisar si aumentan",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas",
+        "Acudir de urgencia si respira con dificultad o con la boca abierta (gatos)",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tubo de drenaje torácico si se repite",
+        "Cirugía según la causa"
+      ],
+      "sin_tratamiento": "Insuficiencia respiratoria, que puede ser mortal.",
+      "recidiva": "Depende de la causa; puede ser necesario repetir el drenaje.",
+      "nota_alcance": "No hemos encontrado un estudio con porcentajes de complicaciones de esta técnica."
+    },
+    {
+      "id": "pericardiocentesis",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Drenaje del pericardio (pericardiocentesis)",
+      "nombre_en": "Pericardiocentesis",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "20–45 minutos",
+      "finalidad": "Sacar el líquido acumulado alrededor del corazón, que le impide llenarse y bombear. Es un procedimiento urgente que salva la vida.",
+      "preparacion": [
+        "Ecocardiografía",
+        "ECG continuo",
+        "Vía venosa y fluidos"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Efectos adversos en la primera hora (sobre todo arritmias)",
+          "frecuencia_pct": 10.7,
+          "fuente": "Humm KR, Keenaghan-Clark EA, Boag AK. Adverse events associated with pericardiocentesis in dogs: 85 cases (1999-2006). J Vet Emerg Crit Care. 2009;19(4):352-6. doi:10.1111/j.1476-4431.2009.00436.x",
+          "ref": "Humm et al., 2009",
+          "contexto": "85 perros"
+        },
+        {
+          "texto": "Efectos adversos en las 48 horas siguientes",
+          "frecuencia_pct": 15.2,
+          "fuente": "Humm KR, Keenaghan-Clark EA, Boag AK. Adverse events associated with pericardiocentesis in dogs: 85 cases (1999-2006). J Vet Emerg Crit Care. 2009;19(4):352-6. doi:10.1111/j.1476-4431.2009.00436.x",
+          "ref": "Humm et al., 2009",
+          "contexto": "el 41 % de los perros con efectos adversos murió o se eutanasió en ese plazo"
+        },
+        {
+          "texto": "Punción del corazón o de una arteria coronaria",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Sangrado",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Monitorización con ECG",
+        "Hospitalización"
+      ],
+      "compromisos": [
+        "Vigilar el cansancio, la respiración y el abdomen (si se hincha) y avisar",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Completar las pruebas para conocer la causa",
+        "Acudir a las revisiones programadas",
+        "Acudir de urgencia si se desmaya, tiene encías pálidas o respira con dificultad",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Pericardiectomía quirúrgica si se repite",
+        "Tratamiento de la causa"
+      ],
+      "sin_tratamiento": "El taponamiento cardiaco puede ser mortal.",
+      "recidiva": "Frecuente, sobre todo si la causa es un tumor; puede haber que repetirlo."
+    },
+    {
+      "id": "sonda-nasoesofagica",
+      "grupo": "Nutrición y digestivo",
+      "nombre": "Sonda nasoesofágica o nasogástrica",
+      "nombre_en": "Nasoesophageal or nasogastric tube",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "10–20 minutos",
+      "finalidad": "Colocar una sonda fina por la nariz hasta el esófago o el estómago para alimentar al animal unos días, o vaciar el estómago.",
+      "preparacion": [
+        "Anestesia local en la nariz; sedación si hace falta",
+        "Radiografía para comprobar la posición"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Colocación en la tráquea (se comprueba siempre con radiografía o prueba de aspiración)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Estornudos, sangrado nasal",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Vómito o regurgitación de la sonda",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Neumonía por aspiración",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Obstrucción o retirada accidental de la sonda",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Complicaciones similares con sonda nasoesofágica y nasogástrica",
+          "frecuencia_pct": null,
+          "fuente": "Yu MK, Freeman LM, Heinze CR, Parker VJ, Linder DE. Comparison of complication rates in dogs with nasoesophageal versus nasogastric feeding tubes. J Vet Emerg Crit Care. 2013;23(3):300-4. doi:10.1111/vec.12048",
+          "ref": "Yu et al., 2013",
+          "contexto": "46 perros"
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Comprobar la posición antes de cada toma",
+        "Lavar la sonda con agua tras cada uso"
+      ],
+      "compromisos": [
+        "No dar nada por la sonda si se ha movido o el animal tose al administrar",
+        "Lavar la sonda con agua después de cada toma",
+        "Mantener el collar isabelino para que no se la arranque",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Sonda de esofagostomía o de gastrostomía para periodos largos",
+        "Estimulantes del apetito"
+      ],
+      "sin_tratamiento": "Desnutrición, que retrasa la recuperación.",
+      "recidiva": null,
+      "nota_alcance": "Un estudio no encontró diferencias de complicaciones entre sonda nasoesofágica y nasogástrica (Yu et al., 2013)."
+    },
+    {
+      "id": "sonda-esofagostomia",
+      "grupo": "Nutrición y digestivo",
+      "nombre": "Sonda de esofagostomía (alimentación asistida)",
+      "nombre_en": "Oesophagostomy feeding tube",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "15–30 minutos",
+      "finalidad": "Colocar una sonda por el cuello hasta el esófago para alimentar y medicar en casa durante semanas mientras el animal no come.",
+      "preparacion": [
+        "Anestesia general breve",
+        "Radiografía de control"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Alguna complicación relacionada con la sonda",
+          "frecuencia_pct": 44.4,
+          "fuente": "Nathanson O, McGonigle K, Michel K, Stefanovski D, Clarke D. Esophagostomy tube complications in dogs and cats: retrospective review of 225 cases. J Vet Intern Med. 2019;33(5):2014-2019. doi:10.1111/jvim.15563",
+          "ref": "Nathanson et al., 2019",
+          "contexto": "225 animales: 43,1 % en perros y 45,5 % en gatos"
+        },
+        {
+          "texto": "Infección del estoma (gatos)",
+          "frecuencia_pct": 17.8,
+          "fuente": "Nathanson O, McGonigle K, Michel K, Stefanovski D, Clarke D. Esophagostomy tube complications in dogs and cats: retrospective review of 225 cases. J Vet Intern Med. 2019;33(5):2014-2019. doi:10.1111/jvim.15563",
+          "ref": "Nathanson et al., 2019",
+          "contexto": "1 de cada 5 necesitó limpieza quirúrgica"
+        },
+        {
+          "texto": "Infección del estoma (perros)",
+          "frecuencia_pct": 13.7,
+          "fuente": "Nathanson O, McGonigle K, Michel K, Stefanovski D, Clarke D. Esophagostomy tube complications in dogs and cats: retrospective review of 225 cases. J Vet Intern Med. 2019;33(5):2014-2019. doi:10.1111/jvim.15563",
+          "ref": "Nathanson et al., 2019"
+        },
+        {
+          "texto": "Vómito de la sonda, obstrucción o salida accidental",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Eutanasia por complicaciones de la sonda",
+          "frecuencia_pct": 1.3,
+          "fuente": "Nathanson O, McGonigle K, Michel K, Stefanovski D, Clarke D. Esophagostomy tube complications in dogs and cats: retrospective review of 225 cases. J Vet Intern Med. 2019;33(5):2014-2019. doi:10.1111/jvim.15563",
+          "ref": "Nathanson et al., 2019",
+          "contexto": "3 de 225"
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Limpieza del estoma y cambio de vendaje",
+        "Lavar la sonda tras cada uso"
+      ],
+      "compromisos": [
+        "Limpiar la zona de la sonda y cambiar el vendaje como se indique",
+        "Lavar la sonda con agua tibia antes y después de cada toma",
+        "Dar la comida templada y despacio",
+        "Avisar si la herida se enrojece, supura o huele mal, o si el animal vomita la sonda",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Sonda nasoesofágica (pocos días)",
+        "Sonda de gastrostomía",
+        "Estimulantes del apetito"
+      ],
+      "sin_tratamiento": "Desnutrición, que retrasa la recuperación.",
+      "recidiva": null
+    },
+    {
+      "id": "enema-fecaloma",
+      "grupo": "Nutrición y digestivo",
+      "nombre": "Enema y extracción de fecaloma",
+      "nombre_en": "Enema and faecal impaction removal",
+      "especies": [
+        "gato",
+        "perro"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "30–90 minutos",
+      "finalidad": "Vaciar el colon de heces duras acumuladas (estreñimiento grave u obstipación) con enemas y, si hace falta, extracción manual bajo sedación o anestesia.",
+      "preparacion": [
+        "Rehidratación con fluidos",
+        "Radiografía abdominal",
+        "Sedación o anestesia para la extracción manual"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (perros)",
+          "frecuencia_pct": 0.17,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "98.036 perros; 0,05 % en sanos y 1,33 % en enfermos"
+        },
+        {
+          "texto": "Fallecimiento relacionado con la anestesia o la sedación (gatos)",
+          "frecuencia_pct": 0.24,
+          "fuente": "Brodbelt DC, Blissitt KJ, Hammond RA, et al. The risk of death: the confidential enquiry into perioperative small animal fatalities. Vet Anaesth Analg. 2008;35(5):365-73. doi:10.1111/j.1467-2995.2008.00397.x",
+          "ref": "Brodbelt et al., 2008",
+          "contexto": "79.178 gatos; 0,11 % en sanos y 1,40 % en enfermos"
+        },
+        {
+          "texto": "Lesión o perforación del colon (poco frecuente)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Vómito y riesgo de aspiración durante la extracción",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Alteraciones de electrolitos con enemas inadecuados (los de fosfato no deben usarse en gatos)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Menos probabilidad de defecar tras el enema si hay dolor abdominal",
+          "frecuencia_pct": null,
+          "fuente": "Benjamin SE, Drobatz KJ. Retrospective evaluation of risk factors and treatment outcome predictors in cats presenting to the emergency room for constipation. J Feline Med Surg. 2020;22(2):153-160. doi:10.1177/1098612X19832663",
+          "ref": "Benjamin y Drobatz, 2020",
+          "contexto": "189 gatos; los gatos mayores, con sobrepeso, enfermedad renal o episodios previos tienen más riesgo de estreñimiento"
+        }
+      ],
+      "cuidados": [
+        "Laxantes y dieta según pauta",
+        "Hidratación"
+      ],
+      "compromisos": [
+        "Dar los laxantes y la dieta indicada a diario",
+        "Favorecer que beba (comida húmeda, fuentes)",
+        "Vigilar que defeque y avisar si pasan más de 2–3 días sin hacerlo",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Controlar el peso",
+        "Acudir a las revisiones programadas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tratamiento médico oral si el estreñimiento es leve",
+        "Colectomía subtotal si hay megacolon que no responde"
+      ],
+      "sin_tratamiento": "El colon puede dilatarse de forma irreversible (megacolon).",
+      "recidiva": "Frecuente si no se mantiene el tratamiento; los episodios previos aumentan el riesgo.",
+      "nota_alcance": "No usar enemas de fosfato sódico de farmacia en gatos."
     }
   ]
 }

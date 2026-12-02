@@ -103,7 +103,7 @@ function pintarBibliografia() {
     [tx('Consentimiento informado: marco profesional', 'Informed consent: professional framework'), [[estado.OCV.fuente, null, tx('Contenido mínimo, principios y errores frecuentes', 'Minimum content, principles and common mistakes')], [estado.OCV.base_legal, null, '']]],
   ];
   const porFuente = new Map();
-  for (const p of estado.PROCS) for (const c of p.complicaciones) if (c.fuente) {
+  for (const p of estado.PROCS) for (const c of [...p.complicaciones, ...(p.eficacia || [])]) if (c.fuente) {
     if (!porFuente.has(c.fuente)) porFuente.set(c.fuente, new Set());
     porFuente.get(c.fuente).add(en ? p.nombre_en : p.nombre);
   }
@@ -115,7 +115,7 @@ function pintarProcedimientos() {
   const esp = $('[name=especie]:checked').value;
   const sel = $('#procId');
   const actual = sel.value;
-  const GRUPOS_EN = { 'Reproducción': 'Reproduction', 'Piel y oído': 'Skin and ear', 'Vías respiratorias': 'Airway', 'Traumatología y ortopedia': 'Orthopaedics', 'Abdomen': 'Abdomen', 'Boca': 'Mouth', 'Oncología y piel': 'Oncology and skin', 'Otros': 'Other' };
+  const GRUPOS_EN = { 'Reproducción': 'Reproduction', 'Piel y oído': 'Skin and ear', 'Vías respiratorias': 'Airway', 'Traumatología y ortopedia': 'Orthopaedics', 'Abdomen': 'Abdomen', 'Boca': 'Mouth', 'Oncología y piel': 'Oncology and skin', 'Urología': 'Urology', 'Oído': 'Ear', 'Ojos': 'Eyes', 'Sedación y procedimientos': 'Sedation and procedures', 'Nutrición y digestivo': 'Nutrition and digestive', 'Otros': 'Other' };
   const grupos = {};
   estado.PROCS.filter((p) => p.especies.includes(esp)).forEach((p) => (grupos[p.grupo || 'Otros'] ||= []).push(p));
   sel.innerHTML = Object.entries(grupos).map(([g, ps]) => `<optgroup label="${esc(ui() === 'en' ? GRUPOS_EN[g] || g : g)}">${ps.map((p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`).join('')}</optgroup>`).join('') + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;

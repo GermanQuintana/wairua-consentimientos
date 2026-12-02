@@ -131,7 +131,9 @@ export function montar({ d, riesgo, proc, clinica: c, ia, ref, lang = 'es' }) {
   const comp = proc?.complicaciones?.length
     ? `<ul class="comp">${proc.complicaciones.map((x) => `<li>${esc(x.texto)}${x.frecuencia_pct != null ? ` <b class="frec-n">${pct(x.frecuencia_pct, L)}</b>` : ''} <span class="frec">(${[x.frecuencia_pct == null && !x.ref ? t.sinDato : '', x.ref ? esc(x.ref) : '', x.contexto ? esc(x.contexto) : ''].filter(Boolean).join('; ')})</span></li>`).join('')}</ul>`
     : '<div class="lineas"><i></i><i></i><i></i></div>';
-  const fuentesProc = [...new Set((proc?.complicaciones || []).map((x) => x.fuente).filter(Boolean))];
+  const itemsFrec = (arr) => arr.map((x) => `<li>${esc(x.texto)}${x.frecuencia_pct != null ? ` <b class="frec-n">${pct(x.frecuencia_pct, L)}</b>` : ''}${x.ref || x.contexto ? ` <span class="frec">(${[x.ref ? esc(x.ref) : '', x.contexto ? esc(x.contexto) : ''].filter(Boolean).join('; ')})</span>` : ''}</li>`).join('');
+  const efic = proc?.eficacia?.length ? `<section class="doc-sec"><h3>${t.eficacia}</h3><ul class="comp">${itemsFrec(proc.eficacia)}</ul></section>` : '';
+  const fuentesProc = [...new Set([...(proc?.complicaciones || []), ...(proc?.eficacia || [])].map((x) => x.fuente).filter(Boolean))];
   const total = eur(d.importe, t);
   const techo = eur(d.techo, t);
   const procedimiento = `<article class="hoja">${cabecera(c, t.procedimiento, ref + '-P', extra('A'), t)}${ident}
@@ -145,7 +147,8 @@ export function montar({ d, riesgo, proc, clinica: c, ia, ref, lang = 'es' }) {
     <section class="doc-sec"><h3>${t.riesgosProc}</h3>${comp}
       ${proc?.recidiva ? `<p><b>${t.recidiva}:</b> ${esc(proc.recidiva)}</p>` : ''}
       ${proc?.nota_alcance ? `<p class="doc-nota">${esc(proc.nota_alcance)}</p>` : ''}</section>
-    ${particulares.length ? `<section class="doc-sec"><h3>${t.particulares}</h3><ul>${particulares.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+    ${efic}
+${particulares.length ? `<section class="doc-sec"><h3>${t.particulares}</h3><ul>${particulares.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     ${proc?.compromisos?.length ? `<section class="doc-sec doc-compromisos"><h3>${t.compromisos}</h3><p>${t.compromisosTxt}</p>
       <ul class="checks col">${proc.compromisos.map((x) => `<li class="check">${esc(x)}</li>`).join('')}</ul><p class="doc-nota">${t.compromisosAviso}</p></section>` : ''}
     <section class="doc-sec"><h3>${t.alternativas}</h3>${lista(proc?.alternativas)}
