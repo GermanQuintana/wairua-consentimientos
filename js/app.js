@@ -98,12 +98,13 @@ function pintarLanding() {
   $('#modo').textContent = api.modo === 'demo' ? tx('Modo demo · IA simulada', 'Demo mode · simulated AI') : tx('Conectado a Wairua', 'Connected to Wairua');
 }
 
-function enlaceCita(cita, doi) {
+function enlaceCita(cita, doi, directo) {
   const d = doi || (cita.match(/doi:\s*(10\.[^\s]+?)\.?$/i) || [])[1];
   const pmid = (cita.match(/PMID\s*(\d+)/) || [])[1];
-  const url = d ? `https://doi.org/${d}` : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null;
+  const url = directo || (d ? `https://doi.org/${d}` : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null);
+  const etiqueta = directo ? tx('Abrir el documento', 'Open the document') : d ? 'DOI' : 'PubMed';
   const texto = esc(cita) + (doi && !cita.includes(doi) ? ` doi:${esc(doi)}` : '');
-  return url ? `${texto} <a href="${url}" target="_blank" rel="noopener">${d ? 'DOI' : 'PubMed'}</a>` : texto;
+  return url ? `${texto} <a href="${esc(url)}" target="_blank" rel="noopener">${etiqueta}</a>` : texto;
 }
 
 function pintarBibliografia() {
@@ -112,7 +113,7 @@ function pintarBibliografia() {
   const grupos = [
     [tx('Riesgo anestésico', 'Anaesthetic risk'), [[R.fuentes.perro.cita, R.fuentes.perro.doi, tx('Mortalidad por ASA y por factor en perros', 'Mortality by ASA and risk factor in dogs')], [R.fuentes.gato.cita, R.fuentes.gato.doi, tx('Mortalidad por ASA y por factor en gatos', 'Mortality by ASA and risk factor in cats')], [R.evaluacion_preanestesica.cita, R.evaluacion_preanestesica.doi, tx('Cláusula de renuncia a pruebas preanestésicas', 'Clause for declined pre-anaesthetic tests')]]],
     [tx('Clasificación ASA', 'ASA classification'), [[estado.ASA.fuente, null, tx('Ejemplos de cada clase y reglas de sugerencia', 'Examples of each class and suggestion rules')]]],
-    [tx('Consentimiento informado: marco profesional', 'Informed consent: professional framework'), [[estado.OCV.fuente, null, tx('Contenido mínimo, principios y errores frecuentes', 'Minimum content, principles and common mistakes')], [estado.OCV.base_legal, null, '']]],
+    [tx('Consentimiento informado: marco profesional', 'Informed consent: professional framework'), [[estado.OCV.fuente, null, tx('Contenido mínimo, principios y errores frecuentes', 'Minimum content, principles and common mistakes'), estado.OCV.url], [estado.OCV.base_legal, null, '']]],
   ];
   const porFuente = new Map();
   for (const p of estado.PROCS) for (const c of [...p.complicaciones, ...(p.eficacia || [])]) if (c.fuente) {
@@ -120,7 +121,7 @@ function pintarBibliografia() {
     porFuente.get(c.fuente).add(en ? p.nombre_en : p.nombre);
   }
   grupos.push([tx('Complicaciones de los procedimientos', 'Procedure complications'), [...porFuente].sort((a, b) => a[0].localeCompare(b[0])).map(([c, ps]) => [c, null, [...ps].join(' · ')])]);
-  $('#biblio').innerHTML = grupos.map(([titulo, refs]) => `<div class="biblio-g"><h3>${titulo}</h3><ol>${refs.map(([c, doi, uso]) => `<li>${enlaceCita(c, doi)}${uso ? `<small>${esc(uso)}</small>` : ''}</li>`).join('')}</ol></div>`).join('');
+  $('#biblio').innerHTML = grupos.map(([titulo, refs]) => `<div class="biblio-g"><h3>${titulo}</h3><ol>${refs.map(([c, doi, uso, url]) => `<li>${enlaceCita(c, doi, url)}${uso ? `<small>${esc(uso)}</small>` : ''}</li>`).join('')}</ol></div>`).join('');
 }
 
 // Búsqueda de procedimientos: sin tildes ni mayúsculas, por trozos de palabra y en cualquier orden.
@@ -238,7 +239,7 @@ function actualizar() {
     checks.push({ titulo: tx('Antelación', 'Advance notice'), ok: false, falta: [tx(`faltan ${n} días: envíalo hoy y guarda el justificante`, `${n} days to go: send it today and keep proof`)] });
   }
   const ok = checks.filter((c) => c.ok).length;
-  $('#checklist').innerHTML = `<div class="ck-head"><b>${tx('Guía colegial', 'OCV guide')}</b><span>${tx(`${ok} de ${checks.length} apartados completos`, `${ok} of ${checks.length} sections complete`)}</span></div>
+  $('#checklist').innerHTML = `<div class="ck-head"><b><a href="${esc(estado.OCV.url)}" target="_blank" rel="noopener" title="${tx('Abrir la guía colegial (PDF)', 'Open the OCV guide (PDF)')}">${tx('Guía colegial', 'OCV guide')}</a></b><span>${tx(`${ok} de ${checks.length} apartados completos`, `${ok} of ${checks.length} sections complete`)}</span></div>
     <ul>${checks.map((c) => `<li class="${c.ok ? 'ok' : 'falta'}"><span>${esc(c.titulo)}</span>${c.ok ? '' : `<small>${tx('Falta', 'Missing')}: ${c.falta.map(esc).join(', ')}</small>`}</li>`).join('')}</ul>`;
 
   // Documento
