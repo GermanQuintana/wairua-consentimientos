@@ -123,15 +123,56 @@ function pintarBibliografia() {
   $('#biblio').innerHTML = grupos.map(([titulo, refs]) => `<div class="biblio-g"><h3>${titulo}</h3><ol>${refs.map(([c, doi, uso]) => `<li>${enlaceCita(c, doi)}${uso ? `<small>${esc(uso)}</small>` : ''}</li>`).join('')}</ol></div>`).join('');
 }
 
+// Búsqueda de procedimientos: sin tildes ni mayúsculas, por trozos de palabra y en cualquier orden.
+const normal = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const textoBusqueda = (p) => (p._busca ||= normal([p.nombre, p.nombre_en, p.grupo, p.id.replace(/-/g, ' '), ...(p.alias || [])].join(' ')));
+
+/** Devuelve los procedimientos que encajan con la búsqueda, los mejores primero. */
+function buscarProcs(procs, consulta) {
+  const palabras = normal(consulta).split(/[\s,;/]+/).filter(Boolean);
+  if (!palabras.length) return procs;
+  const puntuados = procs.map((p) => {
+    const h = textoBusqueda(p);
+    const nombre = normal(p.nombre);
+    let aciertos = 0, extra = 0;
+    for (const w of palabras) {
+      if (!h.includes(w)) continue;
+      aciertos++;
+      if (new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(nombre)) extra += 2; // empieza una palabra del nombre
+      else if (nombre.includes(w)) extra += 1;
+    }
+    return { p, aciertos, extra };
+  }).filter((x) => x.aciertos);
+  const max = Math.max(0, ...puntuados.map((x) => x.aciertos));
+  // Si alguno tiene todas las palabras, solo esos; si no, los que más tengan.
+  return puntuados.filter((x) => x.aciertos === (max === palabras.length ? palabras.length : max)).sort((a, b) => b.extra - a.extra).map((x) => x.p);
+}
+
 function pintarProcedimientos() {
   const esp = $('[name=especie]:checked').value;
   const sel = $('#procId');
   const actual = sel.value;
-  const GRUPOS_EN = { 'Reproducción': 'Reproduction', 'Piel y oído': 'Skin and ear', 'Vías respiratorias': 'Airway', 'Traumatología y ortopedia': 'Orthopaedics', 'Abdomen': 'Abdomen', 'Boca': 'Mouth', 'Oncología y piel': 'Oncology and skin', 'Urología': 'Urology', 'Oído': 'Ear', 'Ojos': 'Eyes', 'Sedación y procedimientos': 'Sedation and procedures', 'Nutrición y digestivo': 'Nutrition and digestive', 'Otros': 'Other' };
-  const grupos = {};
-  estado.PROCS.filter((p) => p.especies.includes(esp)).forEach((p) => (grupos[p.grupo || 'Otros'] ||= []).push(p));
-  sel.innerHTML = Object.entries(grupos).map(([g, ps]) => `<optgroup label="${esc(ui() === 'en' ? GRUPOS_EN[g] || g : g)}">${ps.map((p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`).join('')}</optgroup>`).join('') + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;
-  if ([...sel.options].some((o) => o.value === actual)) sel.value = actual;
+  const consulta = $('#proc-buscar').value.trim();
+  const GRUPOS_EN = { 'Reproducción': 'Reproduction', 'Piel y oído': 'Skin and ear', 'Vías respiratorias': 'Airway', 'Traumatología y ortopedia': 'Orthopaedics', 'Abdomen': 'Abdomen', 'Boca': 'Mouth', 'Oncología y piel': 'Oncology and skin', 'Urología': 'Urology', 'Oído': 'Ear', 'Ojos': 'Eyes', 'Sedación y procedimientos': 'Sedation and procedures', 'Nutrición y digestivo': 'Nutrition and digestive', 'Endoscopia': 'Endoscopy', 'Terapia celular': 'Cell therapy', 'Otros': 'Other' };
+  const deEspecie = estado.PROCS.filter((p) => p.especies.includes(esp));
+  const hallados = buscarProcs(deEspecie, consulta);
+  const n = $('#proc-n');
+  n.textContent = consulta ? (hallados.length ? tx(`${hallados.length} de ${deEspecie.length}`, `${hallados.length} of ${deEspecie.length}`) : tx('ninguno', 'none')) : '';
+  n.classList.toggle('cero', !!consulta && !hallados.length);
+  if (consulta && !hallados.length) return false; // sin resultados: no se toca la lista ni lo elegido
+  const op = (p) => `<option value="${p.id}">${esc(ui() === 'en' ? p.nombre_en : p.nombre)}</option>`;
+  let html;
+  if (consulta) {
+    html = `<optgroup label="${esc(tx(`Resultados para «${consulta}»`, `Results for “${consulta}”`))}">${hallados.map(op).join('')}</optgroup>`;
+  } else {
+    const grupos = {};
+    hallados.forEach((p) => (grupos[p.grupo || 'Otros'] ||= []).push(p));
+    html = Object.entries(grupos).map(([g, ps]) => `<optgroup label="${esc(ui() === 'en' ? GRUPOS_EN[g] || g : g)}">${ps.map(op).join('')}</optgroup>`).join('');
+  }
+  sel.innerHTML = html + `<option value="otro">${tx('Otro procedimiento…', 'Other procedure…')}</option>`;
+  if ([...sel.options].some((o) => o.value === actual) && (!consulta || hallados.some((p) => p.id === actual))) sel.value = actual;
+  else if (hallados.length && consulta) sel.value = hallados[0].id;
+  return sel.value !== actual;
 }
 
 function pintarVeterinarios() {
@@ -360,6 +401,18 @@ function enlazar() {
       toast(tx('Has cambiado datos después de traducir. Vuelve a pulsar «Revisar con IA» para traducir la versión nueva.', 'You changed details after translating. Press “Review with AI” again to translate the new version.'));
     }
     actualizar();
+  });
+
+  // Buscador de procedimientos: filtra el desplegable y elige el primer resultado.
+  const buscar = $('#proc-buscar');
+  const elegido = () => $('#procId').dispatchEvent(new Event('input', { bubbles: true }));
+  buscar.addEventListener('input', (e) => {
+    e.stopPropagation(); // escribir en el buscador no es cambiar datos del consentimiento
+    if (pintarProcedimientos()) elegido();
+  });
+  buscar.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#procId').focus(); }
+    if (e.key === 'Escape' && buscar.value) { e.preventDefault(); buscar.value = ''; pintarProcedimientos(); }
   });
 
   $$('.doc-tabs .tab').forEach((b) => b.addEventListener('click', () => {

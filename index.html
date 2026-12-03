@@ -178,7 +178,9 @@
       <details class="paso" open>
         <summary><span class="paso-n">3</span><span data-en="Procedure and anaesthesia">Procedimiento y anestesia</span></summary>
         <div class="grid2">
-          <label class="field span2"><span data-en="Procedure">Procedimiento</span><select name="procId" id="procId"></select></label>
+          <div class="field span2 proc-campo"><label for="proc-buscar" data-en="Procedure">Procedimiento</label>
+            <div class="proc-busca"><input type="search" id="proc-buscar" autocomplete="off" spellcheck="false" placeholder="Buscar: espiga, endosc, hern peri, células…" data-en-ph="Search: awn, endosc, hern peri, stem…" aria-describedby="proc-n"><small id="proc-n" aria-live="polite"></small></div>
+            <select name="procId" id="procId" aria-label="Procedimiento" data-en-label="Procedure"></select></div>
           <label class="field span2" id="proc-libre" hidden><span data-en="Procedure name">Nombre del procedimiento</span><input name="procNombreLibre"></label>
           <label class="field"><span data-en="Type, as in the study">Tipo, según el estudio</span><select name="categoria"><option value="menor" data-en="Minor (no body cavity opened)">Menor (sin abrir cavidades)</option><option value="abdominal" data-en="Abdominal">Abdominal</option><option value="ortopedico" data-en="Orthopaedic or neurosurgery">Ortopedia o neurocirugía</option><option value="diagnostico" data-en="Diagnostic">Diagnóstico</option><option value="toracico" data-en="Thoracic">Torácico</option></select></label>
           <label class="field"><span data-en="Expected duration (min)">Duración prevista (min)</span><input name="duracionMin" type="number" min="1" inputmode="numeric"></label>
