@@ -4676,6 +4676,410 @@
         "dedos",
         "interdigital"
       ]
+    },
+    {
+      "id": "prolapso-glandula-tercer-parpado",
+      "grupo": "Ojos",
+      "nombre": "Prolapso de la glándula del tercer párpado («ojo de cereza»): recolocación",
+      "nombre_en": "Prolapsed third eyelid gland (cherry eye): repositioning",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "15–45 minutos por ojo",
+      "finalidad": "Devolver a su sitio la glándula lagrimal del tercer párpado, que ha salido y se ve como una bola roja en el ángulo del ojo, conservándola porque produce buena parte de la lágrima.",
+      "preparacion": [
+        "Tratar antes la inflamación con colirio si la glándula está muy irritada",
+        "Medir la producción de lágrima (test de Schirmer)",
+        "Elegir la técnica: bolsillo de Morgan, bolsillo con anclaje al borde de la órbita, o variantes; si el cartílago está doblado, corregirlo a la vez"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Reaparición del prolapso",
+          "frecuencia_pct": 5,
+          "fuente": "Multari D, Perazzi A, Contiero B, De Mattia G, Iacopetti I. Pocket technique or pocket technique combined with modified orbital rim anchorage for the replacement of a prolapsed gland of the third eyelid in dogs: 353 dogs. Vet Ophthalmol. 2016;19(3):214-9. doi:10.1111/vop.12286",
+          "ref": "Multari et al., 2016",
+          "contexto": "420 ojos; en bulldog inglés y bóxer recidivó menos con el bolsillo más anclaje a la órbita"
+        },
+        {
+          "texto": "Quistes lagrimales o erosión de la córnea",
+          "frecuencia_pct": 6.9,
+          "fuente": "Michel J, Lazard P, Vigan M, Albaric O. Treatment of prolapsed gland and cartilage deformity of the nictitating membrane with pocket technique and chondrectomy alone, or combined with a wedge conjunctivectomy: 132 dogs (1998-2018). Vet Ophthalmol. 2020;23(2):305-313. doi:10.1111/vop.12727",
+          "ref": "Michel et al., 2020",
+          "contexto": "131 ojos con técnica de bolsillo y corrección del cartílago"
+        },
+        {
+          "texto": "Complicaciones inmediatas con una variante del bolsillo (sobre todo quistes lagrimales)",
+          "frecuencia_pct": 5.6,
+          "fuente": "Guionnet A, Weverberg F. Surgical Correction of Prolapse of Nictitating Membrane Gland Using a Variant of the Pocket Technique: A Retrospective Study on 101 Dogs and 126 Eyes. Vet Ophthalmol. 2026;29(1):e70031. doi:10.1111/vop.70031",
+          "ref": "Guionnet y Weverberg, 2026",
+          "contexto": "7 de 126 ojos; quistes en el 4 % y úlcera corneal en el 1,6 %"
+        },
+        {
+          "texto": "Molestias, inflamación o secreción los primeros días",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Ojo seco a largo plazo, sobre todo si la glándula estuvo mucho tiempo fuera",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Recolocación correcta",
+          "frecuencia_pct": 95,
+          "fuente": "Multari D, Perazzi A, Contiero B, De Mattia G, Iacopetti I. Pocket technique or pocket technique combined with modified orbital rim anchorage for the replacement of a prolapsed gland of the third eyelid in dogs: 353 dogs. Vet Ophthalmol. 2016;19(3):214-9. doi:10.1111/vop.12286",
+          "ref": "Multari et al., 2016",
+          "contexto": "353 perros"
+        },
+        {
+          "texto": "Recolocación correcta con una sola cirugía (variante del bolsillo)",
+          "frecuencia_pct": 99.2,
+          "fuente": "Guionnet A, Weverberg F. Surgical Correction of Prolapse of Nictitating Membrane Gland Using a Variant of the Pocket Technique: A Retrospective Study on 101 Dogs and 126 Eyes. Vet Ophthalmol. 2026;29(1):e70031. doi:10.1111/vop.70031",
+          "ref": "Guionnet y Weverberg, 2026",
+          "contexto": "125 de 126 ojos; seguimiento medio de más de 3 años"
+        }
+      ],
+      "cuidados": [
+        "Colirio o pomada antibiótica y antiinflamatoria",
+        "Collar isabelino 10–14 días"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Aplicar el colirio o la pomada con la frecuencia indicada",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "No dejar que se frote el ojo",
+        "Acudir a las revisiones y a las mediciones de lágrima que se programen",
+        "Llamar si vuelve a salir la bola roja, el ojo supura o se cierra",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Tratamiento médico (solo alivia la inflamación; casi nunca se recoloca sola)",
+        "Extirpar la glándula NO se recomienda: aumenta mucho el riesgo de ojo seco"
+      ],
+      "sin_tratamiento": "Inflamación crónica de la glándula y de la conjuntiva, y más riesgo de ojo seco.",
+      "recidiva": "Una de cada veinte aproximadamente; más en razas grandes y braquicéfalas, en las que se prefiere añadir anclaje.",
+      "nota_alcance": "El cirujano indicará la técnica elegida; las cifras varían según la técnica y la raza.",
+      "alias": [
+        "ojo de cereza",
+        "cherry eye",
+        "tercer párpado",
+        "membrana nictitante",
+        "glándula",
+        "Morgan",
+        "bolsillo",
+        "ojo"
+      ]
+    },
+    {
+      "id": "luxacion-rotula",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Luxación de rótula: corrección quirúrgica (trocleoplastia, transposición de la tuberosidad tibial y tejidos blandos)",
+      "nombre_en": "Patellar luxation: surgical correction (trochleoplasty, tibial tuberosity transposition, soft tissue)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "60–120 minutos por rodilla",
+      "finalidad": "Conseguir que la rótula deje de salirse de su sitio, combinando según el caso: profundizar el surco del fémur (trocleoplastia en cuña o en bloque), mover la inserción del ligamento de la rótula en la tibia (transposición de la tuberosidad tibial, con agujas o alambre) y tensar o liberar los tejidos de los lados. En deformidades graves pueden hacer falta osteotomías correctoras del fémur o la tibia.",
+      "preparacion": [
+        "Radiografías de rodilla, fémur y tibia; TC si se sospecha deformidad",
+        "Graduar la luxación (I a IV) y comprobar el ligamento cruzado",
+        "Planificar si se operan las dos rodillas a la vez o por separado"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cualquier complicación",
+          "frecuencia_pct": 18,
+          "fuente": "Arthurs GI, Langley-Hobbs SJ. Complications associated with corrective surgery for patellar luxation in 109 dogs. Vet Surg. 2006;35(6):559-66. doi:10.1111/j.1532-950X.2006.00189.x",
+          "ref": "Arthurs y Langley-Hobbs, 2006",
+          "contexto": "109 perros; más en perros de 20 kg o más y en grados altos de luxación"
+        },
+        {
+          "texto": "Complicaciones que obligan a reoperar",
+          "frecuencia_pct": 13,
+          "fuente": "Arthurs GI, Langley-Hobbs SJ. Complications associated with corrective surgery for patellar luxation in 109 dogs. Vet Surg. 2006;35(6):559-66. doi:10.1111/j.1532-950X.2006.00189.x",
+          "ref": "Arthurs y Langley-Hobbs, 2006"
+        },
+        {
+          "texto": "Reaparición de la luxación",
+          "frecuencia_pct": 8,
+          "fuente": "Arthurs GI, Langley-Hobbs SJ. Complications associated with corrective surgery for patellar luxation in 109 dogs. Vet Surg. 2006;35(6):559-66. doi:10.1111/j.1532-950X.2006.00189.x",
+          "ref": "Arthurs y Langley-Hobbs, 2006",
+          "contexto": "menos cuando se profundiza el surco y se transpone la tuberosidad"
+        },
+        {
+          "texto": "Complicaciones graves que requieren revisión quirúrgica",
+          "frecuencia_pct": 18.5,
+          "fuente": "Cashmore RG, Havlicek M, Perkins NR, James DR, Fearnside SM, Marchevsky AM, et al. Major complications and risk factors associated with surgical correction of congenital medial patellar luxation in 124 dogs. Vet Comp Orthop Traumatol. 2014;27(4):263-70. doi:10.3415/VCOT-13-08-0100",
+          "ref": "Cashmore et al., 2014",
+          "contexto": "124 perros; las más frecuentes, problemas del implante, nueva luxación y arrancamiento de la tuberosidad tibial"
+        },
+        {
+          "texto": "Cualquier complicación en perros pequeños y medianos",
+          "frecuencia_pct": 37,
+          "fuente": "Rossanese M, German AJ, Comerford E, Pettitt R, Tomlinson A, de Vicente F. Complications Following Surgical Correction of Medial Patellar Luxation in Small-to-Medium-Size Dogs. Vet Comp Orthop Traumatol. 2019;32(4):332-340. doi:10.1055/s-0039-1683872",
+          "ref": "Rossanese et al., 2019",
+          "contexto": "100 cirugías; la liberación medial añadida aumentó la nueva luxación"
+        },
+        {
+          "texto": "Migración o rotura de agujas y alambres",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección, rotura del ligamento de la rótula o progresión de la artrosis",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Propietarios que valoran el resultado como excelente o muy bueno (perros de menos de 10 kg)",
+          "frecuencia_pct": 95,
+          "fuente": "Vodnarek J, Schneider E, Bockstahler B, Schnabl-Feichter E. Outcome of surgical correction of medial patellar luxation in dogs weighing less than 10 kg. Vet Rec. 2024;194(8):e3994. doi:10.1002/vetr.3994",
+          "ref": "Vodnarek et al., 2024",
+          "contexto": "20 perros; con algún grado de nueva luxación en el 19 %"
+        }
+      ],
+      "cuidados": [
+        "Vendaje o reposo estricto 6–8 semanas",
+        "Radiografías de control a las 6–8 semanas",
+        "Rehabilitación progresiva"
+      ],
+      "compromisos": [
+        "Mantener reposo estricto: en un espacio pequeño, sin escaleras, sin saltar al sofá ni correr, y paseos cortos con correa solo para hacer sus necesidades, durante las semanas indicadas",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Hacer los ejercicios de rehabilitación indicados",
+        "Controlar el peso",
+        "Acudir a las radiografías de control",
+        "Llamar si deja de apoyar la pata, la rodilla se hincha o se nota la rótula fuera",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Tratamiento conservador (control del peso, ejercicio adaptado, analgesia) en grados bajos sin cojera",
+        "Operar solo la rodilla que da síntomas"
+      ],
+      "sin_tratamiento": "Cojera intermitente o permanente, desgaste del cartílago, artrosis y más riesgo de rotura del ligamento cruzado.",
+      "recidiva": "La rótula puede volver a salirse, a menudo en grado bajo; en algunos casos hace falta reoperar.",
+      "nota_alcance": "Las técnicas se combinan según cada rodilla; las cifras proceden de series con combinaciones distintas.",
+      "alias": [
+        "rótula",
+        "patela",
+        "rodilla",
+        "trocleoplastia",
+        "TTT",
+        "transposición tuberosidad",
+        "luxación"
+      ]
+    },
+    {
+      "id": "fho",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Artroplastia de escisión de la cabeza y el cuello del fémur",
+      "nombre_en": "Femoral head and neck excision arthroplasty",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "45–90 minutos",
+      "finalidad": "Quitar la cabeza y el cuello del fémur para eliminar el dolor de una cadera dañada (artrosis grave, fractura, luxación que no se mantiene, necrosis de la cabeza femoral). Se forma una «falsa articulación» de tejido fibroso sostenida por los músculos.",
+      "preparacion": [
+        "Radiografías de cadera y pelvis",
+        "Valorar si es posible una prótesis de cadera u otra técnica que conserve la articulación",
+        "Plan de rehabilitación desde el principio"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Resultado funcional pobre a largo plazo",
+          "frecuencia_pct": 42,
+          "fuente": "Off W, Matis U. Excision arthroplasty of the hip joint in dogs and cats. Clinical, radiographic, and gait analysis findings from the Department of Surgery, Veterinary Faculty of the Ludwig-Maximilians-University of Munich, Germany. 1997. Vet Comp Orthop Traumatol. 2010;23(5):297-305. PMID 20945541",
+          "ref": "Off y Matis, 2010",
+          "contexto": "81 perros y gatos revisados de media 4 años después; aun así, el 96 % de los propietarios estaban satisfechos"
+        },
+        {
+          "texto": "Dolor persistente por resección incompleta del cuello o por adherencias al nervio ciático",
+          "frecuencia_pct": null,
+          "fuente": "Fitzpatrick N, Pratola L, Yeadon R, Nikolaou C, Hamilton M, Farrell M. Total hip replacement after failed femoral head and neck excision in two dogs and two cats. Vet Surg. 2012;41(1):136-42. doi:10.1111/j.1532-950X.2011.00940.x",
+          "ref": "Fitzpatrick et al., 2012",
+          "contexto": "causas de fracaso descritas; pueden requerir otra cirugía o una prótesis"
+        },
+        {
+          "texto": "Cojera, pata algo más corta y pérdida de músculo",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Recuperación lenta si no se hace rehabilitación",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección de la herida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Resultado funcional bueno o satisfactorio",
+          "frecuencia_pct": 58,
+          "fuente": "Off W, Matis U. Excision arthroplasty of the hip joint in dogs and cats. Clinical, radiographic, and gait analysis findings from the Department of Surgery, Veterinary Faculty of the Ludwig-Maximilians-University of Munich, Germany. 1997. Vet Comp Orthop Traumatol. 2010;23(5):297-305. PMID 20945541",
+          "ref": "Off y Matis, 2010",
+          "contexto": "38 % bueno y 20 % satisfactorio; quedan déficits de función aunque no se vean al trote rápido"
+        },
+        {
+          "texto": "Recuperación de la función de la pata con rehabilitación",
+          "frecuencia_pct": null,
+          "fuente": "Tuchpramuk P, Kaenkangploo D, Srithunyarat T, Seesupa S, Hoisang S, Lascelles BDX, et al. Force Plate Gait Analysis in Dogs After Femoral Head and Neck Excision. Vet Sci. 2025;12(5):469. doi:10.3390/vetsci12050469",
+          "ref": "Tuchpramuk et al., 2025",
+          "contexto": "27 perros; mediana de 3 a 4 meses, también en perros de más de 20 kg"
+        },
+        {
+          "texto": "La natación acelera la recuperación",
+          "frecuencia_pct": null,
+          "fuente": "Tuchpramuk P, Hoisang S, Kaenkangploo D, Srithunyarat T, Seesupa S, Kampa N. Swimming therapy accelerates limb function in dogs after femoral head and neck excision: evidence from ground reaction force measurement. Am J Vet Res. 2025;86(12). doi:10.2460/ajvr.25.04.0139",
+          "ref": "Tuchpramuk et al., 2025",
+          "contexto": "3 meses con natación frente a 6 meses sin ella"
+        }
+      ],
+      "cuidados": [
+        "Analgesia",
+        "Movilización temprana y fisioterapia (no reposo absoluto)",
+        "Natación o cinta acuática si es posible"
+      ],
+      "compromisos": [
+        "Empezar los ejercicios y paseos controlados cuando se indique: el uso temprano de la pata es parte del tratamiento",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Hacer la fisioterapia y, si se puede, natación",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Controlar el peso",
+        "Acudir a las revisiones",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Prótesis total de cadera (mejor función, más coste y riesgo de complicaciones del implante)",
+        "Tratamiento médico del dolor",
+        "Reducción y estabilización de la cadera si es una luxación reciente"
+      ],
+      "sin_tratamiento": "Dolor crónico de cadera, cojera y pérdida de músculo.",
+      "recidiva": null,
+      "nota_alcance": "Es una cirugía de rescate: alivia el dolor a costa de algo de función. Suele dar mejor resultado en animales pequeños y delgados.",
+      "alias": [
+        "FHO",
+        "FHNE",
+        "cabeza femoral",
+        "cadera",
+        "escisión",
+        "artroplastia",
+        "Legg-Calvé-Perthes",
+        "displasia"
+      ]
+    },
+    {
+      "id": "ctwo",
+      "grupo": "Traumatología y ortopedia",
+      "nombre": "Rotura de ligamento cruzado: osteotomía en cuña de cierre tibial (CTWO / CCWO)",
+      "nombre_en": "Cruciate ligament rupture: cranial closing wedge osteotomy (CTWO / CCWO)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "ortopedico",
+      "duracion": "90–150 minutos",
+      "finalidad": "Quitar una cuña de hueso de la parte delantera de la tibia y cerrarla con una placa para nivelar la meseta tibial, de modo que la rodilla quede estable sin el ligamento roto. Se usa sobre todo en perros pequeños o con una meseta tibial muy inclinada.",
+      "preparacion": [
+        "Radiografías de la tibia para medir el ángulo de la meseta y planificar la cuña",
+        "Explorar o tratar el menisco en la misma cirugía",
+        "Analítica preanestésica"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones posoperatorias en perros de hasta 20 kg",
+          "frecuencia_pct": 4.49,
+          "fuente": "Fontalba-Navas JL, Aranda-Jimenez F, Martin-Bernal C, Calvo I, Kaye B. Short- to mid-term outcome and complications of closing tibial wedge osteotomy using anatomically contoured locking compression plates in small to medium breed dogs. Can J Vet Res. 2023;87(1):67-73. PMID 36606042",
+          "ref": "Fontalba-Navas et al., 2023",
+          "contexto": "89 rodillas con placas de bloqueo; buena satisfacción de los propietarios"
+        },
+        {
+          "texto": "Cualquier complicación en perros de menos de 15 kg",
+          "frecuencia_pct": 28,
+          "fuente": "Campbell KA, Payne JT, Doornink MT, Haggerty J. Outcome of Tibial Closing Wedge Osteotomy in 55 Cranial Cruciate Ligament-Deficient Stifles of Small Dogs (<15 kg). Vet Surg. 2016;45(8):1056-1062. doi:10.1111/vsu.12558",
+          "ref": "Campbell et al., 2016",
+          "contexto": "16 de 55 rodillas; sobre todo de la herida, que se resolvieron con antibiótico"
+        },
+        {
+          "texto": "Cualquier complicación con mesetas muy inclinadas (técnica modificada)",
+          "frecuencia_pct": 21,
+          "fuente": "Frederick SW, Cross AR. Modified cranial closing wedge osteotomy for treatment of cranial cruciate ligament insufficiency in dogs with excessive tibial plateau angles: Technique and complications in 19 cases. Vet Surg. 2017;46(3):403-411. doi:10.1111/vsu.12614",
+          "ref": "Frederick y Cross, 2017",
+          "contexto": "4 de 19 rodillas; dos infecciones obligaron a retirar la placa"
+        },
+        {
+          "texto": "Complicaciones graves con mesetas muy inclinadas",
+          "frecuencia_pct": 10.7,
+          "fuente": "Terreros A, Daye RM. Modified cranial closing wedge osteotomy to treat cranial cruciate ligament deficient stifles with excessive tibial plateau angles: Complications, owner satisfaction, and midterm to long-term outcomes. Vet Surg. 2020;49(6):1109-1117. doi:10.1111/vsu.13431",
+          "ref": "Terreros y Daye, 2020",
+          "contexto": "3 de 28 rodillas; leves en 6 de 28"
+        },
+        {
+          "texto": "Lesión del menisco posterior a la cirugía",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Fallo o aflojamiento del implante, retraso de la consolidación",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Reposo estricto 8 semanas",
+        "Radiografías de control a las 6–8 semanas",
+        "Rehabilitación progresiva"
+      ],
+      "compromisos": [
+        "Mantener reposo estricto: en un espacio pequeño, sin escaleras, sin saltar al sofá ni correr, y paseos cortos con correa solo para hacer sus necesidades, durante las semanas indicadas",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Hacer los ejercicios de rehabilitación indicados",
+        "Controlar el peso",
+        "Acudir a las radiografías de control",
+        "Llamar si deja de apoyar la pata, cojea más o la rodilla se hincha",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "TPLO, TTA, CBLO o sutura extracapsular, según el tamaño, la meseta y la experiencia del cirujano",
+        "Tratamiento conservador en perros muy pequeños (peor resultado a largo plazo)"
+      ],
+      "sin_tratamiento": "Inestabilidad de la rodilla, lesión del menisco, cojera y artrosis progresiva.",
+      "recidiva": null,
+      "nota_alcance": "Las cifras varían mucho según el tamaño del perro y la inclinación de la meseta; la artrosis progresa aunque la cirugía vaya bien.",
+      "alias": [
+        "cruzado",
+        "LCA",
+        "rodilla",
+        "CTWO",
+        "CCWO",
+        "cuña",
+        "osteotomía",
+        "meseta tibial"
+      ]
     }
   ]
 }
