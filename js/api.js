@@ -59,7 +59,7 @@ function simulacion({ datos, riesgo }) {
   const omisiones = [];
   if (!datos.titularDni) omisiones.push('Falta el documento identificativo del titular.');
   if (!datos.techo) omisiones.push('No hay techo de gasto pactado.');
-  if (datos.analitica === 'rechazada' && !datos.pruebasRechazadas?.length) omisiones.push('Indica qué pruebas preanestésicas ha rechazado el titular.');
+  if (datos.pruebas?.some((p) => p.estado === 'previa' && !p.fecha)) omisiones.push('Pon la fecha de las pruebas preanestésicas que ya tenía hechas.');
   if (!datos.rcp) omisiones.push('Falta el código de reanimación (RCP) acordado.');
   return new Promise((r) =>
     setTimeout(

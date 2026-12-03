@@ -64,7 +64,7 @@ function bloqueFinal(d, t) {
   <section class="doc-sec"><h3>${t.preguntas}</h3>
     ${preguntas ? `<p>${esc(preguntas).replace(/\n/g, '<br>')}</p>` : '<div class="lineas"><i></i><i></i><i></i></div>'}
   </section>
-  <section class="doc-sec doc-declaracion"><h3>${t.declaracion}</h3><p>${t.declaracionTxt}</p>
+  <section class="doc-sec doc-declaracion"><h3>${t.declaracion}</h3><p>${d.programacion === 'urgencia' ? t.declaracionUrgTxt : t.declaracionTxt}</p>
     <p class="doc-entrega">${t.entrega}: <span class="hueco corto"></span></p>
     <div class="firmas">
       <div><span class="firma-linea"></span><small>${t.firmaTitular}</small></div>
@@ -107,11 +107,24 @@ export function montar({ d, riesgo, proc, clinica: c, ia, ref, lang = 'es' }) {
       <p class="doc-nota">${t.poblacion}</p>
     </section>`;
   }
-  const pruebasLista = (d.pruebasRechazadas || []).map((p) => `<li class="check on">${esc(t.pruebasNombres[p] || p)}</li>`).join('');
+  const nombrePrueba = (p) => esc(p.nombre || t.pruebasNombres[p.id] || p.id);
+  const fechaDoc = (f) => (f ? new Date(f + 'T00:00').toLocaleDateString(L) : '');
+  const listaPruebas = d.pruebas || [];
+  const rechazadas = listaPruebas.filter((p) => p.estado === 'rechazada');
+  const pruebasTabla = listaPruebas.length
+    ? `<table class="doc-pruebas"><thead><tr><th>${t.pruebaCol}</th><th>${t.estadoCol}</th><th>${t.fechaCol}</th></tr></thead><tbody>${listaPruebas
+        .map((p) => `<tr class="${p.estado}"><td>${nombrePrueba(p)}</td><td>${t.pruebasEstados[p.estado] || ''}</td><td>${fechaDoc(p.fecha)}</td></tr>`)
+        .join('')}</tbody></table>`
+    : '';
   const pruebas =
-    d.analitica === 'rechazada'
-      ? `<section class="doc-sec doc-aviso"><h3>${t.renuncia}</h3><p>${riesgo?.eval ? t.renunciaTxt(pct(riesgo.eval.pct_procedimientos_cancelados, L), pct(riesgo.eval.pct_cancelaciones_detectadas_solo_con_pruebas, L)) : ''}</p>${pruebasLista ? `<ul class="checks">${pruebasLista}</ul>` : ''}</section>`
-      : `<section class="doc-sec"><h3>${t.pruebas}</h3><p>${d.analitica === 'no_indicada' ? t.pruebasNoIndicadas : t.pruebasHechas}</p></section>`;
+    `<section class="doc-sec"><h3>${t.pruebas}</h3>${
+      listaPruebas.length
+        ? `<p>${t.pruebasIntro}</p>${pruebasTabla}${listaPruebas.some((p) => p.estado === 'pendiente') ? `<p>${t.pruebasPendienteTxt}</p>` : ''}`
+        : `<p>${t.pruebasNoIndicadas}</p>`
+    }</section>` +
+    (rechazadas.length
+      ? `<section class="doc-sec doc-aviso"><h3>${t.renuncia}</h3><p>${riesgo?.eval ? t.renunciaTxt(pct(riesgo.eval.pct_procedimientos_cancelados, L), pct(riesgo.eval.pct_cancelaciones_detectadas_solo_con_pruebas, L)) : ''}</p><ul class="checks">${rechazadas.map((p) => `<li class="check on">${nombrePrueba(p)}</li>`).join('')}</ul></section>`
+      : '');
   const rcp = `<section class="doc-sec"><h3>${t.rcp}</h3>
     <ul class="checks">${Object.entries(t.rcpOpc).map(([k, v]) => `<li class="check ${d.rcp === k ? 'on' : ''}">${v}</li>`).join('')}</ul>
     ${d.rcp === 'limitada' ? `<p><b>${t.rcpLimites}:</b> ${vacio(d.rcpLimites)}</p>` : ''}</section>`;
@@ -181,9 +194,9 @@ ${particulares.length ? `<section class="doc-sec"><h3>${t.particulares}</h3><ul>
 
 const CK = {
   es: { titular: 'Datos del titular', animal: 'Identificación del animal', vet: 'Veterinario responsable', centro: 'Centro', proc: 'Procedimiento', asa: 'Riesgo anestésico (ASA)', pruebas: 'Pruebas preanestésicas', rcp: 'Reanimación (RCP)', eco: 'Información económica', antel: 'Antelación',
-    nombre: 'nombre', documento: 'documento', contacto: 'contacto', relacion: 'relación con el animal', especie: 'especie', edad: 'edad', microchip: 'microchip', eligeVet: 'elige un veterinario', colegiado: 'n.º de colegiado', nombreCentro: 'nombre del centro', cif: 'CIF', procedimiento: 'procedimiento', claseAsa: 'clase ASA', indicaPruebas: 'indica si se han hecho', quePruebas: 'qué pruebas se rechazan', codigo: 'código acordado', limites: 'límites de la reanimación', importe: 'importe', techo: 'techo de gasto', fecha: 'fecha prevista del procedimiento' },
+    nombre: 'nombre', documento: 'documento', contacto: 'contacto', relacion: 'relación con el animal', especie: 'especie', edad: 'edad', microchip: 'microchip', eligeVet: 'elige un veterinario', colegiado: 'n.º de colegiado', nombreCentro: 'nombre del centro', cif: 'CIF', procedimiento: 'procedimiento', claseAsa: 'clase ASA', fechaPruebas: 'fecha de las pruebas que ya tenía hechas', nombrePrueba: 'nombre de la otra prueba', codigo: 'código acordado', limites: 'límites de la reanimación', importe: 'importe', techo: 'techo de gasto', fecha: 'fecha prevista del procedimiento' },
   en: { titular: 'Owner details', animal: 'Animal identification', vet: 'Responsible veterinarian', centro: 'Practice', proc: 'Procedure', asa: 'Anaesthetic risk (ASA)', pruebas: 'Pre-anaesthetic tests', rcp: 'Resuscitation (CPR)', eco: 'Cost information', antel: 'Advance notice',
-    nombre: 'name', documento: 'ID document', contacto: 'contact', relacion: 'relationship to the animal', especie: 'species', edad: 'age', microchip: 'microchip', eligeVet: 'choose a veterinarian', colegiado: 'registration no.', nombreCentro: 'practice name', cif: 'tax ID', procedimiento: 'procedure', claseAsa: 'ASA class', indicaPruebas: 'say whether they were done', quePruebas: 'which tests are declined', codigo: 'agreed code', limites: 'resuscitation limits', importe: 'amount', techo: 'spending limit', fecha: 'planned date' },
+    nombre: 'name', documento: 'ID document', contacto: 'contact', relacion: 'relationship to the animal', especie: 'species', edad: 'age', microchip: 'microchip', eligeVet: 'choose a veterinarian', colegiado: 'registration no.', nombreCentro: 'practice name', cif: 'tax ID', procedimiento: 'procedure', claseAsa: 'ASA class', fechaPruebas: 'date of tests already done', nombrePrueba: 'name of the other test', codigo: 'agreed code', limites: 'resuscitation limits', importe: 'amount', techo: 'spending limit', fecha: 'planned date' },
 };
 
 /** Lista de comprobación del contenido mínimo de la guía OCV. Devuelve [{titulo, ok, falta}] */
@@ -199,7 +212,7 @@ export function comprobar(d, clinica, proc, ui = 'es') {
     item(k.centro, [...f(clinica.nombre, k.nombreCentro), ...f(clinica.cif, k.cif)]),
     item(k.proc, [...f(proc || d.procNombreLibre, k.procedimiento)]),
     item(k.asa, [...f(d.asa, k.claseAsa)]),
-    item(k.pruebas, [...f(d.analitica, k.indicaPruebas), ...(d.analitica === 'rechazada' && !(d.pruebasRechazadas || []).length ? [k.quePruebas] : [])]),
+    item(k.pruebas, [...((d.pruebas || []).some((p) => p.estado === 'previa' && !p.fecha) ? [k.fechaPruebas] : []), ...((d.pruebas || []).some((p) => p.id === 'otra' && !p.nombre) ? [k.nombrePrueba] : [])]),
     item(k.rcp, [...f(d.rcp, k.codigo), ...(d.rcp === 'limitada' && !d.rcpLimites ? [k.limites] : [])]),
     item(k.eco, [...f(d.importe, k.importe), ...f(d.techo, k.techo)]),
     item(k.antel, [...f(d.fechaPrevista, k.fecha)]),

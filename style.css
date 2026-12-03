@@ -193,6 +193,22 @@ select option{background:var(--ink-2)}
 .checks-f input:checked+span{border-color:var(--warm);color:var(--sel-text)}
 .checks-f input:checked+span::before{background:var(--warm);border-color:var(--warm)}
 .checks-f:disabled{opacity:.35}
+.pruebas-f{border:0;margin:0 0 18px;padding:0}
+.pruebas-f legend{width:100%;margin-bottom:6px}
+.pruebas-f>.fine{margin:0 0 10px}
+.prueba{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:6px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.prueba-n{font-size:13.5px}
+input.prueba-n{padding:8px 10px}
+.prueba select{padding-top:8px;padding-bottom:8px;font-size:13.5px}
+.prueba-f{grid-column:2;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.prueba-f input{flex:1}
+.prueba-f[hidden]{display:none}
+.prueba-f input{padding:7px 8px;font-size:13px;min-width:0}
+.prueba:not([data-estado=""]) .prueba-n{color:var(--text);font-weight:600}
+.prueba[data-estado=hecha] select,.prueba[data-estado=previa] select{border-color:var(--cyan)}
+.prueba[data-estado=pendiente] select{border-color:var(--muted)}
+.prueba[data-estado=rechazada] select{border-color:var(--warm);color:var(--warm)}
+#pruebas-resumen:empty{display:none}
 
 .toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--muted);position:relative}
 .toggle em{font-style:normal}

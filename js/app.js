@@ -62,7 +62,19 @@ async function cargarDatos() {
 function leerFormulario() {
   const fd = new FormData($('#form'));
   const d = Object.fromEntries(fd.entries());
-  d.pruebasRechazadas = fd.getAll('pruebasRechazadas');
+  // Pruebas preanestésicas: una fila por prueba con su estado y, si ya está hecha, la fecha.
+  d.pruebas = [];
+  for (const k of Object.keys(d)) {
+    if (!k.startsWith('prueba_')) continue;
+    const id = k.slice(7);
+    const est = d[k];
+    if (est) d.pruebas.push({ id, estado: est, fecha: d[`pruebaFecha_${id}`] || '', nombre: id === 'otra' ? (d.pruebaOtraNombre || '').trim() : '' });
+  }
+  for (const k of Object.keys(d)) if (k.startsWith('prueba_') || k.startsWith('pruebaFecha_')) delete d[k];
+  delete d.pruebaOtraNombre;
+  d.pruebasRechazadas = d.pruebas.filter((p) => p.estado === 'rechazada').map((p) => p.id);
+  // Resumen global que siguen usando el cálculo de riesgo y la cláusula de renuncia.
+  d.analitica = d.pruebasRechazadas.length ? 'rechazada' : d.pruebas.length ? 'hecha' : 'no_indicada';
   d.fueraHorario = fd.has('fueraHorario');
   d.locorregional = fd.has('locorregional');
   d.bilingue = fd.has('bilingue');
@@ -146,7 +158,16 @@ function actualizar() {
 
   $('#proc-libre').hidden = d.procId !== 'otro';
   $('#rcp-lim').hidden = d.rcp !== 'limitada';
-  $('#pruebas').disabled = d.analitica !== 'rechazada';
+  $$('.prueba').forEach((fila) => {
+    const est = fila.querySelector('select').value;
+    fila.dataset.estado = est;
+    fila.querySelector('.prueba-f').hidden = est !== 'hecha' && est !== 'previa';
+  });
+  const nP = (...es) => d.pruebas.filter((p) => es.includes(p.estado)).length;
+  const cuenta = (n, es1, esN, en) => n && tx(`${n} ${n === 1 ? es1 : esN}`, `${n} ${en}`);
+  $('#pruebas-resumen').textContent = d.pruebas.length
+    ? [cuenta(nP('hecha', 'previa'), 'hecha', 'hechas', 'done'), cuenta(nP('pendiente'), 'pendiente', 'pendientes', 'pending'), cuenta(nP('rechazada'), 'rechazada', 'rechazadas', 'declined') && `${cuenta(nP('rechazada'), 'rechazada', 'rechazadas', 'declined')}: ${tx('se añade la cláusula de renuncia', 'the waiver clause is added')}`].filter(Boolean).join(' · ')
+    : tx('Ninguna marcada: el documento dirá que no se consideran necesarias pruebas adicionales.', 'None marked: the document will say no further tests are considered necessary.');
 
   // ASA sugerido
   const sug = sugerirASA({ ...d }, estado.ASA);
