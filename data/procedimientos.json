@@ -1186,6 +1186,13 @@
           "contexto": "247 perros; es la complicación más grave y suele requerir otra cirugía"
         },
         {
+          "texto": "Dehiscencia tras enterotomía (otra serie)",
+          "frecuencia_pct": 3.8,
+          "fuente": "Lopez DJ, Holm SA, Korten B, Baum JI, Flanders JA, Sumner JP. Comparison of patient outcomes following enterotomy versus intestinal resection and anastomosis for treatment of intestinal foreign bodies in dogs. J Am Vet Med Assoc. 2021;258(12):1378-1385. doi:10.2460/javma.258.12.1378",
+          "ref": "Lopez et al., 2021",
+          "contexto": "7 de 183 perros; frente al 18,2 % tras resección y anastomosis"
+        },
+        {
           "texto": "Necesidad de extirpar un tramo de intestino",
           "frecuencia_pct": null,
           "fuente": null,
@@ -5079,6 +5086,956 @@
         "cuña",
         "osteotomía",
         "meseta tibial"
+      ]
+    },
+    {
+      "id": "lba-sin-broncoscopio",
+      "grupo": "Endoscopia",
+      "nombre": "Lavado broncoalveolar o traqueal sin broncoscopio (a ciegas)",
+      "nombre_en": "Non-bronchoscopic bronchoalveolar or tracheal wash",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "10–20 minutos",
+      "finalidad": "Introducir una sonda estéril por el tubo endotraqueal hasta un bronquio, inyectar una pequeña cantidad de suero y recuperarla para estudiar las células y cultivar posibles infecciones, sin usar el broncoscopio.",
+      "preparacion": [
+        "Radiografías de tórax previas",
+        "Oxigenación antes y después del lavado",
+        "Anestesia breve con intubación"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Bajada transitoria del oxígeno en sangre",
+          "frecuencia_pct": 100,
+          "fuente": "Hooi KS, Defarges AM, Sanchez AL, Nykamp SG, Weese JS, Abrams-Ogg ACG, Bienzle D. Comparison of bronchoscopic and nonbronchoscopic bronchoalveolar lavage in healthy cats. Am J Vet Res. 2018;79(11):1209-1216. doi:10.2460/ajvr.79.11.1209",
+          "ref": "Hooi et al., 2018",
+          "contexto": "24 lavados en 12 gatos sanos, con y sin broncoscopio; se trata con oxígeno"
+        },
+        {
+          "texto": "Recuperación anestésica más lenta",
+          "frecuencia_pct": 17,
+          "fuente": "Hooi KS, Defarges AM, Sanchez AL, Nykamp SG, Weese JS, Abrams-Ogg ACG, Bienzle D. Comparison of bronchoscopic and nonbronchoscopic bronchoalveolar lavage in healthy cats. Am J Vet Res. 2018;79(11):1209-1216. doi:10.2460/ajvr.79.11.1209",
+          "ref": "Hooi et al., 2018",
+          "contexto": "4 de 24 lavados"
+        },
+        {
+          "texto": "Tos, broncoespasmo o dificultad respiratoria al despertar, más en gatos con asma",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Muestra insuficiente; puede hacer falta repetir o hacer broncoscopia",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Recuento y calidad de las células similares al lavado con broncoscopio",
+          "frecuencia_pct": null,
+          "fuente": "Hooi KS, Defarges AM, Sanchez AL, Nykamp SG, Weese JS, Abrams-Ogg ACG, Bienzle D. Comparison of bronchoscopic and nonbronchoscopic bronchoalveolar lavage in healthy cats. Am J Vet Res. 2018;79(11):1209-1216. doi:10.2460/ajvr.79.11.1209",
+          "ref": "Hooi et al., 2018",
+          "contexto": "con broncoscopio se recupera más líquido y se ve el árbol bronquial"
+        }
+      ],
+      "cuidados": [
+        "Vigilancia con oxígeno disponible hasta que respire con normalidad"
+      ],
+      "compromisos": [
+        "Respetar el ayuno indicado antes de la prueba",
+        "Mantenerlo tranquilo las primeras 24 horas",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a la cita de resultados",
+        "Acudir de urgencia si respira con la boca abierta (gatos), respira deprisa o tiene las encías azuladas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Broncoscopia con lavado (más información visual, más tiempo de anestesia)",
+        "Tratamiento de prueba según las radiografías"
+      ],
+      "sin_tratamiento": "No se identifica la causa de la tos o de la enfermedad pulmonar.",
+      "recidiva": null,
+      "alias": [
+        "LBA",
+        "BAL",
+        "lavado traqueal",
+        "lavado broncoalveolar",
+        "a ciegas",
+        "tos",
+        "asma felina",
+        "pulmón"
+      ]
+    },
+    {
+      "id": "saculectomia",
+      "grupo": "Vías respiratorias",
+      "nombre": "Saculectomía laríngea (síndrome braquicefálico)",
+      "nombre_en": "Laryngeal sacculectomy (brachycephalic syndrome)",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "15–30 minutos (suele añadirse a paladar y narinas)",
+      "finalidad": "Quitar los sáculos de la laringe que se han dado la vuelta (evertido) y tapan parte de la entrada de aire, en perros braquicéfalos.",
+      "preparacion": [
+        "Exploración de la laringe bajo anestesia, a menudo en la misma intervención del paladar y las narinas",
+        "Tratamiento previo del reflujo y los vómitos si los hay",
+        "Plan para posible traqueostomía temporal"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones tras la cirugía de vías altas con saculectomía",
+          "frecuencia_pct": 48.6,
+          "fuente": "Hughes JR, Kaye BM, Beswick AR, Ter Haar G. Complications following laryngeal sacculectomy in brachycephalic dogs. J Small Anim Pract. 2018;59(1):16-21. doi:10.1111/jsap.12763",
+          "ref": "Hughes et al., 2018",
+          "contexto": "18 de 37 perros; moderadas o graves en 9; sin saculectomía, 9 de 44 (20,5 %)"
+        },
+        {
+          "texto": "Inflamación de la laringe con dificultad respiratoria; puede obligar a intubar de nuevo o a hacer traqueostomía",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Sangrado",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Tejido cicatricial que vuelve a estrechar la laringe",
+          "frecuencia_pct": null,
+          "fuente": "Cantatore M, Gobbetti M, Romussi S, Brambilla G, Giudice C, Grieco V, et al. Medium term endoscopic assessment of the surgical outcome following laryngeal saccule resection in brachycephalic dogs. Vet Rec. 2012;170(20):518. doi:10.1136/vr.100289",
+          "ref": "Cantatore et al., 2012",
+          "contexto": "1 de 10 perros revisados con endoscopia"
+        },
+        {
+          "texto": "Neumonía por aspiración",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Los sáculos evertidos no vuelven solos a su sitio tras operar paladar y narinas",
+          "frecuencia_pct": null,
+          "fuente": "Cantatore M, Gobbetti M, Romussi S, Brambilla G, Giudice C, Grieco V, et al. Medium term endoscopic assessment of the surgical outcome following laryngeal saccule resection in brachycephalic dogs. Vet Rec. 2012;170(20):518. doi:10.1136/vr.100289",
+          "ref": "Cantatore et al., 2012",
+          "contexto": "10 perros con revisión endoscópica"
+        }
+      ],
+      "cuidados": [
+        "Hospitalización y vigilancia respiratoria al menos 24 horas",
+        "Antiinflamatorios y protectores gástricos",
+        "Comida blanda"
+      ],
+      "compromisos": [
+        "Usar arnés, nunca collar",
+        "Evitar el calor, el ejercicio intenso y la excitación las primeras semanas",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Controlar el peso",
+        "Acudir a las revisiones",
+        "Acudir de urgencia si ronca mucho más, respira con esfuerzo, tiene las encías azuladas o se desmaya",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Operar solo paladar y narinas y valorar la laringe después",
+        "Dejar los sáculos si la obstrucción es leve"
+      ],
+      "sin_tratamiento": "La obstrucción de la laringe se suma a la del paladar y las narinas, con más riesgo de crisis respiratorias y de colapso laríngeo.",
+      "recidiva": "Poco frecuente, pero la cicatriz puede volver a estrechar la laringe.",
+      "nota_alcance": "El estudio de referencia sugiere más complicaciones a corto plazo con la saculectomía, aunque los grupos no eran comparables en razas; el beneficio a largo plazo no está bien estudiado.",
+      "alias": [
+        "sáculos",
+        "laringe",
+        "braquicéfalo",
+        "BOAS",
+        "bulldog",
+        "carlino",
+        "saculectomía"
+      ]
+    },
+    {
+      "id": "fistula-oronasal",
+      "grupo": "Boca",
+      "nombre": "Cierre de fístula oronasal con colgajo",
+      "nombre_en": "Oronasal fistula repair with a flap",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "30–90 minutos",
+      "finalidad": "Cerrar la comunicación entre la boca y la nariz (a menudo tras perder o extraer un canino superior) con un colgajo de encía y mucosa sin tensión, para que la comida y el agua no pasen a la nariz.",
+      "preparacion": [
+        "Radiografías dentales y, si es grande o recidivante, TC",
+        "Tratar la infección y extraer los dientes afectados",
+        "Planificar el tipo de colgajo (de una o dos capas)"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Apertura total o parcial de la sutura con reaparición de la fístula",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Las fístulas grandes o que reaparecen pueden necesitar colgajos más complejos",
+          "frecuencia_pct": null,
+          "fuente": "Bryant KJ, Moore K, McAnulty JF. Angularis oris axial pattern buccal flap for reconstruction of recurrent fistulae of the palate. Vet Surg. 2003;32(2):113-9. doi:10.1053/jvet.2003.50018",
+          "ref": "Bryant et al., 2003",
+          "contexto": "colgajo de la mejilla en fístulas recidivantes del paladar"
+        },
+        {
+          "texto": "Estornudos o secreción nasal persistentes",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Sangrado, inflamación o dolor los primeros días",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Cierre completo de defectos con alto riesgo de dehiscencia usando una membrana de barrera",
+          "frecuencia_pct": null,
+          "fuente": "Castejón-González AC, Reiter AM. Use of a barrier membrane to repair congenital hard palate defects and to close oronasal fistulae remaining after cleft palate repair: seven dogs (2019-2022). J Am Vet Med Assoc. 2024;262(1):1-10. doi:10.2460/javma.23.07.0393",
+          "ref": "Castejón-González y Reiter, 2024",
+          "contexto": "5 de 7 perros con defectos del paladar o fístulas tras reparar un paladar hendido"
+        }
+      ],
+      "cuidados": [
+        "Comida blanda en pequeñas porciones",
+        "Sin juguetes duros ni mordedores",
+        "Analgesia y antibiótico si se indica"
+      ],
+      "compromisos": [
+        "Dar solo comida blanda durante el tiempo indicado",
+        "Retirar juguetes duros, huesos y mordedores",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a la revisión de la boca",
+        "Llamar si vuelve a salir agua o comida por la nariz o hay mal olor",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Dejar la fístula abierta (persisten los estornudos y la rinitis)",
+        "Prótesis u obturador en casos que no pueden operarse"
+      ],
+      "sin_tratamiento": "Rinitis crónica, estornudos, secreción nasal y paso de comida a la nariz.",
+      "recidiva": "Posible, sobre todo en fístulas grandes, con tejidos dañados o tras radioterapia; puede requerir otra cirugía.",
+      "nota_alcance": "No se han encontrado series con tasas de dehiscencia de las fístulas oronasales habituales tras extracciones.",
+      "alias": [
+        "fístula",
+        "oronasal",
+        "paladar",
+        "canino superior",
+        "colgajo",
+        "boca",
+        "nariz"
+      ]
+    },
+    {
+      "id": "uretrostomia-perineal-gato",
+      "grupo": "Urología",
+      "nombre": "Uretrostomía perineal (gato macho)",
+      "nombre_en": "Perineal urethrostomy (male cat)",
+      "especies": [
+        "gato"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "45–90 minutos",
+      "finalidad": "Crear una nueva salida de la uretra, más ancha, en el periné, quitando el pene, para que el gato que se obstruye una y otra vez o tiene la uretra del pene dañada pueda orinar.",
+      "preparacion": [
+        "Estabilizar la obstrucción y la analítica (potasio, función renal) antes de operar",
+        "Análisis y cultivo de orina",
+        "Valorar si hay cálculos en la vejiga (radiografía o ecografía)"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones tempranas",
+          "frecuencia_pct": 25.4,
+          "fuente": "Bass M, Howard J, Gerber B, Messmer M. Retrospective study of indications for and outcome of perineal urethrostomy in cats. J Small Anim Pract. 2005;46(5):227-31. doi:10.1111/j.1748-5827.2005.tb00314.x",
+          "ref": "Bass et al., 2005",
+          "contexto": "la tardía más frecuente fue la infección de orina recurrente"
+        },
+        {
+          "texto": "Complicaciones tardías",
+          "frecuencia_pct": 28.2,
+          "fuente": "Bass M, Howard J, Gerber B, Messmer M. Retrospective study of indications for and outcome of perineal urethrostomy in cats. J Small Anim Pract. 2005;46(5):227-31. doi:10.1111/j.1748-5827.2005.tb00314.x",
+          "ref": "Bass et al., 2005"
+        },
+        {
+          "texto": "Complicaciones leves en los dos primeros meses",
+          "frecuencia_pct": 18,
+          "fuente": "Frem DL, Hottinger HA, Hunter SL, Trout NJ. Use of poliglecaprone 25 for perineal urethrostomy in cats: 61 cases (2007-2013). J Am Vet Med Assoc. 2017;251(8):935-940. doi:10.2460/javma.251.8.935",
+          "ref": "Frem et al., 2017",
+          "contexto": "61 gatos; más si ya tenía infección de orina antes"
+        },
+        {
+          "texto": "Complicación grave que obliga a reoperar",
+          "frecuencia_pct": 1.6,
+          "fuente": "Frem DL, Hottinger HA, Hunter SL, Trout NJ. Use of poliglecaprone 25 for perineal urethrostomy in cats: 61 cases (2007-2013). J Am Vet Med Assoc. 2017;251(8):935-940. doi:10.2460/javma.251.8.935",
+          "ref": "Frem et al., 2017",
+          "contexto": "1 de 61 gatos"
+        },
+        {
+          "texto": "Estrechamiento del nuevo orificio (estenosis)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Irritación de la piel por la orina, incontinencia (rara)",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Muerte en las dos primeras semanas",
+          "frecuencia_pct": 5.8,
+          "fuente": "Ruda L, Heiene R. Short- and long-term outcome after perineal urethrostomy in 86 cats with feline lower urinary tract disease. J Small Anim Pract. 2012;53(12):693-8. doi:10.1111/j.1748-5827.2012.01310.x",
+          "ref": "Ruda y Heiene, 2012",
+          "contexto": "5 de 86 gatos con enfermedad urinaria del tracto inferior"
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Gatos sin síntomas tras la cirugía, entre los que viven más de 6 meses",
+          "frecuencia_pct": 60,
+          "fuente": "Ruda L, Heiene R. Short- and long-term outcome after perineal urethrostomy in 86 cats with feline lower urinary tract disease. J Small Anim Pract. 2012;53(12):693-8. doi:10.1111/j.1748-5827.2012.01310.x",
+          "ref": "Ruda y Heiene, 2012",
+          "contexto": "45 de 75; síntomas graves de nuevo en el 10,7 %"
+        },
+        {
+          "texto": "Propietarios que valoran como buena la calidad de vida tras la uretrostomía",
+          "frecuencia_pct": 93,
+          "fuente": "Seneviratne M, Stamenova P, Lee K. Comparison of surgical indications and short- and long-term complications in 56 cats undergoing perineal, transpelvic or prepubic urethrostomy. J Feline Med Surg. 2021;23(6):477-486. doi:10.1177/1098612X20959032",
+          "ref": "Seneviratne et al., 2021",
+          "contexto": "56 gatos con uretrostomía perineal, transpélvica o prepúbica"
+        }
+      ],
+      "cuidados": [
+        "Collar isabelino 10–14 días",
+        "Arena de papel o sin polvo mientras cicatriza",
+        "Sonda urinaria unos días si se indica"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Usar arena de papel o granulado sin polvo hasta que se indique",
+        "Mantener la dieta urinaria y fomentar que beba (comida húmeda, fuentes)",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a la retirada de puntos y a los análisis de orina de control",
+        "Acudir de urgencia si hace fuerza para orinar sin resultado o no orina en 12 horas",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Tratamiento médico, dieta y manejo del estrés (si no hay daño en la uretra)",
+        "Uretrostomía transpélvica o prepúbica cuando la lesión está más arriba"
+      ],
+      "sin_tratamiento": "Nuevas obstrucciones, que pueden ser mortales por el potasio y la insuficiencia renal.",
+      "recidiva": "La cirugía evita la obstrucción, pero no cura la cistitis: puede seguir con síntomas urinarios e infecciones.",
+      "alias": [
+        "uretrostomía",
+        "UP",
+        "gato obstruido",
+        "FLUTD",
+        "cistitis",
+        "obstrucción uretral",
+        "periné"
+      ]
+    },
+    {
+      "id": "uretrostomia-prepubica",
+      "grupo": "Urología",
+      "nombre": "Uretrostomía prepúbica (o transpélvica)",
+      "nombre_en": "Prepubic (or transpelvic) urethrostomy",
+      "especies": [
+        "gato",
+        "perro"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "60–120 minutos",
+      "finalidad": "Sacar la uretra a la piel del abdomen, delante del pubis (o a través de la pelvis en la transpélvica), cuando la uretra está rota o estrechada en la pelvis o ha fallado una uretrostomía perineal. Es una cirugía de rescate.",
+      "preparacion": [
+        "Uretrografía con contraste o TC para localizar la lesión",
+        "Estabilizar al animal y derivar la orina (sonda o cistostomía) si hace falta"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones (irritación o necrosis de la piel alrededor del orificio, incontinencia)",
+          "frecuencia_pct": 68.8,
+          "fuente": "Baines SJ, Rennie S, White RS. Prepubic urethrostomy: A long-term study in 16 cats. Vet Surg. 2001;30(2):107-13. doi:10.1053/jvet.2001.20327",
+          "ref": "Baines et al., 2001",
+          "contexto": "11 de 16 gatos; 6 fueron eutanasiados entre 1 y 26 meses después"
+        },
+        {
+          "texto": "Irritación de la piel e incontinencia a largo plazo, más que con la perineal",
+          "frecuencia_pct": null,
+          "fuente": "Seneviratne M, Stamenova P, Lee K. Comparison of surgical indications and short- and long-term complications in 56 cats undergoing perineal, transpelvic or prepubic urethrostomy. J Feline Med Surg. 2021;23(6):477-486. doi:10.1177/1098612X20959032",
+          "ref": "Seneviratne et al., 2021",
+          "contexto": "11 gatos con uretrostomía prepúbica"
+        },
+        {
+          "texto": "Infecciones urinarias recurrentes",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Estenosis del orificio",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Orificio permeable y sin nuevas obstrucciones",
+          "frecuencia_pct": 100,
+          "fuente": "Baines SJ, Rennie S, White RS. Prepubic urethrostomy: A long-term study in 16 cats. Vet Surg. 2001;30(2):107-13. doi:10.1053/jvet.2001.20327",
+          "ref": "Baines et al., 2001",
+          "contexto": "16 gatos"
+        }
+      ],
+      "cuidados": [
+        "Limpieza diaria de la piel alrededor del orificio y crema barrera",
+        "Collar isabelino"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Limpiar la piel alrededor del orificio cada día y aplicar la crema indicada",
+        "Mantener la dieta urinaria",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a los controles de orina",
+        "Acudir de urgencia si deja de orinar",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Reparación de la uretra con sonda prolongada si la lesión lo permite",
+        "Uretrostomía perineal si la uretra pélvica está sana"
+      ],
+      "sin_tratamiento": "Imposibilidad de orinar, con riesgo vital.",
+      "recidiva": null,
+      "nota_alcance": "La incontinencia y la irritación de la piel son frecuentes; se reserva para casos en que no hay otra opción.",
+      "alias": [
+        "uretrostomía",
+        "prepúbica",
+        "transpélvica",
+        "rotura uretra",
+        "estenosis uretral",
+        "rescate"
+      ]
+    },
+    {
+      "id": "uretrostomia-escrotal",
+      "grupo": "Urología",
+      "nombre": "Uretrostomía escrotal (perro), con o sin amputación del pene",
+      "nombre_en": "Scrotal urethrostomy (dog), with or without penile amputation",
+      "especies": [
+        "perro"
+      ],
+      "categoria_anestesica": "menor",
+      "duracion": "60–120 minutos",
+      "finalidad": "Crear una salida permanente de la uretra en la zona del escroto (se castra al perro), donde es más ancha, para evitar obstrucciones repetidas por cálculos o tras lesiones o tumores del pene.",
+      "preparacion": [
+        "Analítica, análisis y cultivo de orina",
+        "Radiografía o ecografía para localizar todos los cálculos",
+        "Castración en la misma cirugía"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Complicaciones leves en los dos primeros meses",
+          "frecuencia_pct": 40.6,
+          "fuente": "Rohde Newgent AS, Hoelzler MG, Morgera AE. Outcomes of scrotal urethrostomy with poliglecaprone 25 in dogs: 67 cases (2011 to 2023). Can Vet J. 2024;65(12):1277-1284. PMID 39649743",
+          "ref": "Rohde Newgent et al., 2024",
+          "contexto": "26 de 64 perros; ninguna grave; más riesgo si la causa no son cálculos (traumatismo, prolapso uretral, priapismo)"
+        },
+        {
+          "texto": "Complicaciones leves a largo plazo",
+          "frecuencia_pct": 35.7,
+          "fuente": "Rohde Newgent AS, Hoelzler MG, Morgera AE. Outcomes of scrotal urethrostomy with poliglecaprone 25 in dogs: 67 cases (2011 to 2023). Can Vet J. 2024;65(12):1277-1284. PMID 39649743",
+          "ref": "Rohde Newgent et al., 2024",
+          "contexto": "20 de 56 perros"
+        },
+        {
+          "texto": "Sangrado por el orificio al orinar, durante unos días",
+          "frecuencia_pct": null,
+          "fuente": "Newton JD, Smeak DD. Simple continuous closure of canine scrotal urethrostomy: results in 20 cases. J Am Anim Hosp Assoc. 1996;32(6):531-4. doi:10.5326/15473317-32-6-531",
+          "ref": "Newton y Smeak, 1996",
+          "contexto": "media de 3 días; 20 perros sin dehiscencias ni estenosis"
+        },
+        {
+          "texto": "Dehiscencia y estenosis del orificio (rara)",
+          "frecuencia_pct": null,
+          "fuente": "Burrow RD, Gregory SP, Giejda AA, White RN. Penile amputation and scrotal urethrostomy in 18 dogs. Vet Rec. 2011;169(25):657. doi:10.1136/vr.100039",
+          "ref": "Burrow et al., 2011",
+          "contexto": "1 de 18 perros con amputación del pene"
+        },
+        {
+          "texto": "Irritación de la piel por la orina, infecciones urinarias",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Resultado a largo plazo excelente en enfermedades no tumorales",
+          "frecuencia_pct": null,
+          "fuente": "Burrow RD, Gregory SP, Giejda AA, White RN. Penile amputation and scrotal urethrostomy in 18 dogs. Vet Rec. 2011;169(25):657. doi:10.1136/vr.100039",
+          "ref": "Burrow et al., 2011",
+          "contexto": "18 perros"
+        }
+      ],
+      "cuidados": [
+        "Collar isabelino",
+        "Es normal algo de sangre al orinar 1–3 semanas"
+      ],
+      "compromisos": [
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "No dejar que se lama la zona",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Mantener la dieta y el tratamiento de los cálculos",
+        "Acudir a la retirada de puntos",
+        "Acudir a los controles de orina y radiografías",
+        "Acudir de urgencia si hace fuerza para orinar sin resultado o el sangrado es abundante",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Uretrostomía prescrotal temporal o retrohidropropulsión y cistotomía si solo hay cálculos",
+        "Disolución médica según el tipo de cálculo"
+      ],
+      "sin_tratamiento": "Obstrucciones repetidas, con riesgo de rotura de vejiga e insuficiencia renal.",
+      "recidiva": "Pueden volver a formarse cálculos si no se controla la causa, aunque es raro que obstruyan.",
+      "alias": [
+        "uretrostomía",
+        "escrotal",
+        "cálculos",
+        "urolitos",
+        "amputación de pene",
+        "obstrucción uretral"
+      ]
+    },
+    {
+      "id": "enterectomia",
+      "grupo": "Abdomen",
+      "nombre": "Enterectomía: resección intestinal y anastomosis",
+      "nombre_en": "Intestinal resection and anastomosis (enterectomy)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "60–150 minutos",
+      "finalidad": "Quitar un tramo de intestino dañado, sin riego, perforado o con un tumor, y unir los dos extremos sanos (con sutura o grapas).",
+      "preparacion": [
+        "Analítica, ecografía y radiografías",
+        "Estabilizar con fluidos y antibióticos",
+        "Valorar biopsias o estadificación si se sospecha un tumor"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Apertura de la unión intestinal (dehiscencia) con peritonitis",
+          "frecuencia_pct": 18.2,
+          "fuente": "Lopez DJ, Holm SA, Korten B, Baum JI, Flanders JA, Sumner JP. Comparison of patient outcomes following enterotomy versus intestinal resection and anastomosis for treatment of intestinal foreign bodies in dogs. J Am Vet Med Assoc. 2021;258(12):1378-1385. doi:10.2460/javma.258.12.1378",
+          "ref": "Lopez et al., 2021",
+          "contexto": "8 de 44 perros con cuerpo extraño; 6 veces más que con enterotomía; más riesgo en mayores y ASA mayor de III"
+        },
+        {
+          "texto": "Dehiscencia con anastomosis con grapas",
+          "frecuencia_pct": 4.8,
+          "fuente": "Rosenbaum JM, Coolman BR, Davidson BL, Daly ML, Rexing JF, Eatroff AE. The use of disposable skin staples for intestinal resection and anastomosis in 63 dogs: 2000 to 2014. J Small Anim Pract. 2016;57(11):631-636. doi:10.1111/jsap.12584",
+          "ref": "Rosenbaum et al., 2016",
+          "contexto": "3 de 63 perros"
+        },
+        {
+          "texto": "Mortalidad",
+          "frecuencia_pct": 12.7,
+          "fuente": "Rosenbaum JM, Coolman BR, Davidson BL, Daly ML, Rexing JF, Eatroff AE. The use of disposable skin staples for intestinal resection and anastomosis in 63 dogs: 2000 to 2014. J Small Anim Pract. 2016;57(11):631-636. doi:10.1111/jsap.12584",
+          "ref": "Rosenbaum et al., 2016",
+          "contexto": "8 de 63 perros; el tumor fue la causa más frecuente de la resección"
+        },
+        {
+          "texto": "Íleo (el intestino tarda en moverse), vómitos, falta de apetito",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Síndrome de intestino corto si se quita un tramo muy largo",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Hospitalización con fluidos, analgesia y vigilancia de signos de peritonitis",
+        "Comida en pequeñas cantidades desde pronto"
+      ],
+      "compromisos": [
+        "Mantener reposo y paseos cortos con correa 2 semanas",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar la dieta indicada en pequeñas tomas",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir a la retirada de puntos y a la cita de resultados de la biopsia",
+        "Acudir de urgencia si en los días siguientes aparecen vómitos, dolor abdominal, decaimiento, fiebre o deja de comer (puede indicar que la sutura se ha abierto)",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Enterotomía si el intestino está sano (menos dehiscencias)",
+        "Tratamiento paliativo en tumores no operables"
+      ],
+      "sin_tratamiento": "Obstrucción, perforación, peritonitis y muerte.",
+      "recidiva": null,
+      "nota_alcance": "El riesgo de dehiscencia es mayor en animales mayores, más enfermos (ASA alto) o con peritonitis antes de operar.",
+      "alias": [
+        "resección",
+        "anastomosis",
+        "intestino",
+        "cuerpo extraño lineal",
+        "tumor intestinal",
+        "RA",
+        "IR&A"
+      ]
+    },
+    {
+      "id": "gastrotomia",
+      "grupo": "Abdomen",
+      "nombre": "Gastrotomía (extracción de cuerpo extraño del estómago)",
+      "nombre_en": "Gastrotomy (gastric foreign body removal)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "abdominal",
+      "duracion": "45–90 minutos",
+      "finalidad": "Abrir el estómago para sacar un objeto que no puede extraerse por endoscopia ni vomitarse, y cerrarlo de nuevo. Se revisa todo el intestino en la misma cirugía.",
+      "preparacion": [
+        "Radiografías o ecografía",
+        "Intentar antes la endoscopia si el objeto es adecuado",
+        "Analítica y estabilización"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Apertura de la sutura del estómago (dehiscencia)",
+          "frecuencia_pct": 0.66,
+          "fuente": "Daly B, Chandler JC. Dehiscence rate and associated risk factors after gastrotomy for removal of foreign material in dogs and cats. J Am Vet Med Assoc. 2025;263(7):851-858. doi:10.2460/javma.24.08.0531",
+          "ref": "Daly y Chandler, 2025",
+          "contexto": "como máximo 2 de 302 gastrotomías, y probablemente el fallo fue en otra sutura intestinal"
+        },
+        {
+          "texto": "Necesidad de abrir también el intestino (enterotomía o resección) por más cuerpos extraños",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Vómitos, íleo o pancreatitis tras la cirugía",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Infección o seroma de la herida",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [
+        {
+          "texto": "Cierre del estómago en una sola capa sin complicaciones graves",
+          "frecuencia_pct": null,
+          "fuente": "Velay L, Thibaud J, Rousseau KS, Lhuillery E, Libermann S, Gautherot A, et al. Safe gastric wall closure in dogs using a single-layer full-thickness simple continuous suture pattern. J Am Vet Med Assoc. 2024;262(2):1-5. doi:10.2460/javma.23.06.0344",
+          "ref": "Velay et al., 2024",
+          "contexto": "todos los perros recibieron el alta"
+        }
+      ],
+      "cuidados": [
+        "Ayuno corto y luego comida blanda en pequeñas cantidades",
+        "Protector de estómago y analgesia"
+      ],
+      "compromisos": [
+        "Mantener reposo y paseos cortos con correa 2 semanas",
+        "Mantener el collar isabelino puesto día y noche hasta que el veterinario lo retire",
+        "Dar la dieta indicada en pequeñas tomas",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Evitar que acceda a objetos que pueda tragar",
+        "Acudir a la retirada de puntos",
+        "Acudir de urgencia si en los días siguientes aparecen vómitos, dolor abdominal, decaimiento, fiebre o deja de comer (puede indicar que la sutura se ha abierto)",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado, mal olor o supuración de la herida"
+      ],
+      "alternativas": [
+        "Extracción por endoscopia (si el objeto lo permite)",
+        "Inducir el vómito si es reciente y seguro"
+      ],
+      "sin_tratamiento": "Vómitos persistentes, obstrucción, úlceras o perforación.",
+      "recidiva": "Algunos animales vuelven a tragar objetos.",
+      "alias": [
+        "estómago",
+        "cuerpo extraño",
+        "gastrotomía",
+        "calcetín",
+        "hueso",
+        "laparotomía"
+      ]
+    },
+    {
+      "id": "contraste-iv",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Estudio con contraste yodado intravenoso (urografía excretora, TC o angiografía)",
+      "nombre_en": "Intravenous iodinated contrast study (excretory urography, CT or angiography)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "15–60 minutos",
+      "finalidad": "Inyectar en la vena un contraste con yodo que se ve en la radiografía o en la TC, para estudiar los riñones y las vías urinarias, los vasos sanguíneos, tumores o inflamaciones que no se distinguen sin él.",
+      "preparacion": [
+        "Analítica con función renal antes del estudio",
+        "Buena hidratación; fluidos si hay riesgo renal",
+        "Ayuno y sedación o anestesia",
+        "Avisar si ha tenido antes alguna reacción a un contraste"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Cambios leves de pulso, respiración o tensión tras el contraste (perros)",
+          "frecuencia_pct": 18.0,
+          "fuente": "Scarabelli S, Cripps P, Rioja E, Alderson B. Adverse reactions following administration of contrast media for diagnostic imaging in anaesthetized dogs and cats: a retrospective study. Vet Anaesth Analg. 2016;43(5):502-10. doi:10.1111/vaa.12335",
+          "ref": "Scarabelli et al., 2016",
+          "contexto": "356 perros anestesiados con iohexol"
+        },
+        {
+          "texto": "Cambios moderados (más del 20 %) de pulso, respiración o tensión (perros)",
+          "frecuencia_pct": 18.3,
+          "fuente": "Scarabelli S, Cripps P, Rioja E, Alderson B. Adverse reactions following administration of contrast media for diagnostic imaging in anaesthetized dogs and cats: a retrospective study. Vet Anaesth Analg. 2016;43(5):502-10. doi:10.1111/vaa.12335",
+          "ref": "Scarabelli et al., 2016",
+          "contexto": "356 perros"
+        },
+        {
+          "texto": "Reacción grave que necesitó tratamiento inmediato (perros)",
+          "frecuencia_pct": 0.8,
+          "fuente": "Scarabelli S, Cripps P, Rioja E, Alderson B. Adverse reactions following administration of contrast media for diagnostic imaging in anaesthetized dogs and cats: a retrospective study. Vet Anaesth Analg. 2016;43(5):502-10. doi:10.1111/vaa.12335",
+          "ref": "Scarabelli et al., 2016",
+          "contexto": "3 de 356 perros"
+        },
+        {
+          "texto": "Cambios leves o moderados (gatos)",
+          "frecuencia_pct": 31.0,
+          "fuente": "Scarabelli S, Cripps P, Rioja E, Alderson B. Adverse reactions following administration of contrast media for diagnostic imaging in anaesthetized dogs and cats: a retrospective study. Vet Anaesth Analg. 2016;43(5):502-10. doi:10.1111/vaa.12335",
+          "ref": "Scarabelli et al., 2016",
+          "contexto": "58 gatos (13,8 % leves y 17,2 % moderados); ninguna reacción grave"
+        },
+        {
+          "texto": "Daño renal agudo por el contraste",
+          "frecuencia_pct": null,
+          "fuente": "Griffin MA, Culp WTN, Palm CA, Poppenga RH. Suspected contrast-induced nephropathy in three sequential patients undergoing computed tomography angiography and transarterial embolization for nonresectable neoplasia. J Am Vet Med Assoc. 2021;259(10):1163-1170. doi:10.2460/javma.20.02.0058",
+          "ref": "Griffin et al., 2021",
+          "contexto": "descrito en 3 animales con estudios repetidos; se recuperaron con tratamiento"
+        },
+        {
+          "texto": "Vómitos, urticaria o hinchazón, o salida del contraste fuera de la vena",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Ofrecer agua; vigilar que orina con normalidad",
+        "Analítica renal de control si hay riesgo"
+      ],
+      "compromisos": [
+        "Respetar el ayuno indicado antes de la prueba",
+        "Ofrecer agua a voluntad después del estudio",
+        "Avisar si orina muy poco, vomita o está decaído en los días siguientes",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Ecografía (sin contraste yodado)",
+        "Resonancia magnética con gadolinio (menos reacciones moderadas en perros)"
+      ],
+      "sin_tratamiento": "Diagnóstico menos preciso o imposible para algunas enfermedades.",
+      "recidiva": null,
+      "nota_alcance": "Las cifras miden cambios de constantes en animales anestesiados; las reacciones graves son raras.",
+      "alias": [
+        "contraste",
+        "yodo",
+        "iohexol",
+        "urografía",
+        "TC",
+        "angiografía",
+        "radiología",
+        "intravenoso",
+        "endovenoso"
+      ]
+    },
+    {
+      "id": "mielografia",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Mielografía (contraste en el canal medular)",
+      "nombre_en": "Myelography",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "30–60 minutos",
+      "finalidad": "Inyectar contraste alrededor de la médula espinal, con una aguja entre las vértebras, para ver en radiografías o TC dónde está comprimida (hernias discales, tumores) cuando no hay resonancia disponible.",
+      "preparacion": [
+        "Analítica",
+        "Anestesia general",
+        "Tener preparada la cirugía si se va a operar a continuación",
+        "Tener a mano medicación anticonvulsiva"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Convulsiones tras la mielografía",
+          "frecuencia_pct": 3,
+          "fuente": "da Costa RC, Parent JM, Dobson H. Incidence of and risk factors for seizures after myelography performed with iohexol in dogs: 503 cases (2002-2004). J Am Vet Med Assoc. 2011;238(10):1296-300. doi:10.2460/javma.238.10.1296",
+          "ref": "da Costa et al., 2011",
+          "contexto": "15 de 503 perros; más en perros grandes, con lesión cervical, inyección en la cisterna magna y más volumen de contraste"
+        },
+        {
+          "texto": "Convulsiones en una serie anterior con más inyecciones en la cisterna magna",
+          "frecuencia_pct": 21.4,
+          "fuente": "Barone G, Ziemer LS, Shofer FS, Steinberg SA. Risk factors associated with development of seizures after use of iohexol for myelography in dogs: 182 cases (1998). J Am Vet Med Assoc. 2002;220(10):1499-502. doi:10.2460/javma.2002.220.1499",
+          "ref": "Barone et al., 2002",
+          "contexto": "39 de 182 perros; menos con inyección lumbar"
+        },
+        {
+          "texto": "Empeoramiento neurológico transitorio",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Punción de la médula o inyección fuera del espacio adecuado; estudio no diagnóstico",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Recuperación anestésica más lenta",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Mantener la cabeza elevada al despertar",
+        "Vigilancia neurológica unas horas"
+      ],
+      "compromisos": [
+        "Respetar el ayuno indicado antes de la prueba",
+        "Dar toda la medicación pautada, en la dosis y el horario indicados, hasta terminarla aunque el animal parezca recuperado",
+        "Acudir de urgencia si tiene una convulsión o empeora para caminar",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Resonancia magnética (preferible, sin contraste en la médula)",
+        "TC sin mielografía, útil en muchas hernias"
+      ],
+      "sin_tratamiento": "No se localiza la lesión de la médula y no se puede planificar la cirugía.",
+      "recidiva": null,
+      "nota_alcance": "El riesgo de convulsiones baja inyectando por la zona lumbar y limitando el volumen de contraste en perros grandes.",
+      "alias": [
+        "mielografía",
+        "médula",
+        "hernia discal",
+        "contraste",
+        "columna",
+        "iohexol",
+        "radiología"
+      ]
+    },
+    {
+      "id": "estudio-baritado",
+      "grupo": "Sedación y procedimientos",
+      "nombre": "Estudio con contraste de bario del aparato digestivo (esofagograma o tránsito gastrointestinal)",
+      "nombre_en": "Barium contrast study of the digestive tract (oesophagram or GI series)",
+      "especies": [
+        "perro",
+        "gato"
+      ],
+      "categoria_anestesica": "diagnostico",
+      "duracion": "1–6 horas (varias radiografías seriadas)",
+      "finalidad": "Dar a tragar o por sonda una papilla de bario que se ve en las radiografías, para estudiar el esófago, el estómago y el intestino (obstrucciones, megaesófago, problemas al tragar, vaciado del estómago).",
+      "preparacion": [
+        "Ayuno de 12–24 horas",
+        "Radiografías simples antes",
+        "Sin sedación o con sedación ligera (la sedación altera el movimiento del tubo digestivo)",
+        "No usar bario si se sospecha perforación: se usa contraste yodado"
+      ],
+      "complicaciones": [
+        {
+          "texto": "Paso del bario a las vías respiratorias (aspiración), sobre todo en animales que regurgitan o con megaesófago",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Si hay una perforación, el bario en el abdomen o el tórax causa una inflamación grave",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "Vómitos o estreñimiento por el bario",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        },
+        {
+          "texto": "El bario puede retrasar una endoscopia o una ecografía posteriores",
+          "frecuencia_pct": null,
+          "fuente": null,
+          "ref": null
+        }
+      ],
+      "eficacia": [],
+      "cuidados": [
+        "Heces blancas uno o dos días",
+        "Ofrecer agua y comida cuando se indique"
+      ],
+      "compromisos": [
+        "Respetar el ayuno indicado antes de la prueba",
+        "Ofrecer agua y comida solo cuando se indique",
+        "Avisar si no defeca en 2–3 días",
+        "Acudir de urgencia si tose, respira con dificultad o vomita repetidamente tras el estudio",
+        "Llamar al centro si aparece decaimiento, falta de apetito, vómitos, dificultad para respirar, sangrado o cualquier cambio que preocupe"
+      ],
+      "alternativas": [
+        "Ecografía abdominal",
+        "Endoscopia",
+        "TC",
+        "Videofluoroscopia para problemas al tragar"
+      ],
+      "sin_tratamiento": "Diagnóstico menos preciso de la causa de los vómitos, la regurgitación o la dificultad para tragar.",
+      "recidiva": null,
+      "nota_alcance": "No se han encontrado series con tasas de complicaciones del estudio baritado en perros y gatos.",
+      "alias": [
+        "bario",
+        "papilla",
+        "tránsito",
+        "esofagograma",
+        "megaesófago",
+        "contraste",
+        "radiología",
+        "digestivo"
       ]
     }
   ]
