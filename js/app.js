@@ -487,7 +487,35 @@ function enlazar() {
 }
 
 // ---------------------------------------------------------------- inicio
+// ---------------------------------------------------------------- portada: las hojas siguen al ratón
+function hojasVivas() {
+  const zona = $('.hero');
+  const hojas = $('.hero-sheets');
+  if (!zona || !hojas || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  let pendiente = null;
+  zona.addEventListener('pointermove', (e) => {
+    if (pendiente) return;
+    pendiente = requestAnimationFrame(() => {
+      pendiente = null;
+      const r = zona.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width - 0.5) * 2; // de -1 a 1
+      const my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      $$('.sheet', hojas).forEach((h) => {
+        const b = h.getBoundingClientRect();
+        h.style.setProperty('--mx', mx.toFixed(3));
+        h.style.setProperty('--my', my.toFixed(3));
+        h.style.setProperty('--gx', `${(((e.clientX - b.left) / b.width) * 100).toFixed(1)}%`);
+        h.style.setProperty('--gy', `${(((e.clientY - b.top) / b.height) * 100).toFixed(1)}%`);
+      });
+    });
+  });
+  zona.addEventListener('pointerleave', () => $$('.sheet', hojas).forEach((h) => { h.style.setProperty('--mx', 0); h.style.setProperty('--my', 0); }));
+  hojas.addEventListener('pointerenter', () => { hojas.classList.add('activo'); $$('.sheet', hojas).forEach((h) => h.style.setProperty('--sep', 1)); });
+  hojas.addEventListener('pointerleave', () => { hojas.classList.remove('activo'); $$('.sheet', hojas).forEach((h) => h.style.setProperty('--sep', 0)); });
+}
+
 (async function iniciar() {
+  hojasVivas();
   aplicarIdiomaUI();
   aplicarTema(document.documentElement.dataset.tema || 'noche');
   try {
